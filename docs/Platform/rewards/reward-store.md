@@ -1,5 +1,5 @@
 ---
-title: Reward Store
+title: Reward Store (Old)
 deprecated: false
 hidden: true
 metadata:
