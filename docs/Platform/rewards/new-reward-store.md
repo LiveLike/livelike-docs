@@ -1,5 +1,5 @@
 ---
-title: Reward Store 2.0
+title: Reward Store V2
 deprecated: false
 hidden: false
 metadata:
