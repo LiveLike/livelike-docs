@@ -1,5 +1,5 @@
 ---
-title: New Reward Store
+title: Reward Store
 deprecated: false
 hidden: false
 metadata:
