@@ -1,7 +1,7 @@
 ---
 title: Reward Store
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---
