@@ -1,6 +1,11 @@
 - list-reward-items
 - create-reward-item
 - retrieve-reward-item
+- get-reward-cap
+- create-reward-cap
+- replace-reward-cap
+- update-reward-cap
+- delete-reward-cap
 - get-reward-item-balance
 - list-reward-item-balances
 - credit-reward-item

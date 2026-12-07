@@ -1,0 +1,458 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "reward-cap",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "https://cf-blast.livelikecdn.com/api/v1"
+    }
+  ],
+  "security": [
+    {}
+  ],
+  "tags": [
+    {
+      "name": "Rewards"
+    }
+  ],
+  "paths": {
+    "/reward-items/{reward_item_id}/reward-cap/": {
+      "get": {
+        "summary": "Get Reward Cap",
+        "description": "Returns the reward item's cap. No token is needed. See [Reward Item Earning Cap](doc:reward-item-earning-cap) for how the cap works.",
+        "operationId": "get-reward-cap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RewardItemId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RewardCap"
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "No cap": {
+                    "value": "{\n  \"detail\": \"This reward item has no reward cap.\"\n}"
+                  },
+                  "No reward item": {
+                    "value": "{\n  \"detail\": \"No RewardItem matches the given query.\",\n  \"error_code\": \"not_found\"\n}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "curl",
+              "code": "curl --request GET \\\n  --url https://cf-blast.livelikecdn.com/api/v1/reward-items/{reward_item_id}/reward-cap/"
+            }
+          ],
+          "samples-languages": [
+            "curl"
+          ]
+        },
+        "tags": [
+          "Rewards"
+        ]
+      },
+      "post": {
+        "summary": "Create Reward Cap",
+        "description": "Adds a cap to a reward item that has none. Requires a producer token for the reward item's application.\n\nA reward item can have one cap: if it already has one, the request fails with a 409. Use [Replace Reward Cap](ref:replace-reward-cap) or [Update Reward Cap](ref:update-reward-cap) to change it.\n\nThe cap counts from the moment it's created; earlier earnings in the same period don't count. See [Reward Item Earning Cap](doc:reward-item-earning-cap) for how the cap works.",
+        "operationId": "create-reward-cap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RewardItemId"
+          }
+        ],
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/RewardCap"
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"detail\": \"This reward item already has a reward cap; use PUT or PATCH to change it.\"\n}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "curl",
+              "code": "curl --request POST \\\n  --url https://cf-blast.livelikecdn.com/api/v1/reward-items/{reward_item_id}/reward-cap/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 500,\n  \"period\": \"week\",\n  \"timezone\": \"America/New_York\",\n  \"sources\": [\n    \"quest\",\n    \"widget\",\n    \"streak_milestone\"\n  ]\n}'"
+            }
+          ],
+          "samples-languages": [
+            "curl"
+          ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RewardCapInput"
+                  }
+                ],
+                "required": [
+                  "amount",
+                  "period"
+                ]
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rewards"
+        ]
+      },
+      "put": {
+        "summary": "Replace Reward Cap",
+        "description": "Sets the whole cap. Fields you leave out go back to their defaults: `timezone` to `UTC`, `sources` to all sources and `is_enabled` to `true`. Creates the cap if the reward item has none, and returns 201 in that case. Requires a producer token for the reward item's application.\n\nWhat users have already earned this period still counts after the change. See [Reward Item Earning Cap](doc:reward-item-earning-cap) for how the cap works.",
+        "operationId": "replace-reward-cap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RewardItemId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RewardCap"
+          },
+          "201": {
+            "$ref": "#/components/responses/RewardCap"
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "curl",
+              "code": "curl --request PUT \\\n  --url https://cf-blast.livelikecdn.com/api/v1/reward-items/{reward_item_id}/reward-cap/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 750,\n  \"period\": \"week\",\n  \"timezone\": \"America/New_York\",\n  \"sources\": [\n    \"quest\",\n    \"widget\"\n  ]\n}'"
+            }
+          ],
+          "samples-languages": [
+            "curl"
+          ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RewardCapInput"
+                  }
+                ],
+                "required": [
+                  "amount",
+                  "period"
+                ]
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rewards"
+        ]
+      },
+      "patch": {
+        "summary": "Update Reward Cap",
+        "description": "Changes only the fields you send. Requires a producer token for the reward item's application. Fails with a 404 if the reward item has no cap.\n\nWhat users have already earned this period still counts after the change. Changing `period` or `timezone` carries the current period's earnings over. See [Reward Item Earning Cap](doc:reward-item-earning-cap) for how the cap works.",
+        "operationId": "update-reward-cap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RewardItemId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RewardCap"
+          },
+          "400": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NoRewardCap"
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "curl",
+              "code": "curl --request PATCH \\\n  --url https://cf-blast.livelikecdn.com/api/v1/reward-items/{reward_item_id}/reward-cap/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"amount\": 600\n}'"
+            }
+          ],
+          "samples-languages": [
+            "curl"
+          ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RewardCapInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rewards"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Reward Cap",
+        "description": "Removes the reward item's cap and what users have used of it. A cap you create later starts from zero. To pause a cap and keep its usage, set `is_enabled` to `false` with [Update Reward Cap](ref:update-reward-cap) instead. Requires a producer token for the reward item's application. See [Reward Item Earning Cap](doc:reward-item-earning-cap) for how the cap works.",
+        "operationId": "delete-reward-cap",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RewardItemId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NoRewardCap"
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "curl",
+              "code": "curl --request DELETE \\\n  --url https://cf-blast.livelikecdn.com/api/v1/reward-items/{reward_item_id}/reward-cap/ \\\n  --header 'Authorization: Bearer {producer token}'"
+            }
+          ],
+          "samples-languages": [
+            "curl"
+          ]
+        },
+        "tags": [
+          "Rewards"
+        ]
+      }
+    }
+  },
+  "x-readme": {
+    "headers": [],
+    "explorer-enabled": true,
+    "proxy-enabled": true
+  },
+  "components": {
+    "schemas": {
+      "RewardCap": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The cap's ID.",
+            "example": "8f0c2b1e-3a4d-4e5f-9a6b-7c8d9e0f1a2b"
+          },
+          "reward_item_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The reward item the cap is on.",
+            "example": "df91dde4-b8da-438c-a57f-c70f2b2a9429"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "The most a user can earn of the reward item in one period.",
+            "example": 500
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "The period the amount applies to. Weeks start on Monday.",
+            "example": "week"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone the period starts in.",
+            "example": "America/New_York"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "direct_credit",
+                "quest",
+                "streak_milestone",
+                "tier_benefit",
+                "widget",
+                "reward_table"
+              ]
+            },
+            "description": "Earning sources that count toward the cap.",
+            "example": [
+              "quest",
+              "widget",
+              "streak_milestone"
+            ]
+          },
+          "is_enabled": {
+            "type": "boolean",
+            "description": "Whether the cap is on.",
+            "example": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-01T10:15:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-01T10:15:00Z"
+          }
+        }
+      },
+      "RewardCapInput": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The most a user can earn of the reward item in one period. 1 or more."
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "The period the amount applies to. A day starts at midnight, a week on Monday, a month on the 1st."
+          },
+          "timezone": {
+            "type": "string",
+            "default": "UTC",
+            "description": "IANA timezone the period starts in, e.g. `America/New_York`. Defaults to `UTC`."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "direct_credit",
+                "quest",
+                "streak_milestone",
+                "tier_benefit",
+                "widget",
+                "reward_table"
+              ]
+            },
+            "description": "Earning sources that count toward the cap. Can't be empty; repeats are dropped. Defaults to all sources."
+          },
+          "is_enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Set to `false` to turn the cap off without deleting it."
+          }
+        }
+      }
+    },
+    "responses": {
+      "RewardCap": {
+        "description": "OK",
+        "content": {
+          "application/json": {
+            "examples": {
+              "Result": {
+                "value": "{\n  \"id\": \"8f0c2b1e-3a4d-4e5f-9a6b-7c8d9e0f1a2b\",\n  \"reward_item_id\": \"df91dde4-b8da-438c-a57f-c70f2b2a9429\",\n  \"amount\": 500,\n  \"period\": \"week\",\n  \"timezone\": \"America/New_York\",\n  \"sources\": [\n    \"quest\",\n    \"widget\",\n    \"streak_milestone\"\n  ],\n  \"is_enabled\": true,\n  \"created_at\": \"2026-12-01T10:15:00Z\",\n  \"updated_at\": \"2026-12-01T10:15:00Z\"\n}"
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/RewardCap"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "400",
+        "content": {
+          "application/json": {
+            "examples": {
+              "Result": {
+                "value": "{\n  \"amount\": [\n    \"Ensure this value is greater than or equal to 1.\"\n  ]\n}"
+              }
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "403",
+        "content": {
+          "application/json": {
+            "examples": {
+              "Result": {
+                "value": "{\n  \"detail\": \"You do not have permission to perform this action.\",\n  \"error_code\": \"permission_denied\"\n}"
+              }
+            }
+          }
+        }
+      },
+      "NoRewardCap": {
+        "description": "404",
+        "content": {
+          "application/json": {
+            "examples": {
+              "Result": {
+                "value": "{\n  \"detail\": \"This reward item has no reward cap.\"\n}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "RewardItemId": {
+        "name": "reward_item_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "ID of the reward item."
+      }
+    }
+  }
+}
