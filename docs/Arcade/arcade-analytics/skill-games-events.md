@@ -4,6 +4,10 @@ hidden: false
 ---
 Below is a list of analytics events triggered in Skill Games, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Skill Games. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 **Note:** For a practical implementation reference, explore our [demo](https://stackblitz.com/edit/livelike-skill-game), where event listeners have been integrated and forwarded to Google Analytics (GA).
 
 ### **Event List**
@@ -69,7 +73,7 @@ Below is a list of analytics events triggered in Skill Games, along with their d
         **game\_prop**
       </td>
       <td style={{ textAlign: "left" }}>
-        On every in-game action (for example every ball kicked or shot taken).
+        On every in-game action (for example every ball kicked or shot taken). Only sent for games with scores or leaderboards.
       </td>
       <td style={{ textAlign: "left" }}>
         `game_name`  
@@ -87,7 +91,7 @@ Below is a list of analytics events triggered in Skill Games, along with their d
         **level\_start**
       </td>
       <td style={{ textAlign: "left" }}>
-        When a level starts playing (after any intro or countdown).
+        When a level starts playing (after any intro or countdown). Only sent for games with levels.
       </td>
       <td style={{ textAlign: "left" }}>
         `level_id` (string)  
@@ -106,7 +110,7 @@ Below is a list of analytics events triggered in Skill Games, along with their d
         **level\_end**
       </td>
       <td style={{ textAlign: "left" }}>
-        When a level ends: completed, failed or abandoned.
+        When a level ends: completed, failed or abandoned. Only sent for games with levels.
       </td>
       <td style={{ textAlign: "left" }}>
         `level_id`  
