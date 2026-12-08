@@ -19,7 +19,7 @@ In most programmes, a small group of regular players brings a large share of all
 
 - Reward milestones, for example at 3, 7, 14 and 30 days.
 - Give extra points for keeping a streak alive.
-- Send a gentle alert before a streak is about to end, if the brand can send notifications.
+- Send a gentle alert before a streak is about to end, if you can send notifications.
 - Consider one streak across all games, so any play keeps it going.
 
 ## 3. Give everyone a chance to win
@@ -79,4 +79,4 @@ Games feel rewarding when effort leads somewhere.
 
 > 📘 Good to know
 >
-> LiveLike can issue rewards and vouchers. Redemption usually stays with the brand or its partners. LiveLike does not store fans' personal data, so data capture and sign-in run through the brand's own systems.
+> LiveLike can issue rewards and vouchers, and redemption usually runs through you or your partners. Fan sign-in and data capture run through your own login and systems.
