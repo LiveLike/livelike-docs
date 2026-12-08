@@ -7,6 +7,10 @@ metadata:
 ---
 Below is a list of analytics events triggered in Sweepstakes, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Sweepstakes. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 ### **Event List**
 
 <Table align={["left","left","left","left"]}>
@@ -95,7 +99,7 @@ Below is a list of analytics events triggered in Sweepstakes, along with their d
         **extra\_entry\_earned**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user earns an extra entry after a qualifying action (e.g. email submission, referral).
+        When the user earns an extra entry after a qualifying action (e.g. email submission, referral). Only sent if extra entries are enabled.
       </td>
       <td style={{ textAlign: "left" }}>
         `source` (free, reward\_points, quest, mini\_games, custom\_action)
