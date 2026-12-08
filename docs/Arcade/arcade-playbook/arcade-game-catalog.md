@@ -6,7 +6,7 @@ Arcade games fall into four families. Most programmes mix two or three of them: 
 
 > 📘 Good to know
 >
-> Some games are marked Early Access or Beta in the Arcade CMS. They are ready to demo and pilot, and features may still change. For the latest availability of any game, please check with your LiveLike team.
+> Some games are marked Early Access or Beta in the Arcade CMS. They are available to pilot, and features may still change. To confirm availability for your programme, please reach out to your LiveLike team.
 
 ## Knowledge games
 
@@ -47,7 +47,7 @@ Fans win instantly. Simple, fast and great for rewards, sign-ups and sponsor mom
 
 > 🚧 Keep it fair
 >
-> Chance games work best with points, coupons or merchandise as prizes. Fans should never need to pay or stake anything to play. Check local rules on prize draws with the brand's legal team.
+> Chance games work best with points, coupons or merchandise as prizes. Fans should never need to pay or stake anything to play. Check local rules on prize draws with your legal team.
 
 ## Skill games
 
@@ -55,7 +55,7 @@ Fans chase a high score. Short rounds, instant feedback and a "just one more try
 
 | Game | How it plays | Best for |
 | :--- | :--- | :--- |
-| **Skill game library** | A growing library of casual games: shooting and kicking, basketball, golf, darts, racing and runners, puzzles, word games and more. Each can be themed to the brand. | Always-on play between events, and casual tournaments |
+| **Skill game library** | A growing library of casual games: shooting and kicking, basketball, golf, darts, racing and runners, puzzles, word games and more. Each can be themed to your brand. | Always-on play between events, and casual tournaments |
 | **Daily Jigsaw Puzzle** | One picture puzzle a day, scored on time and moves, with daily, weekly and monthly leaderboards. | Off-season and quiet periods, great photo archives |
 
 Skill games are best with a leaderboard and a limited number of attempts. Run them as short tournaments, for example a new one every few hours or every day, and the best score wins.
