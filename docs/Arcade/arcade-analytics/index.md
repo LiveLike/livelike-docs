@@ -13,11 +13,41 @@ next:
     - slug: play-predictor-events
       title: Play Predictor Events
       type: basic
+    - slug: play-predictor-plus-events
+      title: Play Predictor+ Events
+      type: basic
     - slug: pick-your-team
       title: Pick Your Team Events
       type: basic
     - slug: guess-what-events
       title: Guess What Events
+      type: basic
+    - slug: guess-the-word-events
+      title: Guess The Word Events
+      type: basic
+    - slug: guess-the-image-events
+      title: Guess The Image Events
+      type: basic
+    - slug: trivia-events
+      title: Trivia Events
+      type: basic
+    - slug: spin-the-wheel-events
+      title: Spin The Wheel Events
+      type: basic
+    - slug: sweepstakes-events
+      title: Sweepstakes Events
+      type: basic
+    - slug: matchup-events
+      title: MatchUp Events
+      type: basic
+    - slug: bracket-challenge-events
+      title: Bracket Challenge Events
+      type: basic
+    - slug: daily-jigsaw-puzzle-events
+      title: Daily Jigsaw Puzzle Events
+      type: basic
+    - slug: skill-games-events
+      title: Skill Games Events
       type: basic
 ---
 This document outlines the analytics event system implemented in the arcade application. It explains how to listen for emitted events, capture relevant data, and forward it to an analytics provider of your choice for tracking and analysis.
@@ -65,7 +95,9 @@ The `user_properties` object contains user-specific details:
 - `platform` – The user's operating system or platform.
 - `source_system` – Indicates which platform the data analytics are rendered from (`arcade_frontend` or `arcade_backend`).
 - `language` – Shows which language is used by users.
-- `region` – Shows the region of the user.
+- `country` – Shows the country / region of the user.
+- `game_code` – Unique code of the game (e.g. `oracle`).
+- `game_name` – Name of the game.
 
 ### **Application Metadata**
 
