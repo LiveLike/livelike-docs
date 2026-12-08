@@ -2,44 +2,61 @@
 title: Arcade Playbook
 hidden: false
 ---
-Arcade is LiveLike's library of ready-to-use games. Each game comes with a CMS to set it up, your branding, built-in leaderboards and sharing, and analytics, so you can launch a game without building one from scratch.
+Arcade is LiveLike's library of ready-to-use games. Pick the games that fit your audience, add your branding and content in the [Arcade CMS](https://docs.livelike.com/docs/minigames-cms-guide), and go live without building from scratch.
 
-This playbook is for teams planning or running games with Arcade. It covers what Arcade can do, which games fit which goals, and the strategies that keep fans coming back.
+## Types of games
+
+| Type | What fans do | Great for |
+| :--- | :--- | :--- |
+| **Knowledge** | Answer trivia, solve daily word, picture and connection puzzles | Daily habits, history and editorial tie-ins |
+| **Prediction** | Call results, pick teams and fill out brackets | Event days, tournaments and season-long competition |
+| **Chance** | Spin, scratch or enter a draw to win instantly | Rewards, sign-ups and sponsor moments |
+| **Skill** | Chase a high score in quick casual games | Always-on play, tournaments and new audiences |
+
+## A game for every moment
+
+| Moment | What works |
+| :--- | :--- |
+| **Event days** | Predictions before and during the event, and live play-along games |
+| **Every day** | One short daily puzzle that every fan plays, plus a quick skill game |
+| **Big tournaments** | A bracket or season predictor that fans follow from start to finish |
+| **Off-season** | Trivia, picture puzzles and skill game tournaments that need no live action |
+
+## What comes with every game
+
+- Your colours, fonts, logos and copy, with space for sponsor branding
+- Leaderboards, scores, streaks and share cards
+- Points, quests, badges, mini-leagues and rewards that tie games together
+- A no-code CMS to create and schedule content
+- [Analytics events](https://docs.livelike.com/docs/arcade-analytics) you can send to your own tools
+- Delivery on web or inside your app. See the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
+
+## Keeping fans coming back
+
+- **Build a daily habit.** Publish fresh content at the same time every day.
+- **Reward streaks.** Give badges and points at milestones such as 3, 7 and 30 days.
+- **Give everyone a chance to win.** Weekly leaderboards reset so new fans can reach the top, while season leaderboards reward regulars.
+- **Make it social.** Mini-leagues, group rivalries and share cards add bragging rights.
+- **Connect the games.** Suggest the next game after each one, and use quests that span several games.
+- **Run short tournaments.** Limited attempts and a prize at the end create a "one more go" feeling.
+- **Make the first game easy.** A simple first round and a clear game tile get more fans to start and finish.
+
+## Sponsorship and value
+
+- **Presented-by games** - a partner owns a game or a big event bracket, with its logo and prize.
+- **Sponsored content** - themed puzzles or questions built around a partner.
+- **Partner prizes and quests** - fans win partner rewards or earn bonus points for partner actions.
+- **First-party data** - sign-in or opt-in to save progress, join a leaderboard or claim a prize.
+- **Real rewards** - points that fans spend on prizes and perks.
+
+## Launching and measuring
+
+- Agree two or three goals before launch, such as daily visits, returning fans or sign-ups.
+- Start with a few games, mixing daily and event-based play.
+- Give the games a prominent spot and promote the launch across your channels.
+- Track how many fans open, finish and come back, and how many play more than one game.
+- Look beyond launch-day numbers. Fans who return every week are where the value is.
 
 > 📘 Good to know
 >
-> The ideas here are general patterns we see across Arcade programmes. Every audience is different, so treat them as a starting point and shape them around your own goals and fans.
-
-## What you get out of the box
-
-| What | What it means for you |
-| :--- | :--- |
-| **A library of games** | Knowledge, prediction, chance and skill games, ready to configure. See the [Game Catalog](https://docs.livelike.com/docs/arcade-game-catalog). |
-| **A no-code CMS** | Create games, add content, schedule puzzles and set rules in the [Arcade CMS](https://docs.livelike.com/docs/minigames-cms-guide). No developer needed for day-to-day running. |
-| **Your branding** | Colours, fonts, logos, images and copy, plus sponsor logo slots in most games. |
-| **Built-in competition** | Leaderboards, scores, stats, streaks and share cards come with the games. |
-| **A gamification layer** | Points, quests, badges, streaks, mini-leagues, status tiers and a rewards store from the LiveLike platform tie every game together. |
-| **Analytics** | Every game sends front-end events you can forward to your own analytics tool. See [Arcade Analytics](https://docs.livelike.com/docs/arcade-analytics). |
-| **AI support** | LiveLike Genie can help create fresh content, such as trivia questions and daily puzzles, and suggest each fan's next best game. |
-| **Flexible delivery** | Embed games on web with the [Arcade SDK](https://docs.livelike.com/docs/arcade), inside an app web view, or contact LiveLike about native options. |
-
-## The fan journey Arcade is built for
-
-Games work best as part of a loop, not as one-off activations. A fan should always have a reason to come back.
-
-1. **Discover** - the fan sees a game that looks quick and fun.
-2. **Play** - short, simple rounds, usually under two minutes.
-3. **Quest** - missions point the fan to the next valuable action.
-4. **Level up** - points, badges and streaks show progress.
-5. **Compete** - leaderboards and mini-leagues add rivalry with friends and other fans.
-6. **Return** - new daily content, the next match or the next tournament brings them back.
-
-## How to use this playbook
-
-| Page | Use it when you want to |
-| :--- | :--- |
-| [Game Catalog](https://docs.livelike.com/docs/arcade-game-catalog) | Know what each game is and what it needs |
-| [Choosing Games by Goal](https://docs.livelike.com/docs/arcade-choosing-games-by-goal) | Match games to your goals |
-| [Engagement Strategies](https://docs.livelike.com/docs/arcade-engagement-strategies) | Plan a programme that builds habits, not spikes |
-| [Sponsorship and Monetisation](https://docs.livelike.com/docs/arcade-sponsorship-and-monetisation) | Turn games into partner and revenue value |
-| [Launch and Measure](https://docs.livelike.com/docs/arcade-launch-and-measure) | Go live and know what to track |
+> Every programme is different. To find the right games and approach for your audience, please reach out to your LiveLike team.
