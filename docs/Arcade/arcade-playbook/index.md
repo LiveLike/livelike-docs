@@ -1,6 +1,6 @@
 ---
 title: Arcade Playbook
-hidden: true
+hidden: false
 ---
 Arcade is LiveLike's library of ready-to-use games. Each game comes with a CMS to set it up, your branding, built-in leaderboards and sharing, and analytics, so you can launch a game without building one from scratch.
 
