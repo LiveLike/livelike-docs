@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-Guess The Word is a daily word puzzle. Every fan gets the same hidden word and a set number of tries to guess it. After each guess, coloured tiles show which letters are correct and in the right place. A new word goes live every day, which makes it a great daily habit for your fans.
+Guess The Word is a daily word puzzle. Every fan gets the same hidden word and up to six tries to guess it. After each guess, coloured tiles show which letters are in the word and which are in the right place. A new word goes live every day, and you can add hints to help fans who get stuck.
 
 ## Find the game
 
@@ -21,7 +21,7 @@ You'll see every Guess The Word game in your application, with its status (**Dra
 
 | Option | What it does |
 | :--- | :--- |
-| **Create New** | Start a new game from scratch |
+| **Create New** | Name your game and start setting it up. New games are saved as a **Draft** until you publish them. |
 | **Game Instances** | See and manage all your games |
 | **Activity Logs** | See recent changes made to your games |
 | **What's New** | Read about the latest updates to the game |
@@ -30,64 +30,86 @@ Click the **⋯** menu next to a game to **Preview**, **Edit**, **Rename**, **De
 
 ## Set up your game
 
-Setup takes 9 steps. Click **Next Step** to save each step and move on. You can come back and edit any step later.
+Setup takes 9 steps. Click **Next Step** to save each step and move on. You can come back and edit any step later. Hover over the **?** next to any field for a quick explanation.
 
 ### 1. Game settings
 
 - **Game Start Date** - the first day your game goes live. Tip: line it up with your launch promotion.
-- **Word Reset Time (UTC)** - when the new word goes live each day. The summary shows the time in your local timezone, so you can check it suits your fans.
+- **Word Reset Time (UTC)** - when the new word goes live each day. The time is set in UTC, and the summary below it shows the same time in your local timezone, so you can check it suits your fans.
 
 ### 2. Rules setup
 
-Set up the **How to play** screen that explains the game to new players.
-
-- **Rules title** and **Rules information** - format the text with bold, italics and links.
-- **Terms & Conditions URL** - link to your terms, if needed.
+- **How to play screen** - turn on to show fans how to play.
+- **Rules** - turn on to add your own rules screen.
+- **Rules title** and **Rules information** - format the text with bold, italics, lists and links.
+- **Terms & Conditions** and **URL** - add a short line about your terms and link to them, if needed.
 
 ### 3. Game copies
 
-Write the text fans see throughout the game.
+Write the text fans see throughout the game. Each field comes with a default you can keep or change. To start a new line, add `<br>`.
 
 - **Welcome screen** - a welcome message and the start button label.
-- **End screen** - the message shown when the game is over.
+- **End screen** - the message shown when the game is over, for example a reminder to come back tomorrow.
 - **Result screen** - choose one of two styles:
   - **Single** - one title for every result.
   - **Score based** - a different title depending on how many tries the fan needed, from 1 to 6, plus a title for when they don't find the word.
 
-<Image align="center" src="https://files.readme.io/f0d1224c5d53067e314e8e7b33aba769bb095d3b0abdaed4c9d8356038518139-ScreenRecording2024-12-18at10.59.15-ezgif.com-video-to-gif-converter.gif" />
-
 ### 4. Word database
 
-Add the words for each day.
+This is where you add the word for each day, along with any hints.
 
-- **Word list** - one row per day, with a column for each word length. Use **Add New Column** to add another word length and **Add new row** to add another day. Turn on **Show in local timezone** to see dates in your own timezone.
-- **Bulk upload words** - download the template, fill in your words and dates, and upload it.
-- **Generate using AI** - create a set of words automatically, then review and edit them.
-- **Upload allowed words** - if your words aren't in the standard dictionary, such as player or team names, upload a CSV of extra words that fans are allowed to guess.
-- **Disable dictionary words** - only accept the words in your own list.
-- **Allow playing same word until next word is added** - keeps the game playable if you haven't added the next day's word yet.
-- **Enable Prefill Letters** - show some letters to fans at the start, to make the puzzle easier.
+**Add your words**
+
+1. Click **Add New Column** and pick a word length, from 5 to 10 letters. You can add more than one length.
+2. Click **Add new row**. Each row is one day, and new rows follow on from the last date.
+3. Click the pencil icon in a row to type the word, then confirm it.
+
+Prefer not to type each word? You have two faster options:
+
+- **Bulk upload words** - download the template, fill in your dates and words, and upload it.
+- **Generate using AI** - type a topic (for example, your sport or club), pick a word length and click **Generate**. A set of daily words is created for you to review and edit. Turn on **Overwrite current** only if you want to replace words you've already added.
+
+**Add hints**
+
+Click the bulb icon next to a word to add up to 6 short hints. Press Enter or **Add** after each one, then **Save**. During the game, fans tap the bulb to reveal hints one at a time. The number on the bulb shows how many hints a word has.
+
+**Choose which guesses are accepted**
+
+By default, fans can only guess real words from the standard dictionary. If your words include names, places or other words that aren't in the dictionary, you have two options:
+
+- **Upload allowed words** - upload a CSV of extra words that should count as valid guesses. Download the **Template** to see the format. This keeps the dictionary check for everything else.
+- **Disable dictionary words** - accept any combination of letters as a guess, even one that isn't a real word (for example, AAAAA).
+
+**Other settings**
+
+- **Allow playing same word until next word is added** - if no word is set for a day, fans keep playing the last word instead of seeing an empty game.
+- **Enable Prefill Letters** - the first letter of the word is shown at the start, and letters a fan has placed correctly are carried into the next row.
+- **Show in local timezone** - see the dates in the word list in your own timezone instead of UTC.
 
 > 📘 Good to know
 >
-> Load at least a few weeks of words before you launch, so the game never runs out.
-
-<Image align="center" src="https://files.readme.io/ea25ca9686b59ac764e6db480e680566118ab2cd093f5ea91a0035a676c85514-ezgif-2-9b6a19bee6.gif" />
+> Load at least a few weeks of words before you launch, so the game never runs out. If you don't want fans to ever see an empty game, also turn on **Allow playing same word until next word is added**.
 
 ### 5. Theme setup
 
-Make the game match your brand.
+Make the game match your brand. Each tab has a live preview, so you can see your changes as you go.
 
-- **Theme** - use an existing theme, create a new one, or upload a theme file. You can also download a theme to reuse it in another game.
+**Brand & Theme name**
+
+- **Theme** - use an existing theme, create a new one, or upload a theme file. Use **Download theme** to save your theme and reuse it in another game.
 - **Logos** - your brand logo (recommended aspect ratio 4:1) and a sponsor logo, each with an optional link.
 - **Game logo** - show the game name as text or upload a logo image.
 - **Fonts** - one font for the letters in the word grid, and one for all other text.
 - **Background** - a solid colour or an image. For images, we recommend 1080 x 1920 pixels.
-- **Screens** - fine-tune colours and copy for each screen: welcome, end, game, how to play, rules, result and stats, hints, leaderboard and settings.
+
+**Screen by screen**
+
+Use the tabs to style each screen: Welcome, End, Game, How to play, Rules, Result & Stats, Hint screen, Leaderboard and Settings. For example:
+
+- **Game screen** - reorder the logos in the header, and set the colours of the letter tiles for each state (default, correct, wrong position and not in the word) and of the keyboard.
+- **Hint screen** - set the colours of the hints panel, the revealed and locked hints, and the **Reveal next hint** button.
 
 The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
-
-<Image align="center" src="https://files.readme.io/7068cc08423bfee8b8806475ddc8be970380b516e77f854739ff54ee5b05cd3c-ezgif-5-70918d4920.gif" />
 
 ### 6. Social features
 
@@ -97,26 +119,49 @@ The layout of the game stays the same. You can change colours, images, fonts and
 
 ### 7. Rewards
 
-- **Points** - award points for actions in the game. This is the recommended way to give points.
-- **Rewards & Leaderboards** - turn on rewards and a leaderboard for the game.
-- **Reward table (legacy)** - if you use an older reward table, link it to your leaderboard in the LiveLike CMS.
+Turn on **Configure points per action** to award points.
+
+- **Play game** and **Win game** - points for playing and for finding the word.
+- **Win by attempt** - extra points depending on how many tries the fan needed. Fewer tries earn more points.
+- **Reward items** - pick at least one reward item. The first (primary) reward item is the one fans collect their points in.
+- **Leaderboards** - choose which leaderboards to create: **Overall**, **Weekly** and **Monthly**.
+- **Show Points** - show points in the game, with your own label (for example, "Points" or "Coins").
+
+> 📘 Good to know
+>
+> Reward items are set up for your application in the LiveLike CMS. If you don't see the one you need, ask your LiveLike team.
 
 ### 8. Localization
 
 Offer the game in more than one language.
 
+**Configuration**
+
 - **Language** - add languages by code (for example, `en` for English), pick the default, and choose whether fans can switch language.
 - **Font** - set a font for each language.
 - **Keyboard** - pick the default keyboard layout and choose whether fans can switch it.
-- **Game Content** - translate the game's text for each language.
+
+**Game Content**
+
+Translate the text on each screen. Pick a language and a screen, then type the translations, use **Get AI Translations** to create a first draft, or use **Export** and upload a CSV to translate everything at once.
 
 ### 9. Live game manager
 
+- **Upcoming word** - check the next word that will go live.
 - **Publish Game** - make your game live. Once live, you can **Unpublish** it at any time.
-- **Notification Email** - add an email address to receive updates about your game.
+- **Update Notification Email** - add the email addresses that should receive notifications about this game.
 
 ## After you publish
 
 - Use **Preview** to play the game as a fan would.
 - Use **Embed Code** to add the game to your site or app. See the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
 - Track how fans play with [Guess The Word Events](https://docs.livelike.com/docs/guess-the-word-events).
+
+## Common questions
+
+| Question | Answer |
+| :--- | :--- |
+| **Fans see "Word does not exist" for a valid answer** | The word isn't in the standard dictionary. Add it to an allowed words CSV, or turn on **Disable dictionary words**. |
+| **The game is empty today** | There's no word for today's date. Add one in the word database, and turn on **Allow playing same word until next word is added** so this doesn't happen again. |
+| **The new word goes live at the wrong time** | The reset time is in UTC. Check the summary under **Word Reset Time** to see it in your local time. |
+| **Points aren't showing** | Make sure **Configure points per action** is on, a reward item is selected and **Show Points** is turned on. |
