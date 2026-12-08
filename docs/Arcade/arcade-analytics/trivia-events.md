@@ -25,7 +25,7 @@ Below is a list of analytics events triggered in Trivia, along with their detail
       <th style={{ textAlign: "left" }}>
         **Event Properties**
 
-        _(not included default event properties as outlined [here](https://dash.readme.com/project/livelike/v1/docs/arcade-analytics) )_
+        _(not included default event properties as outlined [here](https://docs.livelike.com/docs/arcade-analytics) )_
       </th>
 
       <th style={{ textAlign: "left" }}>
@@ -100,7 +100,7 @@ Below is a list of analytics events triggered in Trivia, along with their detail
 
       <td style={{ textAlign: "left" }}>
         `number_of_questions` (number)
-        `win%` (number)
+        `win_percentage` (number)
         `is_journey_final_step` (boolean)
       </td>
 
