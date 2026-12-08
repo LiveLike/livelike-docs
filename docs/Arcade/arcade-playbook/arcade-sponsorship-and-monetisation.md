@@ -11,7 +11,7 @@ Every Arcade game is a branded surface that fans choose to spend time with. That
 | **Presented-by game** | A partner owns a game for a season, with its logo, colours and prize. | Any game |
 | **Sponsor logo slots** | A logo on the welcome screen, banner or under the game title. | Most games |
 | **Sponsored content packs** | A themed week of puzzles or questions built around the partner. | Trivia, MatchUp, Guess The Word, Guess The Image |
-| **Partner prizes** | Top players or lucky winners get partner rewards, putting the brand at the finish line. | Leaderboards, chance games, rewards store |
+| **Partner prizes** | Top players or lucky winners get partner rewards, putting the partner at the finish line. | Leaderboards, chance games, rewards store |
 | **Partner quests** | Fans earn bonus points for a partner action, such as a sign-up or a visit. | Quests |
 | **Sponsored tournaments** | A short skill game tournament with a partner prize, or one built around a product launch. | Skill games |
 | **Big-moment sponsorship** | A partner owns the bracket, predictor or bingo card for a tournament or rivalry match. | Bracket Challenge, Play Predictor, Bingo |
