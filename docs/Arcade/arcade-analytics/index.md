@@ -52,6 +52,10 @@ next:
 ---
 This document outlines the analytics event system implemented in the arcade application. It explains how to listen for emitted events, capture relevant data, and forward it to an analytics provider of your choice for tracking and analysis.
 
+> 📘 Good to know
+>
+> The event pages for each game list examples of the front-end events currently captured. Some events are only sent when the related feature is turned on for your game, so the events you receive can vary with your setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 ## **Implementation**
 
 Once integrated with any arcade game, you can listen for analytics events emitted by the application. These events are dispatched with the event name `analytics-event`.
@@ -96,7 +100,7 @@ The `user_properties` object contains user-specific details:
 - `source_system` – Indicates which platform the data analytics are rendered from (`arcade_frontend` or `arcade_backend`).
 - `language` – Shows which language is used by users.
 - `country` – Shows the country / region of the user.
-- `game_code` – Unique code of the game (e.g. `oracle`).
+- `game_code` – Unique code of the game.
 - `game_name` – Name of the game.
 
 ### **Application Metadata**
