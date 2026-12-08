@@ -1,6 +1,6 @@
 ---
 title: Launch and Measure
-hidden: true
+hidden: false
 ---
 A good launch is mostly preparation: the right games, enough content, a clear place in the product, and an agreed way to measure success.
 

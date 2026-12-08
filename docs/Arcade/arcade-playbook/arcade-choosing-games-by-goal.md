@@ -1,6 +1,6 @@
 ---
 title: Choosing Games by Goal
-hidden: true
+hidden: false
 ---
 Start with what the brand wants to achieve, then pick the games. A small set of well-chosen games usually beats a long list.
 

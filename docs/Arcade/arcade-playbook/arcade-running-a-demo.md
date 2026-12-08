@@ -1,6 +1,6 @@
 ---
 title: Running an Arcade Demo
-hidden: true
+hidden: false
 ---
 A good Arcade demo lets the brand play the games the way their fans would, then shows how easy they are to run.
 

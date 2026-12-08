@@ -1,6 +1,6 @@
 ---
 title: Sponsorship and Monetisation
-hidden: true
+hidden: false
 ---
 Every Arcade game is a branded surface that fans choose to spend time with. That makes games a natural fit for partners, and gives brands a way to show partners real, measurable participation.
 
