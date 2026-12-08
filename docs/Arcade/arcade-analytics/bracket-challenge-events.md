@@ -4,6 +4,10 @@ hidden: false
 ---
 Below is a list of analytics events triggered in Bracket Challenge, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Bracket Challenge. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 ### **Event List**
 
 <Table align={["left","left","left","left"]}>
@@ -47,10 +51,10 @@ Below is a list of analytics events triggered in Bracket Challenge, along with t
         **click\_group**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user opens a group.
+        When the user opens a group. Only sent if the bracket has groups; skipped for a single bracket.
       </td>
       <td style={{ textAlign: "left" }}>
-        `group_name` (e.g. mls, liga\_mx)
+        `group_name` (e.g. group\_a)
       </td>
       <td style={{ textAlign: "left" }}>
         Tracks group opens.
@@ -62,7 +66,7 @@ Below is a list of analytics events triggered in Bracket Challenge, along with t
         **round\_completed**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user completes Phase 1, Knockout or Tie-Breaker.
+        When the user completes a round (e.g. Phase 1, Knockout or Tie-Breaker). Rounds depend on how the bracket is set up.
       </td>
       <td style={{ textAlign: "left" }}>
         `round_name` (group\_name, phase1, knockout, tie-breaker)  
@@ -111,7 +115,7 @@ Below is a list of analytics events triggered in Bracket Challenge, along with t
         **view\_leaderboard**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user views the leaderboard.
+        When the user views the leaderboard. Only sent if a leaderboard is enabled.
       </td>
       <td style={{ textAlign: "left" }}>
         `rank` (number)
