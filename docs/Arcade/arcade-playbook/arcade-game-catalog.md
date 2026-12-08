@@ -1,6 +1,6 @@
 ---
 title: Game Catalog
-hidden: true
+hidden: false
 ---
 Arcade games fall into four families. Most programmes mix two or three of them: something for match days, something for every day, and something with a reward.
 
