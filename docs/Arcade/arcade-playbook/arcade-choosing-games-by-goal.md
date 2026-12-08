@@ -1,6 +1,6 @@
 ---
 title: Choosing Games by Goal
-hidden: false
+hidden: true
 ---
 Start with what you want to achieve, then pick the games. A small set of well-chosen games usually beats a long list.
 
