@@ -37,12 +37,16 @@ Setup takes 9 steps. Click **Next Step** to save each step and move on. You can 
 - **Game Start Date** - the first day your game goes live. Tip: line it up with your launch promotion.
 - **Word Reset Time (UTC)** - when the new word goes live each day. The time is set in UTC, and the summary below it shows the same time in your local timezone, so you can check it suits your fans.
 
+<Image align="center" width="600px" src="https://files.readme.io/993909d65471488028e763bff8708d806e08cdcb67d19f30eea03ad48d4eeb05-gtw-1-game-settings.jpg" />
+
 ### 2. Rules setup
 
 - **How to play screen** - turn on to show fans how to play.
 - **Rules** - turn on to add your own rules screen.
 - **Rules title** and **Rules information** - format the text with bold, italics, lists and links.
 - **Terms & Conditions** and **URL** - add a short line about your terms and link to them, if needed.
+
+<Image align="center" width="600px" src="https://files.readme.io/e81352d3910d41515dbdaaa114b1a5b413dfc8fa1777509aed81ec3eaeda1ac7-gtw-2-rules-setup.jpg" />
 
 ### 3. Game copies
 
@@ -53,6 +57,8 @@ Write the text fans see throughout the game. Each field comes with a default you
 - **Result screen** - choose one of two styles:
   - **Single** - one title for every result.
   - **Score based** - a different title depending on how many tries the fan needed, from 1 to 6, plus a title for when they don't find the word.
+
+<Image align="center" width="600px" src="https://files.readme.io/23d138227a32c35f808bd7b557eb1cdf81d14d32154666c08e5cea5f0da3ffcb-gtw-3-game-copies.jpg" />
 
 ### 4. Word database
 
@@ -69,9 +75,13 @@ Prefer not to type each word? You have two faster options:
 - **Bulk upload words** - download the template, fill in your dates and words, and upload it.
 - **Generate using AI** - type a topic (for example, your sport or club), pick a word length and click **Generate**. A set of daily words is created for you to review and edit. Turn on **Overwrite current** only if you want to replace words you've already added.
 
+<Image align="center" width="600px" src="https://files.readme.io/0e7faa06d89747d9bd029722d13d7226a4d9b52421c211dea42a537323f78186-gtw-4a-word-database.jpg" />
+
 **Add hints**
 
 Click the bulb icon next to a word to add up to 6 short hints. Press Enter or **Add** after each one, then **Save**. During the game, fans tap the bulb to reveal hints one at a time. The number on the bulb shows how many hints a word has.
+
+<Image align="center" width="380px" src="https://files.readme.io/85ddf8465fc96599fb71dc29ca3f1c3bcdb45bb50d18bc98744fc23a17f8e620-gtw-4b-hints.jpg" />
 
 **Choose which guesses are accepted**
 
@@ -102,12 +112,18 @@ Make the game match your brand. Each tab has a live preview, so you can see your
 - **Fonts** - one font for the letters in the word grid, and one for all other text.
 - **Background** - a solid colour or an image. For images, we recommend 1080 x 1920 pixels.
 
+<Image align="center" width="600px" src="https://files.readme.io/0c274f4a3eacbfdf4dff5e8a31cb071ced4231064da2475fd3b4451b415eef66-gtw-5a-theme-brand.jpg" />
+
 **Screen by screen**
 
 Use the tabs to style each screen: Welcome, End, Game, How to play, Rules, Result & Stats, Hint screen, Leaderboard and Settings. For example:
 
 - **Game screen** - reorder the logos in the header, and set the colours of the letter tiles for each state (default, correct, wrong position and not in the word) and of the keyboard.
 - **Hint screen** - set the colours of the hints panel, the revealed and locked hints, and the **Reveal next hint** button.
+
+<Image align="center" width="600px" src="https://files.readme.io/8c60c8873e4dd1e1d221a5a131e5d4aff092d6def119f4e85c854796a4ffd10b-gtw-5b-theme-game-screen.jpg" />
+
+<Image align="center" width="600px" src="https://files.readme.io/781228083efc232904d05f062691cfb5e821b17580858b0c14d207aed57169e2-gtw-5c-theme-hint-screen.jpg" />
 
 The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
 
@@ -116,6 +132,8 @@ The layout of the game stays the same. You can change colours, images, fonts and
 - **Enable Sharing Stats** - let fans share their result.
 - **Next Best Action** - add a button on the result screen that sends fans somewhere next, such as another game or a page in your app. Set the button label (up to 25 characters) and the link.
 - **Enable Countdown** - after today's game, show a countdown to the next word.
+
+<Image align="center" width="600px" src="https://files.readme.io/fff89d2854ce64d1b30d35f5d1ba3db3cbd52844498cdfb7d74f68c5e31e6e3b-gtw-6-social-features.jpg" />
 
 ### 7. Rewards
 
@@ -126,6 +144,8 @@ Turn on **Configure points per action** to award points.
 - **Reward items** - pick at least one reward item. The first (primary) reward item is the one fans collect their points in.
 - **Leaderboards** - choose which leaderboards to create: **Overall**, **Weekly** and **Monthly**.
 - **Show Points** - show points in the game, with your own label (for example, "Points" or "Coins").
+
+<Image align="center" width="600px" src="https://files.readme.io/3e3f2b53aa00c2cea21fbf4f6853f3c97b5e83d6c787e2715bc5aa4991d14f28-gtw-7-rewards.jpg" />
 
 > 📘 Good to know
 >
@@ -145,11 +165,15 @@ Offer the game in more than one language.
 
 Translate the text on each screen. Pick a language and a screen, then type the translations, use **Get AI Translations** to create a first draft, or use **Export** and upload a CSV to translate everything at once.
 
+<Image align="center" width="600px" src="https://files.readme.io/ab3f735a0fb2d62010e8bc270cea60a18283703c70dfd06419f999a6eb5c78a0-gtw-8-localization.jpg" />
+
 ### 9. Live game manager
 
 - **Upcoming word** - check the next word that will go live.
 - **Publish Game** - make your game live. Once live, you can **Unpublish** it at any time.
 - **Update Notification Email** - add the email addresses that should receive notifications about this game.
+
+<Image align="center" width="600px" src="https://files.readme.io/c2906b489d774f27a3d1e67ed3d6260ef613507e2dd880e6a351495483ee25a9-gtw-9-live-game-manager.jpg" />
 
 ## After you publish
 
