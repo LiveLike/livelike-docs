@@ -33,7 +33,7 @@ Below is a list of analytics events triggered in Guess What, along with their de
 
 
 
-        *(not included default event properties as outlined[here](https://dash.readme.com/project/livelike/v1/docs/arcade-analytics) )*
+        *(not included default event properties as outlined[here](https://docs.livelike.com/docs/arcade-analytics) )*
       </th>
 
       <th>
