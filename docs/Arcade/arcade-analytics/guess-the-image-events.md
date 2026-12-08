@@ -25,7 +25,7 @@ Below is a list of analytics events triggered in Guess The Image, along with the
       <th style={{ textAlign: "left" }}>
         **Event Properties**
 
-        _(not included default event properties as outlined [here](https://dash.readme.com/project/livelike/v1/docs/arcade-analytics) )_
+        _(not included default event properties as outlined [here](https://docs.livelike.com/docs/arcade-analytics) )_
       </th>
 
       <th style={{ textAlign: "left" }}>
@@ -82,7 +82,7 @@ Below is a list of analytics events triggered in Guess The Image, along with the
 
       <td style={{ textAlign: "left" }}>
         `total_game_attempts`(number)  
-        `pixelation_mode` (boolean)  
+        `pixelation_mode` (on, off)  
         `top_win_streak` (number)  
         `play_streak` (number)  
         `games_played` (number)  
@@ -106,7 +106,7 @@ Below is a list of analytics events triggered in Guess The Image, along with the
 
       <td style={{ textAlign: "left" }}>
         `total_game_attempts` (number)  
-        `pixelation_mode` (boolean)  
+        `pixelation_mode` (on, off)  
         `top_win_streak` (number)  
         `play_streak` (number)  
         `games_played` (number)  
@@ -146,7 +146,7 @@ Below is a list of analytics events triggered in Guess The Image, along with the
       </td>
 
       <td style={{ textAlign: "left" }}>
-        When the user clicks the Play Again button after the game is over.
+        When the user clicks the Stats button or views stats.
       </td>
 
       <td style={{ textAlign: "left" }}>
