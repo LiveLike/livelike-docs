@@ -1,6 +1,6 @@
 ---
 title: Engagement Strategies
-hidden: false
+hidden: true
 ---
 The game gets fans to play once. The strategy around it gets them to come back. These are the patterns we see work across Arcade programmes.
 
