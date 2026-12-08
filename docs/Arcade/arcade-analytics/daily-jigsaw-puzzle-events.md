@@ -4,6 +4,10 @@ hidden: false
 ---
 Below is a list of analytics events triggered in Daily Jigsaw Puzzle, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Daily Jigsaw Puzzle. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 ### **Event List**
 
 <Table align={["left","left","left","left"]}>
@@ -126,7 +130,7 @@ Below is a list of analytics events triggered in Daily Jigsaw Puzzle, along with
         **language\_switched**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user confirms a language change in Settings.
+        When the user confirms a language change in Settings. Only sent if more than one language is enabled.
       </td>
       <td style={{ textAlign: "left" }}>
         `language` (the newly selected locale)  
@@ -159,7 +163,7 @@ Below is a list of analytics events triggered in Daily Jigsaw Puzzle, along with
         **click\_button**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user taps a button not covered by the events above.
+        When the user taps a button not covered by the events above. Leaderboard buttons are only sent if a leaderboard is enabled.
       </td>
       <td style={{ textAlign: "left" }}>
         `button_name` (mute, unmute, stats, daily, weekly, monthly, linked\_leaderboard, load\_more, previous\_day, next\_day)  
