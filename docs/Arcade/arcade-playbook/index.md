@@ -43,4 +43,3 @@ Games work best as part of a loop, not as one-off activations. A fan should alwa
 | [Engagement Strategies](https://docs.livelike.com/docs/arcade-engagement-strategies) | Plan a programme that builds habits, not spikes |
 | [Sponsorship and Monetisation](https://docs.livelike.com/docs/arcade-sponsorship-and-monetisation) | Turn games into partner and revenue value |
 | [Launch and Measure](https://docs.livelike.com/docs/arcade-launch-and-measure) | Go live and know what to track |
-| [Running an Arcade Demo](https://docs.livelike.com/docs/arcade-running-a-demo) | Prepare a demo and answer common questions |
