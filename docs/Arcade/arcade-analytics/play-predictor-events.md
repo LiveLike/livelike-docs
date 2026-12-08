@@ -12,6 +12,10 @@ next:
 ---
 Below is a list of analytics events triggered in Play Predictor, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Play Predictor. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 > **Note:** For a practical implementation reference, explore our [demo](https://stackblitz.com/edit/react-vxwfaksw?file=analytics-service.js), where event listeners have been integrated and forwarded to Google Analytics (GA).
 
 ### **Event List**
