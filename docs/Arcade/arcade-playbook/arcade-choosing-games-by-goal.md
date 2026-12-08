@@ -2,11 +2,11 @@
 title: Choosing Games by Goal
 hidden: false
 ---
-Start with what the brand wants to achieve, then pick the games. A small set of well-chosen games usually beats a long list.
+Start with what you want to achieve, then pick the games. A small set of well-chosen games usually beats a long list.
 
 ## Match the goal to the games
 
-| If the brand wants to... | Start with | Why it works |
+| If you want to... | Start with | Why it works |
 | :--- | :--- | :--- |
 | **Build a daily habit** | Guess The Word, MatchUp, Daily Jigsaw Puzzle | One shared puzzle a day gives fans a reason to open the app every day. |
 | **Own match day** | Play Predictor, Bingo, pre-match Trivia | Fans have something to do before, during and after the event. |
@@ -42,12 +42,12 @@ Think in seasons, not single activations. A simple calendar keeps the programme 
 | **Tournaments and playoffs** | One big shared moment | Bracket Challenge, special Trivia packs |
 | **Off-season** | Keep fans earning with no live events | History Trivia, Daily Jigsaw Puzzle, skill game tournaments |
 
-## Questions to ask before choosing
+## Questions to think through
 
 - Who is the audience, and how do they use the app or site today?
 - What does success look like: daily visits, time spent, sign-ups, sponsor value or something else?
 - Is there a live data feed for fixtures and results, or will content be added in the CMS?
-- Who will run the games day to day, and how much content can they create?
+- Who will run the games day to day, and how much content can your team create?
 - Are fans signed in? Saved progress, streaks and rewards work best with a login.
 - What rewards are available, and who handles redemption?
 - Where will the games sit? A prominent spot on the home screen makes a big difference.
