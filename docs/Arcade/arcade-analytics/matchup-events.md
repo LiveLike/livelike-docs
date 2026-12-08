@@ -4,6 +4,10 @@ hidden: false
 ---
 Below is a list of analytics events triggered in MatchUp, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in MatchUp. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 ### **Event List**
 
 <Table align={["left","left","left","left"]}>
@@ -108,7 +112,7 @@ Below is a list of analytics events triggered in MatchUp, along with their detai
         **click\_share**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user clicks the Share button after the game is over.
+        When the user clicks the Share button after the game is over (if enabled).
       </td>
       <td style={{ textAlign: "left" }}>
         —
@@ -143,7 +147,7 @@ Below is a list of analytics events triggered in MatchUp, along with their detai
         **visit\_page**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user visits a page.
+        When the user opens the leaderboard (if enabled).
       </td>
       <td style={{ textAlign: "left" }}>
         `page_name` (leaderboard)
@@ -158,7 +162,7 @@ Below is a list of analytics events triggered in MatchUp, along with their detai
         **click\_button**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user clicks an in-game button.
+        When the user clicks an in-game button. `hint` is only sent if hints are enabled.
       </td>
       <td style={{ textAlign: "left" }}>
         `button_name` (clear, shuffle, hint)
