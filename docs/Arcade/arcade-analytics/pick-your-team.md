@@ -12,6 +12,10 @@ next:
 ---
 Below is a list of analytics events triggered in Pick Your Team, along with their details.
 
+> 📘 Good to know
+>
+> These are examples of the front-end events currently captured in Pick Your Team. Some events are only sent when the related feature is turned on for your game (for example sharing, leaderboards, sponsors or groups), so not every event will appear in every setup. To confirm the exact list of events for your integration, please reach out to your LiveLike team.
+
 **Note:** For a practical implementation reference, explore our [demo](https://stackblitz.com/edit/vitejs-vite-g5txt3ae?file=package.json), where event listeners have been integrated and forwarded to Google Analytics (GA).
 
 ### **Event List**
@@ -87,7 +91,7 @@ Below is a list of analytics events triggered in Pick Your Team, along with thei
         **view\_fixture**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user views a fixture card.
+        When the user views a fixture card. Only sent if the game uses fixtures.
       </td>
       <td style={{ textAlign: "left" }}>
         `fixture_details` (team names, date, start time)  
@@ -109,7 +113,7 @@ Below is a list of analytics events triggered in Pick Your Team, along with thei
       </td>
       <td style={{ textAlign: "left" }}>
         `team_name` (custom name of the team)  
-        `choosen_team` (name of the team, e.g. Chelsea)  
+        `choosen_team` (name of the team the user picked, e.g. Team A)  
         `fixture_detail`  
         `fixture_name`  
         `fixture_id`  
@@ -170,7 +174,7 @@ Below is a list of analytics events triggered in Pick Your Team, along with thei
         **click\_share**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user clicks the Share button after game over.
+        When the user clicks the Share button after game over (if enabled).
       </td>
       <td style={{ textAlign: "left" }}>
         `fixture_name`  
@@ -188,7 +192,7 @@ Below is a list of analytics events triggered in Pick Your Team, along with thei
         **click\_download**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user clicks the Download button after game over.
+        When the user clicks the Download button after game over (if enabled).
       </td>
       <td style={{ textAlign: "left" }}>
         `fixture_name`  
@@ -206,7 +210,7 @@ Below is a list of analytics events triggered in Pick Your Team, along with thei
         **click\_edit**
       </td>
       <td style={{ textAlign: "left" }}>
-        When the user clicks the Edit button after game over.
+        When the user clicks the Edit button after game over (if enabled).
       </td>
       <td style={{ textAlign: "left" }}>
         `fixture_name`  
