@@ -2,7 +2,7 @@
 title: Sponsorship and Monetisation
 hidden: false
 ---
-Every Arcade game is a branded surface that fans choose to spend time with. That makes games a natural fit for partners, and gives brands a way to show partners real, measurable participation.
+Every Arcade game is a branded surface that fans choose to spend time with. That makes games a natural fit for partners, and gives you a way to show partners real, measurable participation.
 
 ## Ways a partner can show up
 
@@ -30,7 +30,7 @@ Games are a fair value exchange: fans share details or sign in, and get somethin
 
 ## Advertising inside games
 
-Games can also carry ad placements, such as a short video or display ad before gameplay, native placements inside the game, or rewarded ads that give an extra attempt. These are discussed case by case, so please check with your LiveLike team for what fits a given programme.
+Games can also carry ad placements, such as a short video or display ad before gameplay, native placements inside the game, or rewarded ads that give an extra attempt. These are discussed case by case, so please check with your LiveLike team for what fits your programme.
 
 ## Show the value
 
