@@ -6,14 +6,166 @@ Below is a list of analytics events triggered in Bracket Challenge, along with t
 
 ### **Event List**
 
-| **Event Name** | **Event Trigger Condition** | **Event Properties** *(not included default event properties as outlined [here](https://docs.livelike.com/docs/arcade-analytics))* | **Event Description** |
-| :--- | :--- | :--- | :--- |
-| **visit\_page** | When the user lands on a bracket page. | `page_name` (welcome\_page, phase1, knockout) | Tracks user navigation between pages. |
-| **click\_group** | When the user opens a group. | `group_name` (e.g. mls, liga\_mx) | Tracks group opens. |
-| **round\_completed** | When the user completes Phase 1, Knockout or Tie-Breaker. | `round_name` (group\_name, phase1, knockout, tie-breaker)<br />`is_edit` (boolean) | Tracks round completion. |
-| **game\_completed** | Every time the user clicks Submit. | `total_predictions`<br />`champion` (name of the champion)<br />`is_journey_final_step` (boolean)<br />`is_edit` (boolean; true when the user edits and resubmits) | Captures bracket submissions. |
-| **edit\_bracket** | When the user edits the bracket before lock. | — | Tracks bracket edits. |
-| **view\_leaderboard** | When the user views the leaderboard. | `rank` (number) | Tracks leaderboard views. |
-| **click\_share** | When the user clicks the Share button. | — | Tracks sharing. |
-| **view\_results** | When the user views the results popup. | `total_points`<br />`correct_predictions`<br />`incorrect_predictions` | Tracks result views. |
-| **click\_how\_to\_play** | When the user clicks How to Play. | — | Tracks help views. |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+        **Event Name**
+      </th>
+      <th style={{ textAlign: "left" }}>
+        **Event Trigger Condition**
+      </th>
+      <th style={{ textAlign: "left" }}>
+        **Event Properties**
+
+        _(not included default event properties as outlined [here](https://docs.livelike.com/docs/arcade-analytics) )_
+      </th>
+      <th style={{ textAlign: "left" }}>
+        **Event Description**
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **visit\_page**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user lands on a bracket page.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `page_name` (welcome\_page, phase1, knockout)
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks user navigation between pages.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **click\_group**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user opens a group.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `group_name` (e.g. mls, liga\_mx)
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks group opens.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **round\_completed**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user completes Phase 1, Knockout or Tie-Breaker.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `round_name` (group\_name, phase1, knockout, tie-breaker)  
+        `is_edit` (boolean)
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks round completion.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **game\_completed**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Every time the user clicks Submit.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `total_predictions`  
+        `champion` (name of the champion)  
+        `is_journey_final_step` (boolean)  
+        `is_edit` (boolean; true when the user edits and resubmits)
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Captures bracket submissions.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **edit\_bracket**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user edits the bracket before lock.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        —
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks bracket edits.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **view\_leaderboard**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user views the leaderboard.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `rank` (number)
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks leaderboard views.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **click\_share**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user clicks the Share button.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        —
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks sharing.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **view\_results**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user views the results popup.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        `total_points`  
+        `correct_predictions`  
+        `incorrect_predictions`
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks result views.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        **click\_how\_to\_play**
+      </td>
+      <td style={{ textAlign: "left" }}>
+        When the user clicks How to Play.
+      </td>
+      <td style={{ textAlign: "left" }}>
+        —
+      </td>
+      <td style={{ textAlign: "left" }}>
+        Tracks help views.
+      </td>
+    </tr>
+  </tbody>
+</Table>
