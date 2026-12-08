@@ -1,6 +1,6 @@
 ---
 title: Launch and Measure
-hidden: false
+hidden: true
 ---
 A strong launch comes down to a few things: the right games, enough content, a clear place in your app or site, and an agreed way to measure success.
 
