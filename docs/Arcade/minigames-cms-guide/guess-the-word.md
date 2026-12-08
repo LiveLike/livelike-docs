@@ -10,67 +10,113 @@ metadata:
 next:
   description: ''
 ---
-Guess The Word (GTW) is a daily word puzzle game where players have six attempts to guess the correct word. Each guess provides color-coded feedback, helping players identify correct letters and positions. The game features customizable word lengths, themed word lists, and refreshes daily to maintain player engagement.
+Guess The Word is a daily word puzzle. Every fan gets the same hidden word and a set number of tries to guess it. After each guess, coloured tiles show which letters are correct and in the right place. A new word goes live every day, which makes it a great daily habit for your fans.
 
-**CMS Setup**
+## Find the game
 
-GTW (Guess The Word) is available in the experiences list.
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
+2. Under **Knowledge**, select **Guess The Word**.
 
-<Image align="center" width="600px" src="https://files.readme.io/b168f6551190ec686ce15f7e3d7be670a51f38974147cf90de3096a598366d9f-Screenshot_2025-08-13_at_10.02.17.png" />
+You'll see every Guess The Word game in your application, with its status (**Draft** or **Active**), who created it and when it was last updated.
 
-To begin, either select an existing game or click "Create New" to start fresh. The setup process consists of 6 key steps.
+| Option | What it does |
+| :--- | :--- |
+| **Create New** | Start a new game from scratch |
+| **Game Instances** | See and manage all your games |
+| **Activity Logs** | See recent changes made to your games |
+| **What's New** | Read about the latest updates to the game |
 
-<Image align="center" src="https://files.readme.io/05ad214c6ede453c044b22c4f619ea85e079d50446db7e09fb3758142b4d1e03-ttt.gif" />
+Click the **⋯** menu next to a game to **Preview**, **Edit**, **Rename**, **Delete**, **Pin** it to the top of the list, get its **Embed Code**, or **Publish** / **Unpublish** it.
 
-1. **Game Settings**
-   1. Game Timezone: Set primary timezone (e.g., Asia/Kolkata) based on target audience
-   2. Word Reset Time: Configure daily refresh time in 24-hour format (e.g., 07:00)
-   3. Game Start Date: Define launch date (e.g., December 17th, 2024)\
-      Tip: Align launch with marketing activities
+## Set up your game
 
-<Image align="center" width="650px" src="https://files.readme.io/3658431b18236b9aab0d32cbb56d0fef191359be41f47a1c489bf066409e4f59-Screenshot_2024-12-18_at_10.56.09.png" />
+Setup takes 9 steps. Click **Next Step** to save each step and move on. You can come back and edit any step later.
 
-<br />
+### 1. Game settings
 
-2. **Game Copies** Configure game text elements:
-   1. Welcome screen with custom greeting and start button
-   2. End screen with closing message
-   3. Result screen with two display types: Single/Score Based
+- **Game Start Date** - the first day your game goes live. Tip: line it up with your launch promotion.
+- **Word Reset Time (UTC)** - when the new word goes live each day. The summary shows the time in your local timezone, so you can check it suits your fans.
+
+### 2. Rules setup
+
+Set up the **How to play** screen that explains the game to new players.
+
+- **Rules title** and **Rules information** - format the text with bold, italics and links.
+- **Terms & Conditions URL** - link to your terms, if needed.
+
+### 3. Game copies
+
+Write the text fans see throughout the game.
+
+- **Welcome screen** - a welcome message and the start button label.
+- **End screen** - the message shown when the game is over.
+- **Result screen** - choose one of two styles:
+  - **Single** - one title for every result.
+  - **Score based** - a different title depending on how many tries the fan needed, from 1 to 6, plus a title for when they don't find the word.
 
 <Image align="center" src="https://files.readme.io/f0d1224c5d53067e314e8e7b33aba769bb095d3b0abdaed4c9d8356038518139-ScreenRecording2024-12-18at10.59.15-ezgif.com-video-to-gif-converter.gif" />
 
-3. **Word Database**
-   1. You can set up target words for each date, with support for word lengths ranging from 5 to 10 letters.
-   2. The platform provides fields to enter different word lengths per day, helping you create varied and engaging gameplay.
-   3. By default, we provide a database of per-configured words for 100days.
-   4. Currently, manual word entry is the supported method for adding words to the database. You can add or delete the rows and columns to manage the words.
-   5. **Upload allowed word:** If your game includes words not found in the standard dictionary, you can upload a CSV file containing custom words that match your theme. These will be recognized as valid entries during gameplay else the words entered if not part of the dictionary will throw an error.
-   6. **New Updates** allows you to toggle off support for Dictionary words or define the cadence of when the word should go live, either daily, weekly or custom. Just click on the date and pick the date you want the word to go-live on.
+### 4. Word database
+
+Add the words for each day.
+
+- **Word list** - one row per day, with a column for each word length. Use **Add New Column** to add another word length and **Add new row** to add another day. Turn on **Show in local timezone** to see dates in your own timezone.
+- **Bulk upload words** - download the template, fill in your words and dates, and upload it.
+- **Generate using AI** - create a set of words automatically, then review and edit them.
+- **Upload allowed words** - if your words aren't in the standard dictionary, such as player or team names, upload a CSV of extra words that fans are allowed to guess.
+- **Disable dictionary words** - only accept the words in your own list.
+- **Allow playing same word until next word is added** - keeps the game playable if you haven't added the next day's word yet.
+- **Enable Prefill Letters** - show some letters to fans at the start, to make the puzzle easier.
+
+> 📘 Good to know
+>
+> Load at least a few weeks of words before you launch, so the game never runs out.
 
 <Image align="center" src="https://files.readme.io/ea25ca9686b59ac764e6db480e680566118ab2cd093f5ea91a0035a676c85514-ezgif-2-9b6a19bee6.gif" />
 
-4. **Theme Setup**
-   1. In this step, you can customize the visual branding and theme elements of your game.
-   2. This is part of the game's customization process, allowing you to maintain brand consistency and create a unique visual identity for your GTW implementation. The theme setup ensures your game matches your brand's visual guidelines and style requirements.
-   3. **Please note:**
-      1. The structure of the game stays the same. Poistioning, adding and resizing of components cannot be done
-      2. Only colors/background images and text copies can be customised
-      3. Brand Logo -  Max size: 42x300 pixels
-      4. Game Font: Applied to all text except letters inputed in the Grid.
-      5. Grid Font: Applied to only Letters in the Grid.
-      6. Game logo: Max size: 42x300 pixels
-      7. Sponsor Logo: Max size: 42x300 pixels
-      8. Background image: Recommended size 1080x1920 , max size 1mb
+### 5. Theme setup
+
+Make the game match your brand.
+
+- **Theme** - use an existing theme, create a new one, or upload a theme file. You can also download a theme to reuse it in another game.
+- **Logos** - your brand logo (recommended aspect ratio 4:1) and a sponsor logo, each with an optional link.
+- **Game logo** - show the game name as text or upload a logo image.
+- **Fonts** - one font for the letters in the word grid, and one for all other text.
+- **Background** - a solid colour or an image. For images, we recommend 1080 x 1920 pixels.
+- **Screens** - fine-tune colours and copy for each screen: welcome, end, game, how to play, rules, result and stats, hints, leaderboard and settings.
+
+The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
 
 <Image align="center" src="https://files.readme.io/7068cc08423bfee8b8806475ddc8be970380b516e77f854739ff54ee5b05cd3c-ezgif-5-70918d4920.gif" />
 
-5. **Social features**
-   1. The section includes toggles for showing user stats and enabling stat sharing capabilities.
-   2. Players can customize a share message (defaulted to "Join me in today's word puzzle") to invite others. The Deeplink feature allows configuration of deep linking functionality, along with a countdown toggle that display a countdown when today's game ends but the new game hasn't started yet,indicating when the next game day begins.
-   3. Count Down features when enabled displays a countdown when today's game ends but the new game hasn't started yet, indicating when the next game day begins.
+### 6. Social features
 
-<Image align="center" src="https://files.readme.io/f134fd99d7fecb15e2804be8fa608b733bf4dce6d461c0b9cdfe1446bcc1a754-Screenshot_2025-08-13_at_10.04.57.png" />
+- **Enable Sharing Stats** - let fans share their result.
+- **Next Best Action** - add a button on the result screen that sends fans somewhere next, such as another game or a page in your app. Set the button label (up to 25 characters) and the link.
+- **Enable Countdown** - after today's game, show a countdown to the next word.
 
-6. **Live Game Manager**
-   1. This section provides real-time management capabilities for your GTW game.
-   2. This interface includes a "Publish Game" button for launching your game and displays a word timeline.
+### 7. Rewards
+
+- **Points** - award points for actions in the game. This is the recommended way to give points.
+- **Rewards & Leaderboards** - turn on rewards and a leaderboard for the game.
+- **Reward table (legacy)** - if you use an older reward table, link it to your leaderboard in the LiveLike CMS.
+
+### 8. Localization
+
+Offer the game in more than one language.
+
+- **Language** - add languages by code (for example, `en` for English), pick the default, and choose whether fans can switch language.
+- **Font** - set a font for each language.
+- **Keyboard** - pick the default keyboard layout and choose whether fans can switch it.
+- **Game Content** - translate the game's text for each language.
+
+### 9. Live game manager
+
+- **Publish Game** - make your game live. Once live, you can **Unpublish** it at any time.
+- **Notification Email** - add an email address to receive updates about your game.
+
+## After you publish
+
+- Use **Preview** to play the game as a fan would.
+- Use **Embed Code** to add the game to your site or app. See the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
+- Track how fans play with [Guess The Word Events](https://docs.livelike.com/docs/guess-the-word-events).
