@@ -25,7 +25,7 @@ Below is a list of analytics events triggered in Guess The Word, along with thei
       <th style={{ textAlign: "left" }}>
         **Event Properties**
 
-        _(not included default event properties as outlined[here](https://dash.readme.com/project/livelike/v1/docs/arcade-analytics) )_
+        _(not included default event properties as outlined[here](https://docs.livelike.com/docs/arcade-analytics) )_
       </th>
 
       <th style={{ textAlign: "left" }}>
@@ -147,7 +147,7 @@ Below is a list of analytics events triggered in Guess The Word, along with thei
       </td>
 
       <td style={{ textAlign: "left" }}>
-        When user clicks on play again button after game over.
+        When the user clicks the Stats button or views stats.
       </td>
 
       <td style={{ textAlign: "left" }}>
