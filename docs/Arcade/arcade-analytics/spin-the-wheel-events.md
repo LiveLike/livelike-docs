@@ -27,7 +27,7 @@ Below is a list of analytics events triggered in Spin The Wheel, along with thei
       <th>
         **Event Properties**
 
-        _(not included default event properties as outlined [here](https://dash.readme.com/project/livelike/v1/docs/arcade-analytics) )_
+        _(not included default event properties as outlined [here](https://docs.livelike.com/docs/arcade-analytics) )_
       </th>
 
       <th>
@@ -83,7 +83,7 @@ Below is a list of analytics events triggered in Spin The Wheel, along with thei
       </td>
 
       <td>
-        `spin_type` (string)
+        `spin_type` (free, paid, quest)
       </td>
 
       <td>
@@ -101,9 +101,9 @@ Below is a list of analytics events triggered in Spin The Wheel, along with thei
       </td>
 
       <td>
-        `outcome_type` (string)
+        `outcome_type` (win, lose)
 
-        `reward_type` (string)
+        `reward_type` (points, coupon, spins, none)
       </td>
 
       <td>
@@ -121,7 +121,7 @@ Below is a list of analytics events triggered in Spin The Wheel, along with thei
       </td>
 
       <td>
-        `error_reason`(string)
+        `error_reason` (no\_spin\_left, expired, invalid, timeout)
       </td>
 
       <td>
@@ -157,7 +157,7 @@ Below is a list of analytics events triggered in Spin The Wheel, along with thei
       </td>
 
       <td>
-        `page_name` (string)
+        `page_name` (welcome, info, game, reward\_history)
       </td>
 
       <td>
