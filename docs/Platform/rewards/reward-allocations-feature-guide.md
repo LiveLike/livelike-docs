@@ -3,7 +3,7 @@ title: Reward Allocations
 excerpt: >-
   Split a reward item's points into named pools that can be spent only on the
   products you choose.
-hidden: false
+hidden: true
 ---
 ## Overview
 
