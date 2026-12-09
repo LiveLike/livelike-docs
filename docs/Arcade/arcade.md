@@ -38,28 +38,28 @@ next:
 - **Guess The Word**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/guess-the-word-2.28.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/guess-the-word-2.28.2.js"></script>
 
 ```
 
 - **Guess The Image**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/guess-the-image-1.14.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/guess-the-image-1.14.1.js"></script>
 
 ```
 
 - **Trivia**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/trivia-1.24.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/trivia-1.25.1.js"></script>
 
 ```
 
 - **Pick Your Team**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/pick-your-team-1.35.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/pick-your-team-1.35.1.js"></script>
 ```
 
 - **Play Predictor**: Add the following script tag to your HTML page:
@@ -72,14 +72,14 @@ next:
 - **Guess What**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/guess-what-1.11.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/guess-what-1.12.2.js"></script>
 
 ```
 
 - **Spin The Wheel**: Add the following script tag to your HTML page:
 
 ```html
-<script type="module" src="https://arcade-web.livelikecdn.com/spin-the-wheel-1.9.0.js"></script>
+<script type="module" src="https://arcade-web.livelikecdn.com/spin-the-wheel-1.10.0.js"></script>
 
 ```
 
@@ -117,6 +117,30 @@ next:
 
 ```html
 <script type="module" src="https://arcade-web.livelikecdn.com/daily-jigsaw-puzzle-0.1.1.js"></script>
+```
+
+<br />
+
+- **Matchup**: Add the following script tag to your HTML page:
+
+```html
+<script type="module" src="https://arcade-web.livelikecdn.com/matchup-0.9.1.js"></script>
+```
+
+<br />
+
+- **Guess Matrix**: Add the following script tag to your HTML page:
+
+```html
+<script type="module" src="https://arcade-web.livelikecdn.com/guess-matrix-0.1.0.js"></script>
+```
+
+<br />
+
+- **Bracket Challenge**: Add the following script tag to your HTML page:
+
+```html
+<script type="module" src="https://arcade-web.livelikecdn.com/bracket-challenge-0.10.0.js"></script>
 ```
 
 <br />
@@ -197,15 +221,33 @@ next:
 <ll-predictor-plus accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId} lang="en"></ll-predictor-plus>
 ```
 
+> 📘
+>
+> **Note:** `lang` is optional. If you don't pass it, `<ll-predictor-plus>` will automatically pick configured default language.
+
 - #### **Daily Jigsaw Puzzle**
 
 ```html html
 <ll-djp accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId}></ll-djp>
 ```
 
-> 📘
->
-> **Note:** `lang` is optional. If you don't pass it, `<ll-predictor-plus>` will automatically pick configured default language.
+- #### **Matchup**
+
+```html html
+<ll-matchup accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId}></ll-matchup>
+```
+
+- #### **Guess Matrix**
+
+```html html
+<ll-guess-matrix accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId}></ll-guess-matrix>
+```
+
+- #### **Bracket Challenge**
+
+```html html
+<ll-bracket-challenge accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId}></ll-bracket-challenge>
+```
 
 ### Required Parameters:
 
