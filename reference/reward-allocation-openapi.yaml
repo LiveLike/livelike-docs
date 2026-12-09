@@ -387,6 +387,7 @@ paths:
                 properties:
                   detail:
                     type: string
+      x-internal: false
     patch:
       operationId: update_reward_item_allocation
       summary: Partially update a reward item allocation
