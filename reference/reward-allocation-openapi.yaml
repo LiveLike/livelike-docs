@@ -11,10 +11,14 @@ security:
   - BearerAuth: []
 tags:
   - name: Reward Allocations
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Producer access token for writes; any valid token for reads.
 paths:
   /api/v1/reward-items/{reward_item_id}/allocations/:
-    parameters:
-      - $ref: '#/components/parameters/RewardItemId'
     get:
       operationId: list_reward_item_allocations
       summary: List reward item allocations
@@ -24,10 +28,19 @@ paths:
       tags:
         - Reward Allocations
       parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
         - in: query
           name: status
           schema:
-            $ref: '#/components/schemas/AllocationStatus'
+            type: string
+            enum:
+              - active
+              - archived
           description: Only return allocations with this status.
         - in: query
           name: page
@@ -45,10 +58,53 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedAllocationList'
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  next:
+                    type: string
+                    nullable: true
+                  previous:
+                    type: string
+                    nullable: true
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          readOnly: true
+                        key:
+                          type: string
+                          maxLength: 200
+                          example: gold-tier
+                        name:
+                          type: string
+                          maxLength: 255
+                          example: Gold Tier
+                        status:
+                          type: string
+                          enum:
+                            - active
+                            - archived
+                          readOnly: true
+                      required:
+                        - id
+                        - key
+                        - name
+                        - status
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
     post:
       operationId: create_reward_item_allocation
       summary: Create a reward item allocation
@@ -57,19 +113,68 @@ paths:
         producer access token.
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllocationCreate'
+              type: object
+              properties:
+                key:
+                  type: string
+                  maxLength: 200
+                  pattern: ^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$
+                  description: >-
+                    Unique per reward item and immutable. Lowercased on save.
+                    Letters, numbers, hyphens and underscores; must start and
+                    end with a letter or number. `general_allocation` is
+                    reserved.
+                  example: gold-tier
+                name:
+                  type: string
+                  maxLength: 255
+                  example: Gold Tier
+              required:
+                - key
+                - name
       responses:
         '201':
           description: Created
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '400':
           description: >-
             Invalid key format, the reserved key `general_allocation`, or a key
@@ -77,31 +182,96 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ValidationError'
+                type: object
+                properties:
+                  key:
+                    type: array
+                    items:
+                      type: string
+                  name:
+                    type: array
+                    items:
+                      type: string
+                example:
+                  key:
+                    - '''general_allocation'' is a reserved key and cannot be used.'
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          description: Missing or insufficient credentials (401 or 403).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
   /api/v1/reward-items/{reward_item_id}/allocations/{allocation_id}/:
-    parameters:
-      - $ref: '#/components/parameters/RewardItemId'
-      - $ref: '#/components/parameters/AllocationId'
     get:
       operationId: get_reward_item_allocation
       summary: Get a reward item allocation
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: allocation_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
     put:
       operationId: replace_reward_item_allocation
       summary: Update a reward item allocation
@@ -110,64 +280,210 @@ paths:
         different key is rejected. `status` is ignored.
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: allocation_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllocationCreate'
+              type: object
+              properties:
+                key:
+                  type: string
+                  maxLength: 200
+                  pattern: ^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$
+                  description: >-
+                    Unique per reward item and immutable. Lowercased on save.
+                    Letters, numbers, hyphens and underscores; must start and
+                    end with a letter or number. `general_allocation` is
+                    reserved.
+                  example: gold-tier
+                name:
+                  type: string
+                  maxLength: 255
+                  example: Gold Tier
+              required:
+                - key
+                - name
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '400':
           description: Validation error, e.g. `Allocation key cannot be changed.`
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ValidationError'
+                type: object
+                properties:
+                  key:
+                    type: array
+                    items:
+                      type: string
+                  name:
+                    type: array
+                    items:
+                      type: string
+                example:
+                  key:
+                    - Allocation key cannot be changed.
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          description: Missing or insufficient credentials (401 or 403).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
     patch:
       operationId: update_reward_item_allocation
       summary: Partially update a reward item allocation
       description: Only `name` can change. `status` is ignored.
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: allocation_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllocationPatch'
+              type: object
+              properties:
+                key:
+                  type: string
+                  maxLength: 200
+                name:
+                  type: string
+                  maxLength: 255
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '400':
           description: Validation error, e.g. `Allocation key cannot be changed.`
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ValidationError'
+                type: object
+                properties:
+                  key:
+                    type: array
+                    items:
+                      type: string
+                  name:
+                    type: array
+                    items:
+                      type: string
+                example:
+                  key:
+                    - Allocation key cannot be changed.
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          description: Missing or insufficient credentials (401 or 403).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
   /api/v1/reward-items/{reward_item_id}/allocations/{allocation_id}/archive/:
-    parameters:
-      - $ref: '#/components/parameters/RewardItemId'
-      - $ref: '#/components/parameters/AllocationId'
     post:
       operationId: archive_reward_item_allocation
       summary: Archive a reward item allocation
@@ -176,51 +492,154 @@ paths:
         spent. Allocations cannot be deleted; archive them instead.
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: allocation_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '400':
           description: The allocation is not active.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Detail'
+                type: object
+                properties:
+                  detail:
+                    type: string
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          description: Missing or insufficient credentials (401 or 403).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
   /api/v1/reward-items/{reward_item_id}/allocations/{allocation_id}/unarchive/:
-    parameters:
-      - $ref: '#/components/parameters/RewardItemId'
-      - $ref: '#/components/parameters/AllocationId'
     post:
       operationId: unarchive_reward_item_allocation
       summary: Unarchive a reward item allocation
       tags:
         - Reward Allocations
+      parameters:
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: allocation_id
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Allocation'
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    readOnly: true
+                  key:
+                    type: string
+                    maxLength: 200
+                    example: gold-tier
+                  name:
+                    type: string
+                    maxLength: 255
+                    example: Gold Tier
+                  status:
+                    type: string
+                    enum:
+                      - active
+                      - archived
+                    readOnly: true
+                required:
+                  - id
+                  - key
+                  - name
+                  - status
         '400':
           description: The allocation is not archived.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Detail'
+                type: object
+                properties:
+                  detail:
+                    type: string
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          description: Missing or insufficient credentials (401 or 403).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
   /api/v1/profiles/{profile_id}/reward-item-balances/{reward_item_id}/allocation-balances/:
     get:
       operationId: list_profile_allocation_balances
@@ -239,7 +658,12 @@ paths:
           schema:
             type: string
             format: uuid
-        - $ref: '#/components/parameters/RewardItemId'
+        - in: path
+          name: reward_item_id
+          required: true
+          schema:
+            type: string
+            format: uuid
         - in: query
           name: allocation_id
           schema:
@@ -261,7 +685,10 @@ paths:
         - in: query
           name: allocation_status
           schema:
-            $ref: '#/components/schemas/AllocationStatus'
+            type: string
+            enum:
+              - active
+              - archived
         - in: query
           name: page
           schema:
@@ -278,174 +705,64 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedAllocationBalanceList'
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  next:
+                    type: string
+                    nullable: true
+                  previous:
+                    type: string
+                    nullable: true
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          nullable: true
+                          description: '`null` for General allocation.'
+                        allocation_key:
+                          type: string
+                          example: gold-tier
+                        allocation_name:
+                          type: string
+                          example: Gold Tier
+                        allocation_status:
+                          type: string
+                          enum:
+                            - active
+                            - archived
+                        balance:
+                          type: integer
+                          example: 40
         '400':
           description: Invalid profile, reward item, allocation id, key or status.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Detail'
+                type: object
+                properties:
+                  detail:
+                    type: string
         '403':
           description: The token does not belong to this profile.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Detail'
+                type: object
+                properties:
+                  detail:
+                    type: string
         '404':
-          $ref: '#/components/responses/NotFound'
-      x-internal: false
-components:
-  securitySchemes:
-    BearerAuth:
-      type: http
-      scheme: bearer
-      description: Producer access token for writes; any valid token for reads.
-  parameters:
-    RewardItemId:
-      in: path
-      name: reward_item_id
-      required: true
-      schema:
-        type: string
-        format: uuid
-    AllocationId:
-      in: path
-      name: allocation_id
-      required: true
-      schema:
-        type: string
-        format: uuid
-  responses:
-    NotFound:
-      description: Not found.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Detail'
-    Unauthorized:
-      description: Missing or insufficient credentials (401 or 403).
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Detail'
-  schemas:
-    AllocationStatus:
-      type: string
-      enum:
-        - active
-        - archived
-    Allocation:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-          readOnly: true
-        key:
-          type: string
-          maxLength: 200
-          example: gold-tier
-        name:
-          type: string
-          maxLength: 255
-          example: Gold Tier
-        status:
-          allOf:
-            - $ref: '#/components/schemas/AllocationStatus'
-          readOnly: true
-      required:
-        - id
-        - key
-        - name
-        - status
-    AllocationCreate:
-      type: object
-      properties:
-        key:
-          type: string
-          maxLength: 200
-          pattern: ^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$
-          description: >-
-            Unique per reward item and immutable. Lowercased on save. Letters,
-            numbers, hyphens and underscores; must start and end with a letter
-            or number. `general_allocation` is reserved.
-          example: gold-tier
-        name:
-          type: string
-          maxLength: 255
-          example: Gold Tier
-      required:
-        - key
-        - name
-    AllocationPatch:
-      type: object
-      properties:
-        key:
-          type: string
-          maxLength: 200
-        name:
-          type: string
-          maxLength: 255
-    AllocationBalance:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-          nullable: true
-          description: '`null` for General allocation.'
-        allocation_key:
-          type: string
-          example: gold-tier
-        allocation_name:
-          type: string
-          example: Gold Tier
-        allocation_status:
-          $ref: '#/components/schemas/AllocationStatus'
-        balance:
-          type: integer
-          example: 40
-    PaginatedAllocationList:
-      type: object
-      properties:
-        count:
-          type: integer
-        next:
-          type: string
-          nullable: true
-        previous:
-          type: string
-          nullable: true
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Allocation'
-    PaginatedAllocationBalanceList:
-      type: object
-      properties:
-        count:
-          type: integer
-        next:
-          type: string
-          nullable: true
-        previous:
-          type: string
-          nullable: true
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/AllocationBalance'
-    ValidationError:
-      type: object
-      additionalProperties:
-        type: array
-        items:
-          type: string
-      example:
-        key:
-          - '''general_allocation'' is a reserved key and cannot be used.'
-    Detail:
-      type: object
-      properties:
-        detail:
-          type: string
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
