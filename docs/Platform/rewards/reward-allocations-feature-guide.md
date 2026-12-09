@@ -114,11 +114,15 @@ The allocation moves to the **Archived** tab. Credits into it and spending from 
 
 ### Credit points into an allocation
 
-1. Create a bulk transaction and choose the reward item and the **Credit** type.
-2. If the reward item has active allocations, a **Reward Allocation** field appears. Pick the allocation the credited points can be spent from.
-3. Leave it on **No allocation** to credit General allocation.
+Credit a single user from their **Reward Transactions** section:
 
-The field appears only for credits, and only lists active allocations.
+1. Go to **User Profiles** and open the user.
+2. Open the **Reward Transactions** tab and click **Add Transaction**.
+3. Choose the reward item and the **Credit** type.
+4. If the reward item has active allocations, a **Reward Allocation** field appears. Pick the allocation the credited points can be spent from.
+5. Leave it on **No allocation** to credit General allocation, then save.
+
+The field appears only for credits, and only lists active allocations. To credit many users at once, use **Bulk Transaction** under **Rewards**, which has the same **Reward Allocation** field.
 
 ### Review transactions by allocation
 
@@ -134,7 +138,7 @@ In a user's reward transactions, open the filter drawer and use **Allocation** t
 | Copy a key or an id | Copy icon next to the key, or More > **Show ID** |
 | Stop using an allocation | More > **Archive** |
 | Use an archived allocation again | **Archived** tab > More > **Activate** |
-| Credit into an allocation | Bulk transaction > **Reward Allocation** |
+| Credit into an allocation | User > **Reward Transactions** > **Add Transaction** > **Reward Allocation** |
 | Filter transactions | Transactions filter > **Allocation** |
 
 <br />
