@@ -44,7 +44,7 @@ You can let your coding assistant set Genie up for you, or add it yourself.
 
 #### Option A: Let your assistant set it up
 
-Copy the prompt below with the copy button, paste it into your coding assistant and send it. Your assistant works out which tool it's running in, adds Genie, and then tells you what to restart and how to sign in.
+Copy the prompt below with the copy button, paste it into your AI assistant (in the terminal or in a desktop app such as Claude or Codex) and send it. Your assistant works out which tool it's running in, adds Genie, and then tells you what to restart and how to sign in.
 
 ```text Setup prompt
 Set up the LiveLike Genie MCP server for me in this AI coding assistant.
