@@ -274,6 +274,7 @@ paths:
                 properties:
                   detail:
                     type: string
+      x-internal: false
     put:
       operationId: replace_reward_item_allocation
       summary: Update a reward item allocation
