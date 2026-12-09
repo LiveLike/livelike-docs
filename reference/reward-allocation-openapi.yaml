@@ -773,3 +773,4 @@ paths:
                 properties:
                   detail:
                     type: string
+      x-internal: false
