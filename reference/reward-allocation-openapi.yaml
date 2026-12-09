@@ -133,6 +133,7 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+      x-internal: false
     patch:
       operationId: update_reward_item_allocation
       summary: Partially update a reward item allocation
