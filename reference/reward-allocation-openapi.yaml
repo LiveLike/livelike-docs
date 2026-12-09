@@ -101,6 +101,7 @@ paths:
                 $ref: '#/components/schemas/Allocation'
         '404':
           $ref: '#/components/responses/NotFound'
+      x-internal: false
     put:
       operationId: replace_reward_item_allocation
       summary: Update a reward item allocation
