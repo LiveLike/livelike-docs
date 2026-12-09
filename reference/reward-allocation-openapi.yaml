@@ -48,6 +48,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedAllocationList'
         '404':
           $ref: '#/components/responses/NotFound'
+      x-internal: false
     post:
       operationId: create_reward_item_allocation
       summary: Create a reward item allocation
