@@ -8,7 +8,6 @@ excerpt: >-
   for you works with your Arcade CMS setup.
 deprecated: false
 hidden: false
-icon: 🎮
 metadata:
   robots: index
 ---
@@ -44,11 +43,11 @@ metadata:
 Run this command in your terminal:
 
 ```shell
-claude mcp add --transport http genie https://genie-dev.livelike.ai/mcp
+claude mcp add --transport http genie https://genie.livelike.ai/mcp
 ```
 
 <Callout icon="📘" theme="info">
-  ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above. Other coding assistants can connect by adding `https://genie-dev.livelike.ai/mcp` as a remote (HTTP) MCP server.
+  ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above. Other coding assistants can connect by adding `https://genie.livelike.ai/mcp` as a remote (HTTP) MCP server.
 </Callout>
 
 <br />
@@ -112,7 +111,7 @@ When the build is done, your assistant adds a file called `livelike/arcade.json`
 ```json
 {
   "common": "1.0.0",
-  "games": { "trivia": "1.25.0" }
+  "games": { "trivia": "1.25.1" }
 }
 ```
 
