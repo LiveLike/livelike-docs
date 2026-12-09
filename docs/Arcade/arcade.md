@@ -221,6 +221,10 @@ next:
 <ll-predictor-plus accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId} lang="en"></ll-predictor-plus>
 ```
 
+> 📘
+>
+> **Note:** `lang` is optional. If you don't pass it, `<ll-predictor-plus>` will automatically pick configured default language.
+
 - #### **Daily Jigsaw Puzzle**
 
 ```html html
@@ -244,10 +248,6 @@ next:
 ```html html
 <ll-bracket-challenge accessToken=${accessToken} profileId=${profileId} clientId=${clientId} gameId=${gameId} instanceId=${instanceId}></ll-bracket-challenge>
 ```
-
-> 📘
->
-> **Note:** `lang` is optional. If you don't pass it, `<ll-predictor-plus>` will automatically pick configured default language.
 
 ### Required Parameters:
 
