@@ -28,8 +28,8 @@ metadata:
 
 1. **A Genie login and a producer token** for the application you want to build for. You can add the producer token in either of two ways:
    - in [Genie](https://genie-dev.livelike.ai), after you sign in, or
-   - in the Genie window that opens when you authenticate your coding assistant (Step 2).
-2. An AI coding assistant that supports MCP servers, for example [Claude Code](https://docs.claude.com/en/docs/claude-code).
+   - in the Genie window that opens when you connect Genie (Step 1).
+2. An AI coding assistant that supports MCP servers, for example [Claude Code](https://docs.claude.com/en/docs/claude-code). Producers who don't work in a code editor can connect Genie to the Claude desktop app instead (see the **Claude desktop app** tab in Step 1).
 3. Your **Client ID** and the **Game ID** of the game you want to build. You can find both in the Arcade CMS. Some games also need an **Instance ID**.
 
 <Callout icon="📘" theme="info">
@@ -38,36 +38,82 @@ metadata:
 
 <br />
 
-### Step 1: Add the Genie MCP to your coding assistant
+### Step 1: Connect Genie
 
-Run this command in your terminal:
+Pick where you'll use Genie.
 
-```shell
-claude mcp add --transport http genie https://genie.livelike.ai/mcp
-```
+<Tabs>
+  <Tab title="Coding assistant">
+    **Add the Genie MCP to your coding assistant**
 
-<Callout icon="📘" theme="info">
-  ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above. Other coding assistants can connect by adding `https://genie.livelike.ai/mcp` as a remote (HTTP) MCP server.
-</Callout>
+    Run this command in your terminal:
+
+    ```shell
+    claude mcp add --transport http genie https://genie.livelike.ai/mcp
+    ```
+
+    <Callout icon="📘" theme="info">
+      ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above. Other coding assistants can connect by adding `https://genie.livelike.ai/mcp` as a remote (HTTP) MCP server.
+    </Callout>
+
+    **Authenticate with Genie and select your application**
+
+    1. Open your coding assistant and open its MCP server list. In Claude Code, type `/mcp`.
+    2. Select **genie**.
+    3. Click **Authenticate**.
+    4. A Genie window opens. Sign in if you're asked to.
+    5. Select your application:
+       - If you've already added its producer token in Genie, it's listed. Click it.
+       - If not, add the producer token for your application in this window.
+    6. Click **OK**.
+
+    Once authenticated, **genie** shows as connected and works with the application you picked.
+  </Tab>
+
+  <Tab title="Claude desktop app">
+    Producers who don't work in a code editor can connect Genie to the Claude desktop app. Genie then works inside your Claude chats, so you can see which Arcade games can be built and which versions are available, without using a terminal.
+
+    <Callout icon="📘" theme="info">
+      ### **Note:** Custom connectors work on every Claude plan. On the Free plan you can add one custom connector.
+    </Callout>
+
+    **On a Claude Pro or Max plan**
+
+    1. Open the Claude desktop app and go to **Customize > Connectors**.
+    2. Click **+ Add**, then **Add custom connector**.
+    3. Enter `https://genie.livelike.ai/mcp` and click **Continue**.
+    4. Check the name (for example **Genie**). Leave the sign-in method as **OAuth**, then click **Add**.
+    5. Click **Connect** next to Genie. A Genie window opens. Sign in if you're asked to.
+    6. Select your application, or add its producer token in this window, then click **OK**.
+
+    **On a Claude Team or Enterprise plan**
+
+    An owner of your Claude organization adds Genie once for everyone:
+
+    1. Go to **Organization settings > Connectors**, click **Add**, hover over **Custom** and select **Web**.
+    2. Enter `https://genie.livelike.ai/mcp`, click **Continue**, then **Add**.
+
+    Then each producer connects their own Genie account:
+
+    1. Go to **Customize > Connectors** and find **Genie** (it has a **Custom** label).
+    2. Click **Connect**. A Genie window opens. Sign in if you're asked to.
+    3. Select your application, or add its producer token in this window, then click **OK**.
+
+    **Use Genie in a chat**
+
+    1. Start a new chat in the Claude desktop app.
+    2. Click **+** at the lower left of the message box, then **Connectors**, and turn on **Genie**.
+    3. Ask, for example: `Using the Arcade Game Builder, which games can I build?`
+
+    <Callout icon="📘" theme="info">
+      ### **Note:** A Claude chat can tell you which games and versions are available, but it can't build a game into your website or app. Building is done in a coding assistant (see the **Coding assistant** tab).
+    </Callout>
+  </Tab>
+</Tabs>
 
 <br />
 
-### Step 2: Authenticate with Genie and select your application
-
-1. Open your coding assistant and open its MCP server list. In Claude Code, type `/mcp`.
-2. Select **genie**.
-3. Click **Authenticate**.
-4. A Genie window opens. Sign in if you're asked to.
-5. Select your application:
-   - If you've already added its producer token in Genie, it's listed. Click it.
-   - If not, add the producer token for your application in this window.
-6. Click **OK**.
-
-Once authenticated, **genie** shows as connected and works with the application you picked.
-
-<br />
-
-### Step 3: Choose a game
+### Step 2: Choose a game
 
 Open your project in your coding assistant and ask:
 
@@ -79,7 +125,7 @@ Genie lists every game that can be built, with its current version. You don't ne
 
 <br />
 
-### Step 4: Build the game
+### Step 3: Build the game
 
 Ask your assistant to build the game:
 
@@ -104,7 +150,7 @@ Then it builds the game. Game behaviour such as timers, points, the welcome scre
 
 <br />
 
-### Step 5: Keep the version record
+### Step 4: Keep the version record
 
 When the build is done, your assistant adds a file called `livelike/arcade.json` to your project. It records which version of each game you built:
 
@@ -160,4 +206,4 @@ Your assistant applies the changes for every version in between, oldest first, a
 ## Please Note
 
 - New builds always use the **latest version** of a game.
-- Games are built through your coding assistant. Genie's chat on the web can tell you which games are available, but it can't write code into your app.
+- Games are built through your coding assistant. Genie's chat on the web and Claude chats in the desktop app can tell you which games are available, but they can't write code into your app.
