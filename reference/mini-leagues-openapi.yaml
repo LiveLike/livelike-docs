@@ -1,0 +1,1030 @@
+openapi: 3.0.3
+info:
+  title: Mini Leagues
+  version: 1.0.0 (v1)
+  description: |
+    A mini-league is a group of fans ranked against each other on any leaderboard of
+    the application. The league never stores which leaderboards it uses: you pick the
+    leaderboard on each standings request.
+
+    **Who can do what**
+
+    | Action | Fan (member) | Admin | Owner | Producer |
+    |---|---|---|---|---|
+    | Create a league | Yes | Yes | Yes | Yes (a producer league) |
+    | Edit, delete | No | No | Yes | Yes |
+    | Archive, unarchive | No | No | No | Yes |
+    | Approve requests, ban, regenerate join code | No | Yes (members) | Yes | Yes |
+    | Add members directly | No | No | No | Yes |
+    | Change roles | No | Promote only | Yes | Yes, including owner |
+
+    **Membership statuses**: `pending` (asked to join, waiting for approval), `joined`,
+    `banned`. **Roles**: `owner` (one per league), `admin`, `member`.
+
+    **Joining**: a public league can be joined by anyone in the app; a private league needs
+    its join code. When `requires_approval` is true, joining creates a `pending` request.
+    Turning `requires_approval` off lets existing pending requests in, oldest first, up to
+    the member limit.
+
+    **Archived** leagues stay readable but take no joins, edits, role changes or approvals.
+    Every token must belong to the application in the path.
+servers:
+  - url: https://cf-blast.livelikecdn.com
+security:
+  - BearerAuth: []
+tags:
+  - name: Mini Leagues
+    description: Create, find, edit and archive leagues.
+  - name: Joining
+    description: Join, leave and join codes.
+  - name: Members
+    description: List, add, approve, ban and remove members.
+  - name: Standings
+    description: Rank league members on a leaderboard.
+  - name: Settings
+    description: App-wide mini-league settings.
+
+paths:
+  /api/v1/applications/{client_id}/mini-leagues/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+    get:
+      operationId: list_mini_leagues
+      summary: List mini-leagues
+      description: |
+        Newest first. Fans see public leagues plus private leagues they have joined or
+        asked to join. Producers see every league. Deleted leagues are never listed.
+      tags: [Mini Leagues]
+      parameters:
+        - in: query
+          name: visibility
+          schema: { type: string, enum: [public, private] }
+        - in: query
+          name: status
+          description: "`active`, `archived`, or both comma separated."
+          schema: { type: string, example: active }
+        - in: query
+          name: category
+          schema: { type: string, enum: [fan_league, producer_league] }
+        - in: query
+          name: requires_approval
+          schema: { type: boolean }
+        - in: query
+          name: created_by_id
+          description: Leagues created by this profile.
+          schema: { type: string, format: uuid }
+        - in: query
+          name: created_after
+          schema: { type: string, format: date-time }
+        - in: query
+          name: created_before
+          schema: { type: string, format: date-time }
+        - in: query
+          name: key
+          schema: { type: string }
+        - in: query
+          name: custom_id
+          schema: { type: string }
+        - in: query
+          name: search
+          description: Name or key contains this text.
+          schema: { type: string }
+        - in: query
+          name: attributes
+          description: "`key:value`. Repeat to require several: `?attributes=team:chelsea&attributes=season:2026`."
+          schema: { type: string, example: "team:chelsea" }
+        - in: query
+          name: membership_status
+          description: |
+            Comma-separated `joined`, `pending`, `banned` or `none`. Filters by the caller's
+            membership, or by `member_profile_id`'s for a producer. `none` means no membership.
+          schema: { type: string, example: "joined,pending" }
+        - in: query
+          name: member_profile_id
+          description: |
+            Producers only. Leagues this profile has joined (or matches `membership_status`),
+            and each league's `membership` shows this profile's membership.
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/page_size"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: "#/components/schemas/MiniLeague" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+    post:
+      operationId: create_mini_league
+      summary: Create a mini-league
+      description: |
+        The caller becomes the owner. A fan token makes a `fan_league`; a producer token makes
+        a `producer_league`. A private league gets a join code. The key is generated from the
+        name when left out.
+      tags: [Mini Leagues]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MiniLeagueInput" }
+            example:
+              name: Office FC
+              visibility: private
+              requires_approval: true
+              member_limit: 50
+              attributes: [{ key: team, value: chelsea }]
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    get:
+      operationId: get_mini_league
+      summary: Get a mini-league
+      description: A private league is "not found" to fans who haven't joined or asked to join.
+      tags: [Mini Leagues]
+      parameters:
+        - in: query
+          name: member_profile_id
+          description: Producers only. Show this profile's membership instead of the caller's.
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      operationId: update_mini_league
+      summary: Update a mini-league
+      description: |
+        Owner or producer. Only the fields sent change. Switching to `private` creates a join
+        code; switching to `public` clears it. Turning `requires_approval` off lets pending
+        requests in, oldest first, up to the member limit. Sending `attributes` replaces the
+        whole set. Not allowed on an archived league.
+      tags: [Mini Leagues]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MiniLeagueInput" }
+            example: { requires_approval: false }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      operationId: delete_mini_league
+      summary: Delete a mini-league
+      description: Owner or producer. The league is hidden everywhere; memberships are kept for history.
+      tags: [Mini Leagues]
+      responses:
+        "204": { description: Deleted }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-league-by-key/{key}/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - in: path
+        name: key
+        required: true
+        schema: { type: string, example: office-fc-7k2m }
+    get:
+      operationId: get_mini_league_by_key
+      summary: Get a mini-league by key
+      description: Same visibility rules as getting a league by id.
+      tags: [Mini Leagues]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-league-by-custom-id/{custom_id}/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - in: path
+        name: custom_id
+        required: true
+        schema: { type: string }
+    get:
+      operationId: get_mini_league_by_custom_id
+      summary: Get a mini-league by custom ID
+      description: Same visibility rules as getting a league by id.
+      tags: [Mini Leagues]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/archive/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    post:
+      operationId: archive_mini_league
+      summary: Archive a mini-league
+      description: Producers only. The league stays readable but takes no joins, edits, role changes or approvals.
+      tags: [Mini Leagues]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "400":
+          description: The league is not active.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+              example: { detail: Only active mini-leagues can be archived. }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/unarchive/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    post:
+      operationId: unarchive_mini_league
+      summary: Unarchive a mini-league
+      description: Producers only.
+      tags: [Mini Leagues]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "400":
+          description: The league is not archived.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+              example: { detail: Only archived mini-leagues can be unarchived. }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/join/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    post:
+      operationId: join_mini_league
+      summary: Join a mini-league
+      description: |
+        The caller joins, or asks to join when the league requires approval. A private league
+        needs its join code; a wrong or missing code answers "not found". Public leagues
+        ignore a code. Joining again returns the existing membership with 200; a pending
+        request is let in at that point if the league no longer needs approval.
+      tags: [Joining]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                join_code: { type: string, maxLength: 16, example: K7M2QX9P }
+      responses:
+        "201":
+          description: Joined, or a pending request was created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "200":
+          description: Already a member or already pending.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "400":
+          description: The league is archived or full.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+              example: { detail: This mini-league has reached its member limit. }
+        "403":
+          description: The caller is banned from this league.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/join/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+    post:
+      operationId: join_mini_league_by_code
+      summary: Join a mini-league by code
+      description: Join with only a join code, the way fans share them. The code finds the league. Codes are not case-sensitive.
+      tags: [Joining]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [join_code]
+              properties:
+                join_code: { type: string, maxLength: 16, example: K7M2QX9P }
+      responses:
+        "201":
+          description: Joined, or a pending request was created.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "200":
+          description: Already a member or already pending.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: No league has this code.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+              example: { detail: No mini-league found for this join code. }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/leave/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    post:
+      operationId: leave_mini_league
+      summary: Leave a mini-league
+      description: |
+        Removes the caller's membership, or cancels their pending request. When the owner
+        leaves, ownership moves to `new_owner_profile_id` if given, else the longest-serving
+        admin, else the longest-serving member. When the last member leaves, the league is
+        deleted.
+      tags: [Joining]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                new_owner_profile_id:
+                  type: string
+                  format: uuid
+                  nullable: true
+                  description: Owner only. A joined member to hand the league to.
+      responses:
+        "204": { description: Left }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404":
+          description: The caller is not a member.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/regenerate-join-code/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    post:
+      operationId: regenerate_mini_league_join_code
+      summary: Regenerate the join code
+      description: Owner, admin or producer. The old code stops working. Public leagues have no code.
+      tags: [Joining]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MiniLeague" }
+        "400":
+          description: The league is public.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+              example: { detail: Public mini-leagues have no join code. }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/members/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+    get:
+      operationId: list_mini_league_members
+      summary: List members
+      description: |
+        Joined members and producers only. Owner first, then admins, then members, each by
+        join time. Members see joined members; the owner, admins and producers also see
+        pending requests and bans.
+      tags: [Members]
+      parameters:
+        - in: query
+          name: status
+          description: Comma-separated `joined`, `pending`, `banned`.
+          schema: { type: string, example: pending }
+        - in: query
+          name: role
+          schema: { type: string, enum: [owner, admin, member] }
+        - in: query
+          name: search
+          description: Nickname contains this text, or the exact profile id or custom ID.
+          schema: { type: string }
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/page_size"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: "#/components/schemas/Membership" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      operationId: add_mini_league_members
+      summary: Add or ban members
+      description: |
+        The body decides what happens:
+
+        - **`profile_ids` and/or `custom_ids`**: producers add up to 1,000 profiles at once,
+          skipping approval. Profiles are handled in the order sent, so the first ones get
+          the last places in a league with a limit. Pending requests among them are
+          approved. Returns 200 with a result per id. Any body with either list is treated
+          as a bulk add, even with one entry.
+        - **`profile_id`** (optional `role: admin`): a producer adds one profile. Returns 201.
+        - **`profile_id` with `status: banned`**: the owner, an admin or a producer bans a
+          profile, whether or not it is a member yet. Returns 201.
+
+        Not allowed on an archived league.
+      tags: [Members]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/BulkAddInput"
+                - $ref: "#/components/schemas/AddMemberInput"
+            examples:
+              bulk:
+                summary: Add many
+                value:
+                  profile_ids: ["0c5d9a7e-6b1f-4a3e-9d2c-8f7e6a5b4c3d"]
+                  custom_ids: ["crm-42"]
+              single:
+                summary: Add one
+                value: { profile_id: "0c5d9a7e-6b1f-4a3e-9d2c-8f7e6a5b4c3d" }
+              ban:
+                summary: Ban one
+                value:
+                  profile_id: "0c5d9a7e-6b1f-4a3e-9d2c-8f7e6a5b4c3d"
+                  status: banned
+                  status_reason: Spam
+      responses:
+        "200":
+          description: Bulk add result.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BulkAddResult" }
+        "201":
+          description: One profile added or banned.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-league-members/{membership_id}/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - in: path
+        name: membership_id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: get_mini_league_membership
+      summary: Get a membership
+      tags: [Members]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      operationId: update_mini_league_membership
+      summary: Approve, ban or change role
+      description: |
+        - `status: joined` approves a pending request (owner, admin or producer; checks the
+          member limit).
+        - `status: banned` bans the member, with an optional `status_reason`. Owners ban
+          anyone but themselves; admins ban members only.
+        - `role: admin` promotes a member (owner, admin or producer). `role: member` demotes
+          an admin (owner or producer). `role: owner` hands over the league (producers only;
+          the old owner becomes a member).
+
+        A membership can't go back to `pending`.
+      tags: [Members]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [joined, banned] }
+                status_reason: { type: string, nullable: true }
+                role: { type: string, enum: [owner, admin, member] }
+            examples:
+              approve: { summary: Approve a request, value: { status: joined } }
+              promote: { summary: Make an admin, value: { role: admin } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Membership" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      operationId: delete_mini_league_membership
+      summary: Remove, reject or unban
+      description: |
+        Deletes the membership: removes a member, rejects a pending request, or lifts a ban.
+        Deleting your own membership is the same as leaving. Owners remove anyone but
+        themselves; admins remove members only; producers can remove anyone.
+      tags: [Members]
+      responses:
+        "204": { description: Removed }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/leaderboards/{leaderboard_id}/entries/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+      - $ref: "#/components/parameters/leaderboard_id"
+    get:
+      operationId: list_mini_league_entries
+      summary: League standings
+      description: |
+        The league's joined members ranked on a leaderboard of the app, best first. Members
+        with no entry on the board are listed after those with one, with a score of 0.
+        Joined members and producers only. Cursor paginated.
+      tags: [Standings]
+      parameters:
+        - $ref: "#/components/parameters/cursor"
+        - $ref: "#/components/parameters/standings_page_size"
+        - $ref: "#/components/parameters/tiebreaker"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/CursorPage"
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: "#/components/schemas/Entry" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-leagues/{mini_league_id}/leaderboards/{leaderboard_id}/entries/{profile_id}/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/mini_league_id"
+      - $ref: "#/components/parameters/leaderboard_id"
+      - in: path
+        name: profile_id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: get_mini_league_entry
+      summary: A member's standing
+      description: One joined member's score and rank in the league on this leaderboard.
+      tags: [Standings]
+      parameters:
+        - $ref: "#/components/parameters/tiebreaker"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Entry" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Not a member of this league, or no such league or leaderboard.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Detail" }
+
+  /api/v1/applications/{client_id}/leaderboards/{leaderboard_id}/mini-leagues/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+      - $ref: "#/components/parameters/leaderboard_id"
+    get:
+      operationId: list_my_mini_league_standings
+      summary: My leagues on a leaderboard
+      description: The caller's joined leagues, each with the caller's score and rank on this leaderboard. Needs a fan profile token.
+      tags: [Standings]
+      parameters:
+        - $ref: "#/components/parameters/cursor"
+        - $ref: "#/components/parameters/standings_page_size"
+        - $ref: "#/components/parameters/tiebreaker"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/CursorPage"
+                  - type: object
+                    properties:
+                      results:
+                        type: array
+                        items: { $ref: "#/components/schemas/MyLeagueStanding" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/applications/{client_id}/mini-league-settings/:
+    parameters:
+      - $ref: "#/components/parameters/client_id"
+    get:
+      operationId: get_mini_league_settings
+      summary: Get settings
+      description: Producers only. Empty values until a producer first sets them.
+      tags: [Settings]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    patch:
+      operationId: update_mini_league_settings
+      summary: Update settings
+      description: |
+        Producers only. The invite link and message are every league's defaults; a league's
+        own `invite_link` / `invite_message` overrides them. They are returned as stored, so
+        the client fills in any league details it wants.
+      tags: [Settings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invite_link: { type: string, maxLength: 1000 }
+                invite_message: { type: string }
+            example:
+              invite_link: https://example.com/leagues/join
+              invite_message: Join my league on the app!
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: A fan's profile access token or a producer token for the application.
+
+  parameters:
+    client_id:
+      in: path
+      name: client_id
+      required: true
+      description: The application's client ID. It must match the token's application.
+      schema: { type: string }
+    mini_league_id:
+      in: path
+      name: mini_league_id
+      required: true
+      schema: { type: string, format: uuid }
+    leaderboard_id:
+      in: path
+      name: leaderboard_id
+      required: true
+      description: Any leaderboard of the application.
+      schema: { type: string, format: uuid }
+    page:
+      in: query
+      name: page
+      schema: { type: integer }
+    page_size:
+      in: query
+      name: page_size
+      schema: { type: integer, default: 20 }
+    cursor:
+      in: query
+      name: cursor
+      description: Opaque. Use the `next` and `previous` URLs instead of building it.
+      schema: { type: string }
+    standings_page_size:
+      in: query
+      name: page_size
+      schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+    tiebreaker:
+      in: query
+      name: tiebreaker
+      description: How equal scores are ordered. `profile_created` puts older profiles first.
+      schema: { type: string, enum: [default, profile_created], default: default }
+
+  responses:
+    BadRequest:
+      description: Validation error, or the league is archived or full.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: true
+          example: { key: ["Ensure this field has at least 3 characters."] }
+    Forbidden:
+      description: The caller's role can't do this.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Detail" }
+          example: { detail: Only the owner can change this mini-league. }
+    NotFound:
+      description: No such league, or the caller can't see it.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Detail" }
+          example: { detail: Not found. }
+
+  schemas:
+    Detail:
+      type: object
+      properties:
+        detail: { type: string }
+
+    Page:
+      type: object
+      properties:
+        count: { type: integer }
+        next: { type: string, nullable: true }
+        previous: { type: string, nullable: true }
+
+    CursorPage:
+      type: object
+      properties:
+        next: { type: string, nullable: true }
+        previous: { type: string, nullable: true }
+
+    Attribute:
+      type: object
+      required: [key, value]
+      properties:
+        key: { type: string, maxLength: 100, example: team }
+        value: { type: string, maxLength: 100, example: chelsea }
+
+    MembershipSummary:
+      type: object
+      nullable: true
+      description: The caller's membership (or `member_profile_id`'s for a producer). Null when there is none.
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [owner, admin, member] }
+        status: { type: string, enum: [pending, joined, banned] }
+        joined_at: { type: string, format: date-time, nullable: true }
+
+    MiniLeagueInput:
+      type: object
+      properties:
+        name: { type: string, maxLength: 100, example: Office FC }
+        key:
+          type: string
+          minLength: 3
+          maxLength: 64
+          pattern: "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+          description: Unique in the app. Lowercase letters, numbers and single hyphens or underscores. Generated from the name when left out.
+          example: office-fc
+        description: { type: string, maxLength: 500 }
+        logo_url: { type: string, format: uri, maxLength: 1000 }
+        banner_url: { type: string, format: uri, maxLength: 1000 }
+        visibility: { type: string, enum: [public, private], default: public }
+        requires_approval: { type: boolean, default: false }
+        member_limit:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: Null means no limit. Can't be set below the current member count.
+        custom_data: { type: string, nullable: true }
+        custom_id:
+          type: string
+          maxLength: 255
+          nullable: true
+          description: Your own id for the league. Unique in the app.
+        attributes:
+          type: array
+          description: Key/value tags to filter by. Sending them replaces the whole set.
+          items: { $ref: "#/components/schemas/Attribute" }
+        invite_link:
+          type: string
+          maxLength: 1000
+          nullable: true
+          description: Producers only. Overrides the app's default; null goes back to it.
+        invite_message:
+          type: string
+          nullable: true
+          description: Producers only. Overrides the app's default; null goes back to it.
+
+    MiniLeague:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        url: { type: string, format: uri }
+        client_id: { type: string }
+        key: { type: string, example: office-fc-7k2m }
+        name: { type: string, example: Office FC }
+        description: { type: string }
+        logo_url: { type: string }
+        banner_url: { type: string }
+        visibility: { type: string, enum: [public, private] }
+        requires_approval: { type: boolean }
+        category: { type: string, enum: [fan_league, producer_league] }
+        status: { type: string, enum: [active, archived] }
+        join_code:
+          type: string
+          nullable: true
+          description: Private leagues only. Shown to joined members and producers.
+          example: K7M2QX9P
+        invite_link:
+          type: string
+          nullable: true
+          description: The league's own link, else the app default. Null for anyone who can't join.
+        invite_message:
+          type: string
+          nullable: true
+          description: The league's own message, else the app default. Null for anyone who can't join.
+        custom_data: { type: string, nullable: true }
+        custom_id: { type: string, nullable: true }
+        attributes:
+          type: array
+          items: { $ref: "#/components/schemas/Attribute" }
+        created_by_id: { type: string, format: uuid, nullable: true }
+        member_limit: { type: integer, nullable: true }
+        member_count: { type: integer, description: Joined members with an active profile. }
+        members_url: { type: string, format: uri }
+        membership: { $ref: "#/components/schemas/MembershipSummary" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    Membership:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        url: { type: string, format: uri }
+        mini_league_id: { type: string, format: uuid }
+        profile:
+          type: object
+          description: The member's profile.
+          additionalProperties: true
+        profile_id: { type: string, format: uuid }
+        role: { type: string, enum: [owner, admin, member] }
+        status: { type: string, enum: [pending, joined, banned] }
+        updated_by_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Who last changed the status or role. Null when the fan's own action set it.
+        status_reason: { type: string, nullable: true }
+        joined_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    AddMemberInput:
+      type: object
+      required: [profile_id]
+      properties:
+        profile_id: { type: string, format: uuid }
+        role:
+          type: string
+          enum: [admin, member]
+          default: member
+        status:
+          type: string
+          enum: [banned]
+          description: Send `banned` to ban instead of add.
+        status_reason: { type: string, nullable: true }
+
+    BulkAddInput:
+      type: object
+      description: At least one id in total, at most 1,000.
+      properties:
+        profile_ids:
+          type: array
+          items: { type: string, format: uuid }
+        custom_ids:
+          type: array
+          items: { type: string, maxLength: 255 }
+
+    BulkAddResult:
+      type: object
+      properties:
+        added: { type: integer, example: 1 }
+        results:
+          type: array
+          description: One row per id sent, in the order sent.
+          items:
+            type: object
+            properties:
+              profile_id:
+                type: string
+                format: uuid
+                description: The profile found. Missing when `result` is `not_found`.
+              custom_id:
+                type: string
+                description: Present on rows for a sent custom ID.
+              result:
+                type: string
+                enum: [added, already_member, banned, league_full, not_found]
+      example:
+        added: 1
+        results:
+          - profile_id: 0c5d9a7e-6b1f-4a3e-9d2c-8f7e6a5b4c3d
+            result: added
+          - custom_id: crm-42
+            result: not_found
+
+    Entry:
+      type: object
+      properties:
+        profile_id: { type: string, format: uuid }
+        profile_nickname: { type: string }
+        score: { type: number, example: 120 }
+        rank: { type: integer, example: 1 }
+        profile:
+          type: object
+          additionalProperties: true
+
+    MyLeagueStanding:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        key: { type: string }
+        visibility: { type: string, enum: [public, private] }
+        member_count: { type: integer }
+        membership: { $ref: "#/components/schemas/MembershipSummary" }
+        standing:
+          type: object
+          properties:
+            score: { type: number }
+            rank: { type: integer }
+
+    Settings:
+      type: object
+      properties:
+        client_id: { type: string }
+        invite_link: { type: string }
+        invite_message: { type: string }
+        updated_at: { type: string, format: date-time, nullable: true }

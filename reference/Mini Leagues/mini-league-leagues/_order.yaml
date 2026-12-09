@@ -1,0 +1,9 @@
+- ml-list-mini-leagues
+- ml-create-a-mini-league
+- ml-get-a-mini-league
+- ml-update-a-mini-league
+- ml-delete-a-mini-league
+- ml-get-a-mini-league-by-key
+- ml-get-a-mini-league-by-custom-id
+- ml-archive-a-mini-league
+- ml-unarchive-a-mini-league
