@@ -193,6 +193,7 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+      x-internal: false
   /api/v1/reward-items/{reward_item_id}/allocations/{allocation_id}/unarchive/:
     parameters:
       - $ref: '#/components/parameters/RewardItemId'
