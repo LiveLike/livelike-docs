@@ -1,4 +1,4 @@
 ---
 title: Reward Allocations
-hidden: false
+hidden: true
 ---
