@@ -27,9 +27,9 @@ metadata:
 ### Prerequisites:
 
 1. **A Genie login and a producer token** for the application you want to build for. You can add the producer token in either of two ways:
-   - in [Genie](https://genie-dev.livelike.ai), after you sign in, or
+   - in [Genie](https://genie.livelike.ai), after you sign in, or
    - in the Genie window that opens when you connect Genie (Step 1).
-2. An AI coding assistant that supports MCP servers, for example [Claude Code](https://docs.claude.com/en/docs/claude-code). Producers who don't work in a code editor can connect Genie to the Claude desktop app instead (see the **Claude desktop app** tab in Step 1).
+2. An AI coding assistant that supports MCP servers, for example [Claude Code](https://docs.claude.com/en/docs/claude-code), Codex, Gemini CLI, Cursor or VS Code with GitHub Copilot. Producers who don't work in a code editor can connect Genie to the Claude desktop app instead (see the **Claude desktop app** tab in Step 1).
 3. Your **Client ID** and the **Game ID** of the game you want to build. You can find both in the Arcade CMS. Some games also need an **Instance ID**.
 
 <Callout icon="📘" theme="info">
@@ -40,12 +40,43 @@ metadata:
 
 ### Step 1: Connect Genie
 
+You can let your coding assistant set Genie up for you, or add it yourself.
+
+#### Option A: Let your assistant set it up
+
+Copy the prompt below with the copy button, paste it into your AI assistant (in the terminal or in a desktop app such as Claude or Codex) and send it. Your assistant works out which tool it's running in, adds Genie, and then tells you what to restart and how to sign in.
+
+```text Setup prompt
+Set up the LiveLike Genie MCP server for me in this AI coding assistant.
+
+Genie's MCP server URL is https://genie.livelike.ai/mcp. It is a remote (streamable HTTP) MCP server that signs in with OAuth, so no API key is needed.
+
+1. Work out which assistant and surface you are running in, for example Claude Code, Codex CLI, Gemini CLI, Cursor, VS Code with GitHub Copilot, or another agent.
+2. Add the server with the name "genie", at user scope so it works in every project, using that assistant's own command or config file:
+   - Claude Code: claude mcp add --transport http --scope user genie https://genie.livelike.ai/mcp
+   - Codex CLI: codex mcp add genie --url https://genie.livelike.ai/mcp
+   - Gemini CLI: gemini mcp add --scope user --transport http genie https://genie.livelike.ai/mcp
+   - Cursor: add "genie": { "url": "https://genie.livelike.ai/mcp" } under "mcpServers" in ~/.cursor/mcp.json
+   - VS Code: code --add-mcp '{"name":"genie","type":"http","url":"https://genie.livelike.ai/mcp"}'
+   - Any other assistant: add https://genie.livelike.ai/mcp as a remote HTTP MCP server named "genie" in its MCP settings.
+   If a server named "genie" already exists, don't change it. Tell me instead.
+3. Check that the server was added, for example with the assistant's MCP list command.
+4. Tell me exactly what to do next:
+   - Which app or session to restart so the new server loads. I should come back to this same conversation afterwards, not start a new one.
+   - How to sign in to Genie in this assistant (for example /mcp in Claude Code, codex mcp login genie in Codex, /mcp auth genie in Gemini CLI, or Settings > MCP in Cursor). Tell me that a Genie window opens where I sign in and select my application, or add its producer token, and then click OK.
+5. When I'm back and signed in, confirm that you can list Genie's tools. Then tell me I can ask: "Using the Arcade Game Builder, which games can I build?"
+```
+
+<Callout icon="📘" theme="info">
+  ### **Note:** The prompt only adds Genie to your assistant's settings. It doesn't change your project's code. After restarting, reopen the same conversation (for example `claude --continue` in Claude Code) so your assistant can finish the setup.
+</Callout>
+
+#### Option B: Add Genie yourself
+
 Pick where you'll use Genie.
 
 <Tabs>
-  <Tab title="Coding assistant">
-    **Add the Genie MCP to your coding assistant**
-
+  <Tab title="Claude Code">
     Run this command in your terminal:
 
     ```shell
@@ -53,21 +84,61 @@ Pick where you'll use Genie.
     ```
 
     <Callout icon="📘" theme="info">
-      ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above. Other coding assistants can connect by adding `https://genie.livelike.ai/mcp` as a remote (HTTP) MCP server.
+      ### **Note:** To use Genie in every project on your machine, add `--scope user` to the command above.
     </Callout>
 
-    **Authenticate with Genie and select your application**
+    To sign in, open Claude Code, type `/mcp`, select **genie** and click **Authenticate**.
+  </Tab>
 
-    1. Open your coding assistant and open its MCP server list. In Claude Code, type `/mcp`.
-    2. Select **genie**.
-    3. Click **Authenticate**.
-    4. A Genie window opens. Sign in if you're asked to.
-    5. Select your application:
-       - If you've already added its producer token in Genie, it's listed. Click it.
-       - If not, add the producer token for your application in this window.
-    6. Click **OK**.
+  <Tab title="Codex">
+    Run these commands in your terminal. The first adds Genie, the second signs you in:
 
-    Once authenticated, **genie** shows as connected and works with the application you picked.
+    ```shell
+    codex mcp add genie --url https://genie.livelike.ai/mcp
+    codex mcp login genie
+    ```
+
+    Then restart Codex so it loads Genie.
+  </Tab>
+
+  <Tab title="Gemini CLI">
+    Run this command in your terminal:
+
+    ```shell
+    gemini mcp add --scope user --transport http genie https://genie.livelike.ai/mcp
+    ```
+
+    To sign in, start Gemini CLI and run `/mcp auth genie`.
+  </Tab>
+
+  <Tab title="Cursor">
+    Add Genie to `~/.cursor/mcp.json` to use it in every project, or to `.cursor/mcp.json` in your project to use it there only:
+
+    ```json
+    {
+      "mcpServers": {
+        "genie": {
+          "url": "https://genie.livelike.ai/mcp"
+        }
+      }
+    }
+    ```
+
+    To sign in, open **Cursor Settings > MCP** and click **Login** next to **genie**. In the Cursor CLI, run `cursor-agent mcp login genie`.
+  </Tab>
+
+  <Tab title="VS Code">
+    Run this command in your terminal to add Genie for GitHub Copilot:
+
+    ```shell
+    code --add-mcp '{"name":"genie","type":"http","url":"https://genie.livelike.ai/mcp"}'
+    ```
+
+    To sign in, open the Command Palette, run **MCP: List Servers**, select **genie**, then **Start Server**, and allow the sign-in when VS Code asks.
+  </Tab>
+
+  <Tab title="Other assistants">
+    Add `https://genie.livelike.ai/mcp` as a remote (HTTP) MCP server named **genie** in your assistant's MCP settings. Genie signs in with OAuth, so you don't need an API key. Then start the server's sign-in from your assistant's MCP settings.
   </Tab>
 
   <Tab title="Claude desktop app">
@@ -106,10 +177,22 @@ Pick where you'll use Genie.
     3. Ask, for example: `Using the Arcade Game Builder, which games can I build?`
 
     <Callout icon="📘" theme="info">
-      ### **Note:** A Claude chat can tell you which games and versions are available, but it can't build a game into your website or app. Building is done in a coding assistant (see the **Coding assistant** tab).
+      ### **Note:** A Claude chat can tell you which games and versions are available, but it can't build a game into your website or app. Building is done in a coding assistant.
     </Callout>
   </Tab>
 </Tabs>
+
+**Sign in and select your application**
+
+When you start the sign-in in your coding assistant:
+
+1. A Genie window opens. Sign in if you're asked to.
+2. Select your application:
+   - If you've already added its producer token in Genie, it's listed. Click it.
+   - If not, add the producer token for your application in this window.
+3. Click **OK**.
+
+Once authenticated, **genie** shows as connected and works with the application you picked.
 
 <br />
 
