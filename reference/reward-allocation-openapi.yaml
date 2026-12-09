@@ -220,6 +220,7 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+      x-internal: false
   /api/v1/profiles/{profile_id}/reward-item-balances/{reward_item_id}/allocation-balances/:
     get:
       operationId: list_profile_allocation_balances
