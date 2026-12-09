@@ -1,7 +1,7 @@
 ---
 title: Reward Allocations CMS Guide
 excerpt: Create, edit, archive, and use reward allocations from the CMS.
-hidden: false
+hidden: true
 ---
 ## Overview
 
