@@ -7,7 +7,7 @@ excerpt: >-
   it the official, versioned build guides for each game, so the game it writes
   for you works with your Arcade CMS setup.
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---
