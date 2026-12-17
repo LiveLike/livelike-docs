@@ -35221,6 +35221,14 @@
             }
           },
           {
+            "name": "allocation_key",
+            "in": "query",
+            "description": "Filters transactions by allocation key. Accepts a comma-separated list of keys (`allocation_key=gold,summer-campaign`). Use `general_allocation` to select points that belong to no allocation. A credit matches by its own allocation. A debit matches when it took points from one of the allocations, so it can appear under more than one key.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "in": "query",
             "name": "expires_at_since",
             "schema": {
