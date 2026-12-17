@@ -1,21 +1,22 @@
 ---
 title: Genie MCP
 excerpt: >-
-  Use Genie's agents and tools from Claude, ChatGPT, Cursor, VS Code, Codex,
+  Use Genie's agents and tools from Claude, ChatGPT, Grok Build, VS Code, Codex,
   Gemini CLI and any other MCP client.
 deprecated: false
 hidden: false
 metadata:
   robots: index
 ---
+
 The Genie MCP server lets the AI assistant or coding tool you already use work on your LiveLike application. It's the same Genie you use in Producer Suite, with the same agents. Your assistant can create widgets, set up quests, look up analytics or moderate a chat room, all on the application you connect.
 
-|                |                                                                                        |
-| -------------- | -------------------------------------------------------------------------------------- |
-| **Server URL** | `https://genie.livelike.ai/mcp`                                                        |
-| **Transport**  | Streamable HTTP                                                                        |
-| **Sign-in**    | OAuth 2.1 with dynamic client registration, or a producer token sent as a bearer token |
-| **Scope**      | One application per connection                                                         |
+| Setting | Value |
+| --- | --- |
+| **Server URL** | `https://genie.livelike.ai/mcp` |
+| **Transport** | Streamable HTTP |
+| **Sign-in** | OAuth 2.1 with dynamic client registration, or a producer token sent as a bearer token |
+| **Scope** | One Blast application per connection |
 
 > 📘 Genie must be enabled for your application
 >
@@ -41,17 +42,13 @@ Your tool then acts as you, on that one application. To work on another applicat
 
 If you're signed in to Genie, the **Your applications** tab lists every application you can open. Pick one and select **Connect**.
 
-![](https://files.readme.io/d2a4b2364cc299634acd329654407e7d14a7ce8a4381bd2739032701d9d83e28-genie-mcp-connect-applications.png)
-
-<br />
+![Genie connect page with the Your applications tab open and a list of applications to choose from](https://files.readme.io/d2a4b2364cc299634acd329654407e7d14a7ce8a4381bd2739032701d9d83e28-genie-mcp-connect-applications.png)
 
 ### Or paste a producer token
 
 On the **Producer token** tab, paste a producer token and select **Connect**. Genie finds the application from the token. If you aren't signed in to Genie, this is the only option on the page.
 
-![](https://files.readme.io/a85206cf6944576e0481b88be2bc41ff2ba5eeb24dfe6b6182787d30a8638f89-genie-mcp-connect-producer-token.png)
-
-<br />
+![Genie connect page with the Producer token tab open and a token field](https://files.readme.io/a85206cf6944576e0481b88be2bc41ff2ba5eeb24dfe6b6182787d30a8638f89-genie-mcp-connect-producer-token.png)
 
 ### Get a producer token
 
@@ -59,9 +56,7 @@ On the **Producer token** tab, paste a producer token and select **Connect**. Ge
 2. Scroll to **API Access Tokens**.
 3. Select **New Access Token** and copy the token.
 
-![](https://files.readme.io/69d14de58c753d6ec7cf2bc87fd8576b69c1533455f3491dc422b6b4b7756b31-producer-suite-api-access-tokens.png)
-
-<br />
+![API Access Tokens section of an application's settings in Producer Suite, with the New Access Token button](https://files.readme.io/69d14de58c753d6ec7cf2bc87fd8576b69c1533455f3491dc422b6b4b7756b31-producer-suite-api-access-tokens.png)
 
 > 🚧 Treat a producer token like a password
 >
@@ -71,9 +66,9 @@ On the **Producer token** tab, paste a producer token and select **Connect**. Ge
 
 Use `livelike-genie` as the server name and `https://genie.livelike.ai/mcp` as the URL. Every tool below signs in through the Genie connect page shown above. Most can also send a producer token as a header instead. That header form is listed under each tool as **With a producer token**.
 
-Menus in these tools change often. If a label below doesn't match what you see, look for the tool's MCP or connectors settings.
+Open the tool you use. Menus in these tools change often. If a label below doesn't match what you see, look for the tool's MCP or connectors settings.
 
-### Claude Code
+<Accordion title="Claude Code">
 
 ```bash
 claude mcp add --transport http livelike-genie https://genie.livelike.ai/mcp
@@ -88,7 +83,11 @@ claude mcp add --transport http livelike-genie https://genie.livelike.ai/mcp \
   --header "Authorization: Bearer $LIVELIKE_PRODUCER_TOKEN"
 ```
 
-### Claude (claude.ai and Claude Desktop)
+With a header set, Claude Code doesn't fall back to the Genie connect page. Remove the header to sign in with OAuth instead.
+
+</Accordion>
+
+<Accordion title="Claude (claude.ai and Claude Desktop)">
 
 1. Open **Customize → Connectors** ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)), then select **+ Add → Add custom connector**.
 2. Enter **LiveLike Genie** as the name and `https://genie.livelike.ai/mcp` as the URL.
@@ -99,17 +98,24 @@ On Team and Enterprise plans, an owner adds the connector under **Organization s
 
 **With a producer token:** choose **API key** as the sign-in method, send it as **Authorization: Bearer**, and paste the token.
 
-### ChatGPT
+</Accordion>
+
+<Accordion title="ChatGPT">
 
 Custom MCP servers are available on ChatGPT Business, Enterprise and Edu, on the web.
 
 1. Open **Plugins**, select **+**, then **Add custom MCP server**.
 2. Enter **LiveLike Genie** as the name and `https://genie.livelike.ai/mcp` as the URL.
-3. Choose OAuth for authentication, then create the plugin and complete the Genie connect page.
+3. Choose **OAuth** for authentication, accept the risk notice and select **Create as a plugin**.
+4. ChatGPT opens the Genie connect page the first time it uses a Genie tool.
+
+ChatGPT signs in with OAuth only. It can't send a producer token.
 
 On Business, only admins and owners can publish custom servers to the workspace.
 
-### Cursor
+</Accordion>
+
+<Accordion title="Grok Build (formerly Cursor)">
 
 Add Genie to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 
@@ -123,7 +129,7 @@ Add Genie to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 }
 ```
 
-Open Cursor's MCP settings and select the sign-in prompt next to **livelike-genie**.
+The configuration applies in the editor and in the Grok Build TUI. Open **Customize** in the sidebar, turn on **livelike-genie** and sign in when it asks.
 
 **With a producer token:**
 
@@ -132,13 +138,17 @@ Open Cursor's MCP settings and select the sign-in prompt next to **livelike-geni
   "mcpServers": {
     "livelike-genie": {
       "url": "https://genie.livelike.ai/mcp",
-      "headers": { "Authorization": "Bearer <producer-token>" }
+      "headers": { "Authorization": "Bearer ${env:LIVELIKE_PRODUCER_TOKEN}" }
     }
   }
 }
 ```
 
-### VS Code (GitHub Copilot)
+Set `LIVELIKE_PRODUCER_TOKEN` in your shell profile so Grok Build can read it.
+
+</Accordion>
+
+<Accordion title="VS Code (GitHub Copilot)">
 
 Run **MCP: Add Server** from the Command Palette, choose **HTTP**, enter `https://genie.livelike.ai/mcp` and name it `livelike-genie`. Or add it to `~/.copilot/mcp-config.json` yourself:
 
@@ -156,9 +166,24 @@ Run **MCP: Add Server** from the Command Palette, choose **HTTP**, enter `https:
 
 Sign in when VS Code prompts you, or select **Authenticate** in the server's actions.
 
+Older VS Code versions read `.vscode/mcp.json` instead, with a top-level `servers` key:
+
+```json
+{
+  "servers": {
+    "livelike-genie": {
+      "type": "http",
+      "url": "https://genie.livelike.ai/mcp"
+    }
+  }
+}
+```
+
 **With a producer token:** add `"headers": { "Authorization": "Bearer ${LIVELIKE_PRODUCER_TOKEN}" }` and set `LIVELIKE_PRODUCER_TOKEN` in the environment VS Code runs in.
 
-### OpenAI Codex
+</Accordion>
+
+<Accordion title="OpenAI Codex">
 
 ```bash
 codex mcp add livelike-genie --url https://genie.livelike.ai/mcp
@@ -174,7 +199,16 @@ url = "https://genie.livelike.ai/mcp"
 
 **With a producer token:** add `bearer_token_env_var = "LIVELIKE_PRODUCER_TOKEN"` to that block and set the variable in your shell.
 
-### Gemini CLI
+Older Codex versions also need this in `~/.codex/config.toml` for remote servers:
+
+```toml
+[features]
+experimental_use_rmcp_client = true
+```
+
+</Accordion>
+
+<Accordion title="Gemini CLI">
 
 Add Genie to `~/.gemini/settings.json`, or to `.gemini/settings.json` in a project:
 
@@ -190,9 +224,39 @@ Add Genie to `~/.gemini/settings.json`, or to `.gemini/settings.json` in a proje
 
 Then run `/mcp auth livelike-genie` inside Gemini CLI. Sign-in opens a browser, so run it on a machine with one.
 
+Gemini CLI uses `httpUrl` for Streamable HTTP. `url` means the older SSE transport, which Genie doesn't serve. On the free tier and Google One, Gemini CLI has been replaced by Antigravity CLI; see the Antigravity section.
+
 **With a producer token:** add `"headers": { "Authorization": "Bearer <producer-token>" }` to the server entry.
 
-### Windsurf and Devin Desktop
+</Accordion>
+
+<Accordion title="Antigravity">
+
+Add Genie to `~/.gemini/config/mcp_config.json`, or to `.agents/mcp_config.json` in a workspace. In the Antigravity editor, open **MCP Servers → Manage → View raw config**.
+
+```json
+{
+  "mcpServers": {
+    "livelike-genie": {
+      "serverUrl": "https://genie.livelike.ai/mcp"
+    }
+  }
+}
+```
+
+Or, with Antigravity CLI:
+
+```bash
+agy mcp add --type http livelike-genie https://genie.livelike.ai/mcp
+```
+
+Then type `/mcp`, select **livelike-genie** and choose **Authenticate**.
+
+**With a producer token:** add `"headers": { "Authorization": "Bearer <producer-token>" }` to the server entry, or pass `-H "Authorization: Bearer <producer-token>"` to `agy mcp add`.
+
+</Accordion>
+
+<Accordion title="Windsurf and Devin Desktop">
 
 In Devin Desktop (formerly Windsurf):
 
@@ -201,7 +265,7 @@ devin mcp add livelike-genie https://genie.livelike.ai/mcp
 devin mcp login livelike-genie
 ```
 
-Or select **Customize → MCPs**, add the server, then **Authenticate**.
+Or select **Customize → MCPs**, add the server, then **Authenticate**. The user configuration is `~/.config/devin/mcp_config.json`, with `url` as the key.
 
 In the Windsurf editor, add Genie to `~/.codeium/windsurf/mcp_config.json`:
 
@@ -217,9 +281,13 @@ In the Windsurf editor, add Genie to `~/.codeium/windsurf/mcp_config.json`:
 
 **With a producer token:** add `"headers": { "Authorization": "Bearer <producer-token>" }` to the server entry.
 
-### Any other MCP client
+</Accordion>
 
-Point the client at `https://genie.livelike.ai/mcp` over Streamable HTTP. Genie publishes its OAuth metadata at `https://genie.livelike.ai/.well-known/oauth-authorization-server`, supports dynamic client registration and PKCE (`S256`), and issues refresh tokens. A client that can't do OAuth can send `Authorization: Bearer <producer-token>` on every request instead.
+<Accordion title="Any other MCP client">
+
+Point the client at `https://genie.livelike.ai/mcp` over Streamable HTTP. Genie answers unauthenticated requests with `401` and a `WWW-Authenticate` header pointing at `https://genie.livelike.ai/.well-known/oauth-protected-resource/mcp`. It publishes its OAuth metadata at `https://genie.livelike.ai/.well-known/oauth-authorization-server`, supports dynamic client registration and PKCE (`S256`), and issues refresh tokens. A client that can't do OAuth can send `Authorization: Bearer <producer-token>` on every request instead.
+
+</Accordion>
 
 ## Check the connection
 
@@ -261,7 +329,7 @@ A typical request goes like this:
 
 4. Genie creates the poll and returns it with a link to it in Producer Suite.
 
-A call tool refuses any tool above its own access level: a `destructive` tool can't run through `call_read_tool` or `call_write_tool`. That way your AI tool's approval settings apply: most tools ask before running a tool marked destructive, so keep that approval on.
+A call tool refuses any tool above its own access level, so a `destructive` tool can't run through `call_read_tool` or `call_write_tool`. Your AI tool's approval settings therefore still apply. Most tools ask before running a tool marked destructive, so keep that approval on.
 
 ## Agents and their tools
 
@@ -740,7 +808,7 @@ Your application sees the agents below. Arcade appears only when Arcade is enabl
 
 ## Limits
 
-| | |
+| Applies to | Limit |
 | --- | --- |
 | `list_agents` and `get_agent` | 100 calls a minute |
 | Read tools | 200 calls a minute |
