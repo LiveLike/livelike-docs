@@ -35276,7 +35276,12 @@
                               "value": "smooth"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "summer-campaign",
+                            "name": "Summer campaign"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35306,7 +35311,12 @@
                               "value": "fast"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35336,7 +35346,12 @@
                               "value": "hot"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35366,7 +35381,12 @@
                               "value": "tall"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35396,7 +35416,12 @@
                               "value": "wide"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35426,7 +35451,12 @@
                               "value": "deep"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35456,7 +35486,12 @@
                               "value": "dim"
                             }
                           ],
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         },
                         {
                           "custom_data": null,
@@ -35486,7 +35521,12 @@
                           ],
                           "reason": "attend a game",
                           "description": "attended an away game vs Atlanta Braves on April 30th",
-                          "expires_at": "2026-08-20T23:59:59.999Z"
+                          "expires_at": "2026-08-20T23:59:59.999Z",
+                          "allocation": {
+                            "key": "general_allocation",
+                            "name": "General allocation"
+                          },
+                          "splits": []
                         }
                       ],
                       "previous": null,
@@ -35579,6 +35619,47 @@
                                 "value": {
                                   "type": "string",
                                   "example": "smooth"
+                                }
+                              }
+                            }
+                          },
+                          "allocation": {
+                            "type": "object",
+                            "nullable": true,
+                            "description": "The allocation a credit belongs to. `general_allocation` when the credit has no allocation. Always `null` for a debit; see `splits`.",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "description": "Allocation key. `general_allocation` for points that belong to no allocation."
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "Allocation name."
+                              }
+                            }
+                          },
+                          "splits": {
+                            "type": "array",
+                            "description": "For a debit, the points taken from each allocation, in the order they were drained. Points that came from no allocation are reported as `general_allocation`. The amounts sum to the debited amount. Empty for a credit.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "allocation": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string",
+                                      "description": "Allocation key. `general_allocation` for points that belong to no allocation."
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Allocation name."
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "type": "integer",
+                                  "description": "Points taken from this allocation."
                                 }
                               }
                             }
