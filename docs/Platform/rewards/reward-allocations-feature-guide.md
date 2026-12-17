@@ -3,7 +3,7 @@ title: Reward Allocations
 excerpt: >-
   Split a reward item's points into named pools that can be spent only where you
   choose. Manage them in the CMS or with the API.
-hidden: true
+hidden: false
 ---
 ## Overview
 
