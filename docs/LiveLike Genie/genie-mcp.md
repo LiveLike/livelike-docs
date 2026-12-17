@@ -10,17 +10,12 @@ metadata:
 ---
 The Genie MCP server lets the AI assistant or coding tool you already use work on your LiveLike application. It's the same Genie you use in Producer Suite, with the same agents. Your assistant can create widgets, set up quests, look up analytics or moderate a chat room, all on the application you connect.
 
-| | |
-| --- | --- |
-| **Server URL** | `https://genie.livelike.ai/mcp` |
-The Genie MCP server lets the AI assistant or coding tool you already use work on your LiveLike application. It's the same Genie you use in Producer Suite, with the same agents. Your assistant can create widgets, set up quests, look up analytics or moderate a chat room, all on the application you connect.
-
-| | |
-| --- | --- |
-| **Server URL** | `https://genie.livelike.ai/mcp` |
-| **Transport** | Streamable HTTP |
-| **Sign-in** | OAuth 2.1 with dynamic client registration, or a producer token sent as a bearer token |
-| **Scope** | One Blast application per connection |
+|                |                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------- |
+| **Server URL** | `https://genie.livelike.ai/mcp`                                                        |
+| **Transport**  | Streamable HTTP                                                                        |
+| **Sign-in**    | OAuth 2.1 with dynamic client registration, or a producer token sent as a bearer token |
+| **Scope**      | One application per connection                                                         |
 
 > 📘 Genie must be enabled for your application
 >
@@ -46,13 +41,17 @@ Your tool then acts as you, on that one application. To work on another applicat
 
 If you're signed in to Genie, the **Your applications** tab lists every application you can open. Pick one and select **Connect**.
 
-![Genie connect page with the Your applications tab open and a list of applications to choose from](images/genie-mcp-connect-applications.png)
+![](https://files.readme.io/d2a4b2364cc299634acd329654407e7d14a7ce8a4381bd2739032701d9d83e28-genie-mcp-connect-applications.png)
+
+<br />
 
 ### Or paste a producer token
 
 On the **Producer token** tab, paste a producer token and select **Connect**. Genie finds the application from the token. If you aren't signed in to Genie, this is the only option on the page.
 
-![Genie connect page with the Producer token tab open and a token field](images/genie-mcp-connect-producer-token.png)
+![](https://files.readme.io/a85206cf6944576e0481b88be2bc41ff2ba5eeb24dfe6b6182787d30a8638f89-genie-mcp-connect-producer-token.png)
+
+<br />
 
 ### Get a producer token
 
@@ -60,7 +59,9 @@ On the **Producer token** tab, paste a producer token and select **Connect**. Ge
 2. Scroll to **API Access Tokens**.
 3. Select **New Access Token** and copy the token.
 
-![API Access Tokens section of an application's settings in Producer Suite, with the New Access Token button](images/producer-suite-api-access-tokens.png)
+![](https://files.readme.io/69d14de58c753d6ec7cf2bc87fd8576b69c1533455f3491dc422b6b4b7756b31-producer-suite-api-access-tokens.png)
+
+<br />
 
 > 🚧 Treat a producer token like a password
 >
