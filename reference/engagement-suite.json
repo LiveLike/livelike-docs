@@ -14272,7 +14272,7 @@
     "/profiles/{profile_id}/reward-item-debits/": {
       "post": {
         "summary": "Debit Reward Item",
-        "description": "Debit reward item points from a user profile",
+        "description": "Debit reward item points from a user profile.\n\n### Allocations\n\nBy default a debit is taken from the General allocation. To spend from named allocations (pools) of the reward item, send `allocation_keys`; they are drained in the order given and keys are case-sensitive. `include_general_allocation` controls whether the General allocation is also used: it defaults to `true` when no `allocation_keys` are sent and to `false` when they are.\n\nThe response's `allocation_splits` lists how many points were taken from each allocation, in the order drained, using `general_allocation` as the key for the General allocation. The splits always sum to the debited amount. The request fails with a 400 and nothing is debited if an allocation key is unknown, repeated or archived, if `include_general_allocation` is `false` without any `allocation_keys`, or if the selected allocations do not hold enough points.",
         "operationId": "debit-reward-item",
         "parameters": [
           {
@@ -14296,7 +14296,21 @@
                   "reward_item_amount": {
                     "type": "integer",
                     "default": null,
-                    "format": "int32"
+                    "format": "int32",
+                    "minimum": 1
+                  },
+                  "allocation_keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "description": "Keys of the reward item's allocations to spend from, drained in this order. Keys are case-sensitive. Omit to debit the General allocation only."
+                  },
+                  "include_general_allocation": {
+                    "type": "boolean",
+                    "nullable": true,
+                    "description": "Whether the General allocation can also be spent. Defaults to true when allocation_keys is omitted and false when it is provided."
                   },
                   "description": {
                     "type": "string",
@@ -14327,9 +14341,27 @@
                   },
                   "reason": {
                     "type": "string",
+                    "maxLength": 100,
                     "description": "Optional reason for debiting this reward item. eg. merch purchase."
+                  },
+                  "leaderboard_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of leaderboard UUIDs to update; if provided, only those leaderboards are updated; if empty ([]), no linked leaderboards are updated; if omitted, all linked leaderboards are updated."
+                  },
+                  "idempotency_key": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 255,
+                    "description": "Client-supplied dedup token - replaying the same key returns/short-circuits the existing transaction instead of creating a duplicate."
                   }
-                }
+                },
+                "required": [
+                  "reward_item_id",
+                  "reward_item_amount"
+                ]
               }
             }
           }
@@ -14341,7 +14373,7 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n  \"id\": \"a9c7becd-ebf5-45d8-9cf1-99d7df1f114d\",\n  \"new_balance\": 91,\n  \"created_at\": \"2021-09-21T22:06:39.906193Z\",\n  \"description\": \"Debiting 5 reward points for buying super coin\",\n  \"custom_data\": \"{\\\"key\\\":\\\"key1\\\"}\",\n  \"prizeout_balance\": null,\n  \"attributes\": [\n    {\n      \"key\": \"size\",\n      \"value\": \"medium\"\n    }\n  ],\n  \"reason\": \"merch purchase\",\n  \"description\": \"purchased a signed cap at a discounted price\"\n}"
+                    "value": "{\n  \"id\": \"a9c7becd-ebf5-45d8-9cf1-99d7df1f114d\",\n  \"new_balance\": 91,\n  \"created_at\": \"2021-09-21T22:06:39.906193Z\",\n  \"description\": \"purchased a signed cap at a discounted price\",\n  \"custom_data\": \"{\\\"key\\\":\\\"key1\\\"}\",\n  \"attributes\": [\n    {\n      \"key\": \"size\",\n      \"value\": \"medium\"\n    }\n  ],\n  \"reason\": \"merch purchase\",\n  \"transacted_by_id\": \"b2d3a6a0-5c1f-4f0e-8d57-1d7e2b9c4a10\",\n  \"transacted_by_nickname\": \"producer\",\n  \"idempotency_key\": \"order-8841\",\n  \"leaderboards_updated\": [],\n  \"allocation_splits\": [\n    {\n      \"allocation_key\": \"summer-campaign\",\n      \"amount\": 3\n    },\n    {\n      \"allocation_key\": \"general_allocation\",\n      \"amount\": 2\n    }\n  ],\n  \"prizeout_balance\": null\n}"
                   }
                 },
                 "schema": {
@@ -14349,45 +14381,83 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "example": "a9c7becd-ebf5-45d8-9cf1-99d7df1f114d"
+                      "format": "uuid",
+                      "description": "ID of the debit transaction."
                     },
                     "new_balance": {
                       "type": "integer",
-                      "example": 91,
-                      "default": 0
+                      "description": "The profile's reward item balance after the debit."
                     },
                     "created_at": {
                       "type": "string",
-                      "example": "2021-09-21T22:06:39.906193Z"
+                      "format": "date-time"
                     },
                     "description": {
                       "type": "string",
-                      "example": "purchased a signed cap at a discounted price"
+                      "nullable": true
                     },
                     "custom_data": {
                       "type": "string",
-                      "example": "{\"key\":\"key1\"}"
+                      "nullable": true
                     },
-                    "prizeout_balance": {},
                     "attributes": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "key": {
-                            "type": "string",
-                            "example": "size"
+                            "type": "string"
                           },
                           "value": {
-                            "type": "string",
-                            "example": "medium"
+                            "type": "string"
                           }
                         }
                       }
                     },
                     "reason": {
                       "type": "string",
-                      "example": "merch purchase"
+                      "nullable": true
+                    },
+                    "transacted_by_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the profile that made the debit."
+                    },
+                    "transacted_by_nickname": {
+                      "type": "string",
+                      "description": "Nickname of the profile that made the debit."
+                    },
+                    "idempotency_key": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The idempotency key the debit was created with, if any."
+                    },
+                    "leaderboards_updated": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs of the leaderboards that were updated by the debit."
+                    },
+                    "allocation_splits": {
+                      "type": "array",
+                      "description": "Points taken from each allocation, in the order drained. Always sums to the debited amount.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "allocation_key": {
+                            "type": "string",
+                            "description": "Allocation key, or general_allocation for the General allocation."
+                          },
+                          "amount": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "prizeout_balance": {
+                      "nullable": true,
+                      "description": "Prizeout balance for reward items linked to a prizeout item; otherwise null."
                     }
                   }
                 }
@@ -14401,6 +14471,14 @@
                 "examples": {
                   "property attribute's key/value missing": {
                     "value": "{\n    \"attributes\": [\n        {\n            \"key\": [\n                \"This field is required.\"\n            ],\n            \"value\": [\n                \"This field is required.\"\n            ]\n        }\n    ]\n}"
+                  },
+                  "Unknown allocation": {
+                    "summary": "Allocation doesn't exist for the reward item",
+                    "value": "{\n    \"allocation_keys\": {\n        \"detail\": \"Allocation 'gold' doesn't exist for this reward item\"\n    }\n}"
+                  },
+                  "General allocation excluded without allocations": {
+                    "summary": "include_general_allocation is false and no allocation_keys sent",
+                    "value": "{\n    \"include_general_allocation\": {\n        \"detail\": \"An allocation is required when general allocation points are excluded\"\n    }\n}"
                   }
                 },
                 "schema": {
@@ -14438,7 +14516,7 @@
           "code-samples": [
             {
               "language": "curl",
-              "code": "curl --request POST \\\n  --url https://cf-blast.livelikecdn.com/api/v1/profiles/{profile_id}/reward-item-debits/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"reward_item_id\": \"{reward_item_id}\",\n  \"reward_item_amount\": {reward_item_amount},\n  \"attributes\": [{\n        \"key\": {key},\n        \"value\": {value}\n    }]\n}\n'"
+              "code": "curl --request POST \\\n  --url https://cf-blast.livelikecdn.com/api/v1/profiles/{profile_id}/reward-item-debits/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"reward_item_id\": \"{reward_item_id}\",\n  \"reward_item_amount\": {reward_item_amount},\n  \"allocation_keys\": [\"{allocation_key}\"],\n  \"include_general_allocation\": false,\n  \"idempotency_key\": \"{idempotency_key}\",\n  \"attributes\": [{\n        \"key\": \"{key}\",\n        \"value\": \"{value}\"\n    }]\n}\n'"
             }
           ],
           "samples-languages": [
@@ -36901,7 +36979,7 @@
     "/profiles/{profile_id}/reward-item-credits/": {
       "post": {
         "summary": "Credit Reward Item",
-        "description": "Credit reward item points to a user profile.\n\n### Reward cap\n\nIf the reward item has a reward cap that counts direct credits, the amount credited is limited to what the profile has left of the cap for the current period. The response shows what happened:\n\n- `requested_amount`: the amount asked for.\n- `awarded_amount`: the amount actually credited. Lower than `requested_amount` when the cap cut the credit.\n- `cap_status`: `null` when credited as requested (no cap applies, or there was room); `\"capped\"` when the cap credited less than requested; `\"ignored\"` when sent with `ignore_reward_cap` while a cap applied.\n\nIf the profile has nothing left of the cap, the request fails with a 400 `reward_cap_reached` error and nothing is credited. Send `ignore_reward_cap: true` to credit the full amount anyway.",
+        "description": "Credit reward item points to a user profile.\n\n### Allocations\n\nSend `allocation_key` to credit the points into a named allocation (pool) of the reward item. The allocation must be active on the reward item. Omit it to credit the General allocation. The response returns the `allocation_key` the points were credited to, or `null` for the General allocation.\n\n### Reward cap\n\nIf the reward item has a reward cap that counts direct credits, the amount credited is limited to what the profile has left of the cap for the current period. The response shows what happened:\n\n- `requested_amount`: the amount asked for.\n- `awarded_amount`: the amount actually credited. Lower than `requested_amount` when the cap cut the credit.\n- `cap_status`: `null` when credited as requested (no cap applies, or there was room); `\"capped\"` when the cap credited less than requested; `\"ignored\"` when sent with `ignore_reward_cap` while a cap applied.\n\nIf the profile has nothing left of the cap, the request fails with a 400 `reward_cap_reached` error and nothing is credited. Send `ignore_reward_cap: true` to credit the full amount anyway.",
         "operationId": "credit-reward-item",
         "parameters": [
           {
@@ -36927,7 +37005,14 @@
                   "reward_item_amount": {
                     "type": "integer",
                     "default": "",
-                    "format": "int32"
+                    "format": "int32",
+                    "minimum": 1
+                  },
+                  "allocation_key": {
+                    "type": "string",
+                    "nullable": true,
+                    "maxLength": 200,
+                    "description": "Key of an active allocation on the reward item to credit the points into. Omit or send null to credit the General allocation. Rejected with a 400 if the reward item has no active allocation with this key."
                   },
                   "description": {
                     "type": "string",
@@ -36958,6 +37043,7 @@
                   },
                   "reason": {
                     "type": "string",
+                    "maxLength": 100,
                     "description": "Optional reason for crediting the reward. eg. attend a game"
                   },
                   "leaderboard_ids": {
@@ -36969,12 +37055,15 @@
                   },
                   "expires_at": {
                     "type": "string",
-                    "description": "Date after which the credited amount stops counting toward the profile's balance. Must be today or later, and can't exceed the reward item's earning_ends_at.",
-                    "format": "date"
+                    "nullable": true,
+                    "format": "date",
+                    "description": "Date after which the credited amount stops counting toward the profile's balance. Must be today or later, and can't exceed the reward item's earning_ends_at."
                   },
                   "idempotency_key": {
                     "type": "string",
-                    "description": "Client-supplied dedup token — replaying the same key returns/short-circuits the existing transaction instead of creating a duplicate."
+                    "nullable": true,
+                    "maxLength": 255,
+                    "description": "Client-supplied dedup token - replaying the same key returns/short-circuits the existing transaction instead of creating a duplicate."
                   },
                   "ignore_reward_cap": {
                     "type": "boolean",
@@ -36997,7 +37086,107 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n  \"new_balance\": 91,\n  \"created_at\": \"2021-09-21T22:06:39.906193Z\",\n  \"description\": \"Crediting 5 reward points for signup\",\n  \"custom_data\": \"{\\\"key\\\":\\\"key1\\\"}\",\n  \"prizeout_balance\": null,\n  \"attributes\": [\n    {\n      \"key\": \"size\",\n      \"value\": \"medium\"\n    }\n  ],\n  \"reason\": \"attend a game\",\n  \"description\": \"attended an away game vs Atlanta Braves on April 30th\",\n  \"requested_amount\": 30,\n  \"awarded_amount\": 20,\n  \"cap_status\": \"capped\"\n}"
+                    "value": "{\n  \"id\": \"3f5c1c52-8a1e-4b1f-9c0e-6f0a2f4d7b11\",\n  \"new_balance\": 91,\n  \"created_at\": \"2021-09-21T22:06:39.906193Z\",\n  \"description\": \"attended an away game vs Atlanta Braves on April 30th\",\n  \"custom_data\": \"{\\\"key\\\":\\\"key1\\\"}\",\n  \"attributes\": [\n    {\n      \"key\": \"size\",\n      \"value\": \"medium\"\n    }\n  ],\n  \"reason\": \"attend a game\",\n  \"transacted_by_id\": \"b2d3a6a0-5c1f-4f0e-8d57-1d7e2b9c4a10\",\n  \"transacted_by_nickname\": \"producer\",\n  \"expires_at\": \"2026-12-31T23:59:59.999999Z\",\n  \"idempotency_key\": \"signup-bonus-123\",\n  \"allocation_key\": \"summer-campaign\",\n  \"leaderboards_updated\": \"all\",\n  \"requested_amount\": 30,\n  \"awarded_amount\": 20,\n  \"cap_status\": \"capped\",\n  \"prizeout_balance\": null\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the credit transaction."
+                    },
+                    "new_balance": {
+                      "type": "integer",
+                      "description": "The profile's reward item balance after the credit."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "custom_data": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "attributes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "reason": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "transacted_by_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the profile that made the credit."
+                    },
+                    "transacted_by_nickname": {
+                      "type": "string",
+                      "description": "Nickname of the profile that made the credit."
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true,
+                      "description": "When the credited points stop counting toward the balance: the earlier of the requested expires_at and the end of the reward item's earning_ends_at day. null when neither is set."
+                    },
+                    "idempotency_key": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The idempotency key the credit was created with, if any."
+                    },
+                    "allocation_key": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Key of the allocation the points were credited into. null for the General allocation."
+                    },
+                    "leaderboards_updated": {
+                      "description": "The string \"all\" when leaderboard_ids was omitted from the request (all linked leaderboards are updated); otherwise the list of leaderboard IDs that were updated.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "requested_amount": {
+                      "type": "integer",
+                      "description": "The amount asked for."
+                    },
+                    "awarded_amount": {
+                      "type": "integer",
+                      "description": "The amount actually credited. Lower than requested_amount when the reward cap cut the credit."
+                    },
+                    "cap_status": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "null when credited as requested; \"capped\" when the reward cap credited less than requested; \"ignored\" when ignore_reward_cap was sent while a cap applied."
+                    },
+                    "prizeout_balance": {
+                      "nullable": true,
+                      "description": "Prizeout balance for reward items linked to a prizeout item; otherwise null."
+                    }
                   }
                 }
               }
@@ -37014,6 +37203,10 @@
                   "Reward cap reached": {
                     "summary": "Reward cap reached",
                     "value": "{\n    \"detail\": \"The reward cap for this reward item has been reached for this period.\",\n    \"error_code\": \"reward_cap_reached\"\n}"
+                  },
+                  "Unknown allocation": {
+                    "summary": "No active allocation with this key",
+                    "value": "{\n    \"allocation_key\": {\n        \"detail\": \"No active allocation with this key on the reward item.\"\n    }\n}"
                   }
                 },
                 "schema": {
@@ -37051,7 +37244,7 @@
           "code-samples": [
             {
               "language": "curl",
-              "code": "curl --request POST \\\n  --url https://cf-blast.livelikecdn.com/api/v1/profiles/{profile_id}/reward-item-credits/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"reward_item_id\": \"{reward_item_id}\",\n  \"reward_item_amount\": {reward_item_amount},\n  \"description\": {description},\n  \"custom_data\": {custom_data},\n  \"attributes\": [{\n        \"key\": {key},\n        \"value\": {value}\n    }]\n}\n'"
+              "code": "curl --request POST \\\n  --url https://cf-blast.livelikecdn.com/api/v1/profiles/{profile_id}/reward-item-credits/ \\\n  --header 'Authorization: Bearer {producer token}' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"reward_item_id\": \"{reward_item_id}\",\n  \"reward_item_amount\": {reward_item_amount},\n  \"allocation_key\": \"{allocation_key}\",\n  \"description\": \"{description}\",\n  \"custom_data\": \"{custom_data}\",\n  \"idempotency_key\": \"{idempotency_key}\",\n  \"attributes\": [{\n        \"key\": \"{key}\",\n        \"value\": \"{value}\"\n    }]\n}\n'"
             }
           ],
           "samples-languages": [
