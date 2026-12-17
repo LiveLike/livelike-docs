@@ -1,4 +1,6 @@
 ---
 title: Reward Allocations
-hidden: true
+hidden: false
+link:
+  new_tab: false
 ---
