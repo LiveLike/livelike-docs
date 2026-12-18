@@ -30,6 +30,9 @@ next:
     - slug: play-predictor-cms-guide
       title: Play Predictor CMS Guide
       type: basic
+    - slug: bracket-challenge-cms-guide
+      title: Bracket Challenge CMS Guide
+      type: basic
 ---
 LiveLike provides an easy way to configure MiniGames. You can access the MiniGames CMS from [https://arcade-cms.livelikecdn.com/](https://arcade-cms.livelikecdn.com/). The CMS allows creation of MiniGames on the fly tailored towards the brand.
 
