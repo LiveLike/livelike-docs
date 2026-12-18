@@ -45,7 +45,7 @@ The summary next to each field shows the same time in your local timezone. Tip: 
 
 ### 3. Tournament setup
 
-Pick the sport, then choose where your teams come from.
+Pick the sport, then choose where your teams come from. **Soccer** is the only sport in the list today. For any other sport, such as college football or basketball, keep **Soccer** selected and upload your teams by CSV. The bracket works the same way.
 
 * **Data Feed** - choose a data feed connected to your application, then the tournament and the teams (1, 5 or all). Ask your LiveLike team which feeds are set up for you.
 * **CSV Upload** - works for any sport or event. Click **Download teams template**, add one row per team and upload it. `TEAM_ID` and `TEAM_NAME` are required, along with `TEAM_SHORT_NAME` or `TEAM_CODE`. Check your teams in the **Preview** table.
@@ -53,6 +53,10 @@ Pick the sport, then choose where your teams come from.
 Turn on **Manage Teams** to add a team by hand (name, short name and code) without uploading a new file.
 
 <Image align="center" width="600px" src="https://files.readme.io/3d83666f65c35c957f2493e7454d305f666f205d18d4626381c4380f0a987322-bc-03-tournament-setup.jpg" />
+
+**Add byes**
+
+If some teams skip the first round, add a placeholder team for each bye in your CSV, for example `Bye - pick Team A` with the code `BYE`. In step 6, put Team A against its placeholder. Fans pick the real team, and once picks lock you publish a result where the real team wins, so it moves into the next round.
 
 > 📘 Good to know
 >
@@ -77,7 +81,7 @@ Choose how your tournament is played.
 * **Single Elimination / Knockout** - every match is a knockout, from the first round to the final.
 * **Group + Knockout** - a group stage followed by knockout rounds. You set the groups, how many teams are in each and how many qualify. There's also a preset for a 48 team tournament with 12 groups and a Round of 32.
 
-Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Quarter Final**, **Semi Final**, **Final** and **3rd Place**. For example, an 8 team knockout starts at the Quarter Final.
+Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Quarter Final**, **Semi Final**, **Final** and **3rd Place**. For example, an 8 team knockout starts at the Quarter Final. The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If your number of teams doesn't fill the first round, use byes (see step 3).
 
 <Image align="center" width="600px" src="https://files.readme.io/1cd206279772e52fd81c28561a9f6f6b11c236736471d27ba749752c969d23a9-bc-05-tournament-format.jpg" />
 
@@ -140,6 +144,8 @@ Turn on **Enable Rewards & Leaderboard** to award points.
 * **Select Reward Items** - choose up to 2 reward items to collect points in.
 * **Link Existing Leaderboards** - pick the leaderboard for each reward item. Points are added to it when you distribute results. This is required when rewards are on.
 
+Fans are added to the leaderboard with 0 points as soon as they submit their bracket, so you can see who has entered while picks are still open. Ranks show as "-" until the first result is published.
+
 <Image align="center" width="600px" src="https://files.readme.io/dd44ff6246d2fe679409e32a4f5cad26144ed1284291eea2137106750293a778-bc-11a-rewards.jpg" />
 
 **Social sharing**
@@ -180,6 +186,13 @@ Each tab styles one part of the game, with a live preview: Header, Welcome, Grou
 On **Knockout**, you set the colours of the bracket itself: the round tabs, match cards, picked teams before and after submitting, correct and incorrect picks, teams that didn't qualify and the **Submit Bracket** button.
 
 <Image align="center" width="440px" src="https://files.readme.io/c32e36a43745f62e2e2e051bb21ae8ab03c99eafc38a90dc336a71e6c3c8e152-bc-12c-theme-knockout.jpg" />
+
+**Use your brand colours**
+
+* **One colour at a time** - click the colour swatch next to a field, then type your hex code (for example `#0B3D2E`) in the box under the colour picker.
+* **All colours at once** - click **Download Theme** to get a file with every colour in the game. Open it in any text editor and use find and replace to swap the default colours for your brand hex codes. Then choose **Upload Theme** and upload the file. Every screen updates, and you can still fine tune single fields after.
+
+Tip: once a theme looks right, keep the file. You can upload it to every new game so you only set your colours once.
 
 The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
 
@@ -227,7 +240,7 @@ The **Knockout** tab shows your bracket under **Fixtures & Results**. Work throu
 
 <Image align="center" width="600px" src="https://files.readme.io/aa471e5a6eb616245e603fde03cd45a7d6c890640364c4f9a9c283d50e3b4278-bc-cp-1-knockout.jpg" />
 
-1. **Enter the score** for both teams in a match and click **Save**. The match shows **Awaiting**, and the winner moves into the next round.
+1. **Enter the score** for both teams in a match and click **Save**. If the score is tied (for example a match won on penalties), pick the winner from the list that appears. The match shows **Awaiting**, and the winner moves into the next round.
 
 <Image align="center" width="400px" src="https://files.readme.io/9aca44990a751b291f535918e28f1de1597fbacc2502328fdd70d359228cd5a1-bc-cp-2-saved.jpg" />
 
@@ -270,3 +283,9 @@ On the **Tie Breaker** tab, type the correct answer to each tie breaker question
 | **I published the wrong score**                       | Click **Revert Points** on that match, edit the score and publish it again.                                                         |
 | **Fans can't change their bracket**                   | Picks lock at the end date. Before that, fans can only change a submitted bracket if **Allow edit before lock** is on.              |
 | **I need to change the teams after setting up**       | Use **Manage Teams** in **Tournament setup** to keep your setup, then save the later steps again. A new teams CSV resets the format and seeding. |
+| **How do I see how many fans have entered?**          | Fans appear on the linked leaderboard with 0 points as soon as they submit. To count entries in your own analytics, use the `game_completed` event from [Bracket Challenge Events](https://docs.livelike.com/docs/bracket-challenge-events). It's sent each time a fan submits, and `is_edit` is true when they change a bracket they already sent. |
+| **Can I run a bracket for a sport other than soccer?** | Yes. Keep **Soccer** selected, upload your teams by CSV and enter results in the control panel. Automatic results need a data feed for that sport, so ask your LiveLike team. |
+| **Some teams skip the first round**                   | Add a bye placeholder team for each one. See **Add byes** in step 3.                                                               |
+| **How do I match our brand colours quickly?**          | Type hex codes in the colour picker, or edit the downloaded theme file and upload it. See **Use your brand colours** in step 12.     |
+| **A match ended in a draw**                            | Enter the score, then pick the team that went through from the list that appears.                                                   |
+| **Can brackets be set up without the CMS?**            | Yes. The Genie Arcade agent can create and set up a bracket for you. Ask your LiveLike team to turn it on.                         |
