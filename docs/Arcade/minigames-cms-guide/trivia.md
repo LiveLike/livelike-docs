@@ -10,114 +10,185 @@ metadata:
 next:
   description: ''
 ---
-The Trivia Minigame is a customizable quiz platform offering three distinct gameplay configurations to suit different engagement needs. It features:
+Trivia is a multiple choice quiz. You write the questions, choose how fast fans have to answer, and set the points for each correct answer. You can run it as a relaxed quiz fans play in their own time, a timed quiz, or Live Trivia where everyone answers together.
 
-1. **Timed quizzes with manual submission**, letting players review answers before submitting while maintaining competitive time pressure
-2. **Untimed quizzes with submission control**, ideal for educational and casual settings where thoughtful responses matter more than speed.
-3. **Timer-based automatic submission**, perfect for driving competition.
-4. **Untimed quizzes with automatic submission**, ideal for slow pace casual quiz games
-5. **Live Trivia**, perfect for competitive event based setting.
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-your-trivia) · [Questions](#2-questions--choices) · [Quiz styles](#pick-a-quiz-style) · [Points](#4-social-features) · [Add to your site](#add-the-game-to-your-site-or-app) · [Common questions](#common-questions)
 
-The platform includes comprehensive customization options for scoring, result displays, and social features like leaderboards and rewards. Game administrators can maintain brand consistency through theme customization and control game availability through flexible scheduling options. Lets get started with Trivia setup
+## Find the game
 
-Trivia is available in the experiences list.
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
+2. Select **Trivia** from the list of games.
 
-<Image align="center" width="600px" src="https://files.readme.io/b337eea5b2806f574fc6d8d99d798deee8b0fa94ae8791e9c9c1ddc1bbfc5495-Screenshot_2025-08-13_at_10.02.17.png" />
+You'll see every Trivia game in your application, with the number of questions, the schedule time and its status. Click **Create New**, type a name and click **Create** to start a new quiz. It isn't live until you publish it in step 7.
 
-To begin, either select an existing game or click "Create New" to start fresh. The setup process consists of 6 key steps.
+Click the **⋯** menu next to a quiz to **Preview**, **Edit**, **Rename**, **Delete** or **Clone** it, or get its **Embed Code**. **Clone** is the quickest way to start a new quiz with the same settings and look.
 
-<Image align="center" src="https://files.readme.io/af79ff404557181799a6751a06fbd772b93f2d177f1bae262c208deaf5927682-ezgif-2-aa0c6889bd.gif" />
+## Quick start
 
-1. **Welcome**
-   1. This is the initial configuration page for Trivia games where you set up the player's first interaction with the game.
-   2. It focuses on providing clear instructions and game structure information before players begin the actual trivia experience.
-   3. This page is skippable. If skipped, user will directly land on the Trivia Questions.
+The shortest path to a live quiz:
 
-<Image align="center" width="600px" src="https://files.readme.io/92ba829a74e58d542d3af22acbeff704d758292d2fc293af743f7493f9cd0425-Screenshot_2024-12-18_at_15.08.38.png" />
+1. **[Questions & Choices](#2-questions--choices)** - add your questions by CSV, by hand or with AI, and pick a quiz style.
+2. **[Questions & Choices](#2-questions--choices)** - set the **Correct answer points**.
+3. **[Social features](#4-social-features)** - link a reward table and leaderboard if you want points to count.
+4. **[Schedule](#7-schedule)** - choose **Publish Now** or a date, and click **Finish**.
 
-2. **Trivia Question setup**
-   1. **Add questions button:**
-      1. Create questions through three methods:
-         1. CSV UPLOAD: Upload questions via CSV file
-         2. Manual: Add questions individually
-         3. GenAI: Generate questions using AI
-   2. **Timer Settings**
-      1. **Timer Options:**
-         1. None: No time limit
-         2. Global: Same time for all questions
-         3. Individual: Custom time per question
-      2. **Timer type:** Select countdown style
-         1. Countdown
-         2. Progress bar
+Every other step comes with defaults, so you can click **Next Step** past it and come back later.
 
-<Image align="center" src="https://files.readme.io/756fcfd1b67838f6740216262167133ab9d4c37d9d6be1b08f4ddeabef872e79-sss.gif" />
+## Set up your trivia
 
-***
+Setup takes 7 steps. **Next Step** saves each one, and you can go back to any step later. Hover over the **?** next to any field for a quick explanation.
 
-<br />
+| Step (click to jump) | What you set | Required? |
+| :--- | :--- | :--- |
+| [1. Welcome screen](#1-welcome-screen) | Start button and how to play | Optional (can be skipped) |
+| [2. Questions & Choices](#2-questions--choices) | Questions, quiz style, timer and points | Yes |
+| [3. Result screen](#3-result-screen) | Result messages, review, replay and sharing | Optional (defaults provided) |
+| [4. Social features](#4-social-features) | Reward table and leaderboard | Yes, if you want points to count |
+| [5. Theme setup](#5-theme-setup) | Logos, fonts and colours | Optional (default theme) |
+| [6. Localization](#6-localization) | Other languages | Optional |
+| [7. Schedule](#7-schedule) | When the quiz goes live | Yes |
 
-**Using the timer and submission control, below types of Trivia can be configured**
+### 1. Welcome screen
 
-**Timer + Submission control button**
+* **Start Button Label** - the text on the start button, for example "Start Quiz".
+* **Show How to Play** - add a how to play screen with a **How to Play Title** and **Instructions** (bold, italics, lists and links).
+* **Skip Step** - turn on to send fans straight to the first question.
 
-1. Answer Record: On click of the Submit button. Before clicking the submit button, user has chance to change the selected options.
-2. Answer Display: Feedback is shown after submission
-3. Next Question: Loads after the timer is over.
-4. Use Case: Standard trivia with time pressure, allowing users control over submission.
-5. Benefits: Balances time management with user control.
+<Image align="center" width="600px" src="https://files.readme.io/8631ad01dc85ebe6ba7450427f3aa1110dff725cd7ecd32b1ef59d7883831029-tr-01-welcome.jpg" />
 
-**No Timer + Submission control button (Next)**
+[↑ Back to all steps](#set-up-your-trivia)
 
-1. Answer Record: On click of the Submit button. Before clicking the submit button, user has chance to change the selected options.
-2. Answer Display: Feedback is shown after submission.
-3. Next Question: Loads after the user clicks Submit/Next.
-4. Use Case: Casual or educational trivia sessions without time pressure.
-5. Benefits: Users can focus on answering thoughtfully, without rushing.
+### 2. Questions & Choices
 
-**Timer + No Submission control**
+**Add your questions.** Click **Add questions** and choose how:
 
-1. Answer Record: Tapping on an option automatically records the answer without an option to change
-2. the selected answer.
-3. Answer Display: Feedback is shown after the timer expires.
-4. Next Question: Loads after the timer is over with a short delay
-5. Use Case: Best for Live Trivia, ensuring real-time responses from all players simultaneously.
+* **CSV UPLOAD** - click **Download CSV Template**, fill it in and upload it. Turn on **Replace existing questions** if you want the file to replace what's there. Each row has a `question-type` (`single-select` or `multi-select`), the `question`, up to 4 choices with `true` or `false` next to each one, and an optional `time-interval` in seconds.
+* **Manual** - add one question at a time (see below).
+* **GenAI** - type a topic and the number of questions (1 to 20), then click **Generate**. Turn on **Overwrite current** only if you want to replace your questions. Always check AI questions and answers before you publish.
 
-***
+<Image align="center" width="600px" src="https://files.readme.io/b27c212026d004b4b137d4e6f79e918c26cff79ed43d0dd05513bea3263e305c-tr-02-questions.jpg" />
 
-<br />
+**Adding a question by hand**
 
-3. **Result screen**
-   1. The Result Screen setup lets you configure how players see their trivia game outcomes, with options for Single or Score based display.
-   2. For Score based results, you can customize messages for different performance levels (90%+, 50-90%, and below 50%), each with encouraging feedback.
-   3. Additional toggles allow for showing points, enabling result sharing, and letting players review their questions after completion. _(sharing is currently in beta and dependent on browser support)_
+1. Pick the **Question type**: **Single select** (one right answer) or **Multi select** (more than one).
+2. Type the question.
+3. Add up to 4 choices with **Add choice**, and tick **Correct** on the right one(s).
+4. Optionally set a **Time interval** for this question and a **Video Timestamp** (HH:MM:SS) if the question goes with a video.
+5. Click **Save**.
 
-<Image align="center" width="600px" src="https://files.readme.io/d313034706fea03afd9f00831a6c9e737b01506ea38af7459c78d2576056255f-Screenshot_2024-12-18_at_15.28.16.png" />
+To show fans a short fact after they answer, click **Add attributes** and add `answer_info` with your text. Keep it short, because the card shows up to 3 lines. You can also add `tnc_link` for a link button on the card.
 
-4. **Social features**
-   1. The Social Features page focuses on Rewards & Leaderboards configuration for the Trivia game. It includes two primary dropdown selection fields: "Select reward table" for setting up player rewards and "Select leaderboard" for configuring the game's leaderboard system.
-   2. To link these, its important that the Rewards and Leaderboard are pre-created in the core CMS.
+<Image align="center" width="600px" src="https://files.readme.io/f1cad1480b8ec912b731becfa3107b311e09c7f59bbbc174907141642e2dd15c-tr-03-add-question.jpg" />
 
-<Image align="center" width="600px" src="https://files.readme.io/78006b4676347b5652fcaf08f54066e966f98ba5a299ed40dca957d804ec9d91-Screenshot_2024-12-18_at_15.29.01.png" />
+Use **Export questions** to download all your questions as a file.
 
-5. **Theme setup**
-   1. You can customize the visual branding and theme elements of your game.
-   2. This is part of the game's customization process, allowing you to maintain brand consistency and create a unique visual identity for your Trivia implementation.
-   3. The theme setup ensures your game matches your brand's visual guidelines and style requirements.
-   4. **Please Note:**
-      1. The structured of the Trivia will remain the same.
-      2. Colors or Background Images on Welcome Screen, Question Page, Results Page can be changed.
-      3. Text copies can be changed only on Welcome page and End result screen.
-      4. Positioning, adding and resizing of components cannot be done.
-      5. Font: Configurable in the Theme setup.
-      6. Background image: Recommended size 1080x1920 , max size 1mb
+#### Pick a quiz style
 
-<Image align="center" src="https://files.readme.io/5a529ce9b0dcb435a91360bfc45580d225f3eceac0a7b13a2617ed74959eb83c-sdsd.gif" />
+Click one of the four cards at the top. Each one sets up the timer and the submit button for you.
 
-6. **Schedule**
-   1. The Schedule configuration page offers two timing options for your trivia game: "Publish now" for immediate release or "Schedule" for setting a future publication date and time.
-   2. When scheduling, you can specify the exact date and time (shown in the format DD/MM/YYYY, HH:MM:SS am/pm) for when the game should become available to players.
-   3. This timing control helps coordinate game releases with specific events or optimal player engagement periods.
-   4. If multiple Trivia instances are created, the schedule of the upcoming Trivia will be visible on the result screen of the Trivia which is currently Live. This auto-scheduling flow only applies when `instanceId` is **not** passed to `<ll-trivia>`.
-   5. When `instanceId` is omitted, `<ll-trivia>` automatically loads the active Trivia instance based on the current time and the schedule of available Trivia instances for the given `gameId`.
+| Style | How it plays | Good for |
+| :--- | :--- | :--- |
+| **Time + Submission** | Fans pick an answer and click **Submit** before the timer runs out. They can change their mind until they submit. | A standard quiz with some pressure |
+| **Time + No Submission** | The first tap counts. The answer is shown when the timer ends, then the next question loads. | Live Trivia, where everyone answers together |
+| **No Time + Submission** | No timer. Fans submit each answer, then move on. | Casual or learning quizzes |
+| **No Time + No Submission** | No timer, and the first tap counts. | Quick, casual quizzes |
 
-<Image align="center" width="600px" src="https://files.readme.io/7ec59110d0ad452867cc2b901a67479400f1773ed15060bebbf190c8dc016a3f-Screenshot_2024-12-18_at_15.38.17.png" />
+You can then fine tune:
+
+* **Timer** - **None**, **Global** (the same time for every question) or **Individual** (a time per question). Pick a **Timer type** for how the countdown looks.
+* **Time limit between each question** and **After submission immediately show next question**.
+* **Correct answer points** and **Incorrect answer points**.
+* **Next Button**, **Submit Button label** and **Submitted Button label**.
+* **Result duration after submission** - how many seconds the answer stays on screen.
+* **Correct/Incorrect feedback** - show fans whether they got it right.
+
+**Live Trivia.** Turn on **Live Trivia** at the top for a quiz everyone plays at the same time. It only works with the **Time + No Submission** style. With any other style, you'll see "Live trivia is disabled for this configuration".
+
+[↑ Back to all steps](#set-up-your-trivia)
+
+### 3. Result screen
+
+* **Result Title** - **Single** shows one title for everyone. **Score Based** shows a different title for 90% and above, 50 to 90%, and below 50%.
+* **Show points** - show the fan's points on the result screen.
+* **Enable review questions** - let fans look back at their answers after they finish.
+* **Replay Mode** - let fans play the quiz again after they finish. This isn't available for Live Trivia.
+* **Allow sharing** - let fans share their score. In the **Share message**, `{{score}}` and `{{totalQuestions}}` are filled in by the game. Set the **Deeplink** for where the shared link takes people.
+* **Next Best Action** - add a button that sends fans somewhere next, such as another game. Set a label (up to 25 characters) and a link.
+
+<Image align="center" width="600px" src="https://files.readme.io/526fc03a48ce9f2996141c3d645c67e879f23064a83a771c3ef415eef7dc660c-tr-04-result.jpg" />
+
+[↑ Back to all steps](#set-up-your-trivia)
+
+### 4. Social features
+
+Fans earn the **Correct answer points** you set in [step 2](#2-questions--choices). To save those points and rank fans:
+
+* **Select reward table** - where fans' points are collected.
+* **Select leaderboard** - where fans are ranked.
+
+Reward tables and leaderboards are set up for your application in the LiveLike CMS. If you don't see the one you need, ask your LiveLike team.
+
+[↑ Back to all steps](#set-up-your-trivia)
+
+### 5. Theme setup
+
+Make the quiz match your brand.
+
+* **Theme** - use an existing theme, create a new one, or upload a theme file. Use **Download theme** to save your theme and reuse it.
+* **Brand Logo** and **Sponsor Logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB. Each can link to a page, in the same tab or a new one.
+* **Trivia logo type** - show a **Trivia title** as text, or upload a **Game Logo** image.
+* **Font family**, **Allow animation** and a **Background color (For Desktop)**.
+
+The other tabs style each screen: Welcome Screen, Questions & Choices, Result Screen and Settings Screen.
+
+> 🚧 Themes are shared
+>
+> A theme can be used by more than one game in your application. Any change to an existing theme, including its logos, shows in every game that uses it. To brand one quiz on its own, choose **New Theme** first.
+
+<Image align="center" width="600px" src="https://files.readme.io/edff43e5fc161a5c8834c8326679601f0ece28ad5eb54e9312611dabe1035b41-tr-05-theme.jpg" />
+
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. If you want a different layout, talk to your LiveLike team about building your own front end.
+
+[↑ Back to all steps](#set-up-your-trivia)
+
+### 6. Localization
+
+Offer the quiz in more than one language.
+
+* **Configuration** - add languages by code (for example `en` for English), pick the default, choose whether fans can switch language, and set a font for each language. **Translate All (Beta)** creates a first draft of every translation.
+* **Game Content** - translate the text on each screen.
+* **Dynamic Content** - translate your questions and choices.
+
+[↑ Back to all steps](#set-up-your-trivia)
+
+### 7. Schedule
+
+* **Publish Now** - the quiz goes live as soon as you click **Finish**.
+* **Schedule** - pick the date and time the quiz goes live, then click **Finish**.
+
+For Live Trivia, also set **Schedule Live Trivia Until**, which is when the live quiz ends.
+
+<Image align="center" width="400px" src="https://files.readme.io/fc58001eb8864bcdcfae1979ecb83961b1088747946a657a292962450fde941c-tr-07-schedule.jpg" />
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to play the quiz as a fan would.
+2. Choose **Embed Code** in the same menu and copy the code.
+3. Send it to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade). They add it to your page and pass in the signed-in fan's details, so each fan's answers and points are saved to their profile.
+
+For apps, the quiz can run in a web view. See [Native Share & Download Interface Integration](https://docs.livelike.com/docs/native-share-and-download-interface-integration-ios-android-react-native).
+
+## Common questions
+
+| Question | Answer |
+| :--- | :--- |
+| **Next Step is greyed out on Questions & Choices** | Add at least one question first. |
+| **"Live trivia is disabled for this configuration"** | Live Trivia needs the **Time + No Submission** style. Click that card, or turn Live Trivia off. |
+| **Can fans play again?** | Turn on **Replay Mode** in [Result screen](#3-result-screen). It's not available for Live Trivia. |
+| **How do I run a new quiz every week?** | Use **Clone** in the **⋯** menu, then swap in the new questions with a CSV upload and turn on **Replace existing questions**. |
+| **Can I check AI questions before fans see them?** | Yes. Generated questions are added to your question list, so read through them before you publish. |
+| **Points aren't counting** | Set **Correct answer points** in [step 2](#2-questions--choices), and link a reward table and leaderboard in [Social features](#4-social-features). |
+| **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme setup](#5-theme-setup) to brand one quiz on its own. |
+| **The quiz didn't go live** | Check you clicked **Finish** on the [Schedule](#7-schedule) step, and that the scheduled time has passed. |
