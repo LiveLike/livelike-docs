@@ -121,10 +121,4 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Qualifying teams** | In a group stage, how many teams from each group go through to the knockout. |
 | **Lock qualifiers** | Confirming in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel) which teams went through from a group. |
 
-## Guide pages
-
-1. [Set Up a Bracket](https://docs.livelike.com/docs/bracket-challenge-setup) - every setup step, in order.
-2. [Run Your Bracket](https://docs.livelike.com/docs/bracket-challenge-control-panel) - enter results, give out points and fix mistakes.
-3. [Bracket Challenge FAQ](https://docs.livelike.com/docs/bracket-challenge-faq) - answers to common questions.
-
-To add the game to your site or app, see the [Technical Integration Guide](https://docs.livelike.com/docs/arcade#bracket-challenge). To track how fans play, see [Bracket Challenge Events](https://docs.livelike.com/docs/bracket-challenge-events).
+To track how fans play, see [Bracket Challenge Events](https://docs.livelike.com/docs/bracket-challenge-events).
