@@ -297,12 +297,16 @@ Make the game match your brand. Every tab has a live phone preview.
 **Brand & Theme Name**
 
 * **Theme** - use an existing theme, create a new one or upload a theme file.
-* **Brand logo** and **Sponsor logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB.
+* **Brand logo** and **Sponsor logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB. A square logo works best. In the bracket, your brand logo sits above the champion, and the sponsor logo shows on both sides of the header and under the brand logo.
 * **Game logo** - show the game name as text or upload a logo image.
 * **Fonts** - a primary and secondary font (woff, ttf or otf).
 * **Background** - turn on a global background for every screen.
 
-<Image align="center" width="600px" src="https://files.readme.io/0aa3af4a0fcfb1a62291310f5c3fe7328edd1b746e2663638f4bbc0882795f0c-bc-12a-theme-brand.jpg" />
+<Image align="center" width="600px" src="https://files.readme.io/0902708772c4f9d0ac70eb5853d9bf88a657d8f985ef08a2b59a592030a79527-bc-12a-theme-brand-logos.jpg" />
+
+Here's how the two logos look in the bracket. This example uses placeholder logos, so swap in your own.
+
+<Image align="center" width="720px" src="https://files.readme.io/3b99bd5ad446ed7dd4fc568708ead94912e3dcc06fa2b79976d0b8523ae8ce39-bc-fan-bracket-branded.jpg" />
 
 **Screen by screen**
 
@@ -325,7 +329,9 @@ On **Knockout**, you set the colours of the bracket itself: the round tabs, matc
 
 Tip: once a theme looks right, keep the file. You can upload it to every new game, so you only set your colours once.
 
-The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. That's the ready-made Bracket Challenge design. If you want a different layout or a fully custom look, your developers can build their own design by extending the game's components. Ask your LiveLike team to help you get started.
 
 ## 13. Bracket settings
 
