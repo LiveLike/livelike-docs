@@ -43,7 +43,7 @@ Every bracket goes through the same five stages. You only work in the CMS at sta
 | **1. Set up**        | You build the bracket in the CMS and publish it.                                                              | Follow [Set Up a Bracket](https://docs.livelike.com/docs/bracket-challenge-setup). |
 | **2. Before picks open** | Fans see a countdown until the start date.                                                                | Make sure the game is on your site or app, then share it with your fans.                                     |
 | **3. Picks open**    | Fans make their group picks (if you have a group stage), pick a winner for every match, answer the tie breaker if you added one, and submit. They join the leaderboard with 0 points. | Nothing. You can watch entries come in on the leaderboard.                  |
-| **4. Picks lock**    | At the end date, brackets lock and the control panel opens.                                                   | Lock each group's qualifiers (if you have groups), then enter each knockout result and give out points. See [Run Your Bracket](https://docs.livelike.com/docs/bracket-challenge-control-panel). |
+| **4. Picks lock**    | At the end date, brackets lock and the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel) opens.                                                   | Lock each group's qualifiers (if you have groups), then enter each knockout result and give out points. See [Run Your Bracket](https://docs.livelike.com/docs/bracket-challenge-control-panel). |
 | **5. Results**       | Fans see their correct picks, their points and their rank after every result you publish.                     | Keep entering results until the final, then enter the tie breaker answer.   |
 
 ## Before you start
@@ -115,11 +115,11 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Seeding** | Who plays who in the first round of the bracket. |
 | **Bye** | A free pass to the next round for a team that skips the first round. You add one as a placeholder team. |
 | **Lock** | The moment picks close, at the end date you set. After this, fans can't change their bracket. |
-| **Publish a result** | Saving the real result of a match in the control panel, so fans can see it. |
+| **Publish a result** | Saving the real result of a match in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel), so fans can see it. |
 | **Distribute points** | Giving fans the points for a published result. Fans' scores and ranks update straight away. |
 | **Tie breaker** | An extra question with a number answer that helps separate fans on the same points. |
 | **Qualifying teams** | In a group stage, how many teams from each group go through to the knockout. |
-| **Lock qualifiers** | Confirming in the control panel which teams went through from a group. |
+| **Lock qualifiers** | Confirming in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel) which teams went through from a group. |
 
 ## Guide pages
 
