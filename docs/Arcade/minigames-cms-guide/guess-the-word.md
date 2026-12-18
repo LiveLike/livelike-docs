@@ -64,6 +64,8 @@ Setup takes 9 steps. **Next Step** saves each one, and you can go back to any st
 
 <Image align="center" width="600px" src="https://files.readme.io/993909d65471488028e763bff8708d806e08cdcb67d19f30eea03ad48d4eeb05-gtw-1-game-settings.jpg" />
 
+[↑ Back to all steps](#set-up-your-game)
+
 ### 2. Rules setup
 
 - **How to play screen** - turn on to show fans how to play.
@@ -72,6 +74,8 @@ Setup takes 9 steps. **Next Step** saves each one, and you can go back to any st
 - **Terms & Conditions** and **URL** - add a short line about your terms and link to them, if needed.
 
 <Image align="center" width="600px" src="https://files.readme.io/e81352d3910d41515dbdaaa114b1a5b413dfc8fa1777509aed81ec3eaeda1ac7-gtw-2-rules-setup.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
 
 ### 3. Game copies
 
@@ -84,6 +88,8 @@ Write the text fans see throughout the game. Each field comes with a default you
   - **Score based** - a different title depending on how many tries the fan needed, from 1 to 6, plus a title for when they don't find the word.
 
 <Image align="center" width="600px" src="https://files.readme.io/23d138227a32c35f808bd7b557eb1cdf81d14d32154666c08e5cea5f0da3ffcb-gtw-3-game-copies.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
 
 ### 4. Word database
 
@@ -125,6 +131,8 @@ By default, fans can only guess real words from the standard dictionary. If your
 >
 > Load at least a few weeks of words before you launch, so the game never runs out. If you don't want fans to ever see an empty game, also turn on **Allow playing same word until next word is added**.
 
+[↑ Back to all steps](#set-up-your-game)
+
 ### 5. Theme setup
 
 Make the game match your brand. Each tab has a live preview, so you can see your changes as you go.
@@ -158,6 +166,8 @@ Use the tabs to style each screen: Welcome, End, Game, How to play, Rules, Resul
 >
 > In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. For a fully custom look, your developers can build their own front end on top of the game. The **BYOG** (Build Your Own Game) tab on the game list explains the APIs for this, such as fetching today's word and saving fan stats.
 
+[↑ Back to all steps](#set-up-your-game)
+
 ### 6. Social features
 
 - **Enable Sharing Stats** - let fans share their result.
@@ -165,6 +175,8 @@ Use the tabs to style each screen: Welcome, End, Game, How to play, Rules, Resul
 - **Enable Countdown** - after today's game, show a countdown to the next word.
 
 <Image align="center" width="600px" src="https://files.readme.io/fff89d2854ce64d1b30d35f5d1ba3db3cbd52844498cdfb7d74f68c5e31e6e3b-gtw-6-social-features.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
 
 ### 7. Rewards
 
@@ -182,6 +194,8 @@ Turn on **Configure points per action** to award points.
 >
 > Reward items are set up for your application in the LiveLike CMS. If you don't see the one you need, ask your LiveLike team.
 
+[↑ Back to all steps](#set-up-your-game)
+
 ### 8. Localization
 
 Offer the game in more than one language.
@@ -198,6 +212,8 @@ Translate the text on each screen. Pick a language and a screen, then type the t
 
 <Image align="center" width="600px" src="https://files.readme.io/ab3f735a0fb2d62010e8bc270cea60a18283703c70dfd06419f999a6eb5c78a0-gtw-8-localization.jpg" />
 
+[↑ Back to all steps](#set-up-your-game)
+
 ### 9. Live game manager
 
 - **Upcoming word** - check the next word that will go live.
@@ -205,6 +221,8 @@ Translate the text on each screen. Pick a language and a screen, then type the t
 - **Update Notification Email** - add the email addresses that should receive notifications about this game.
 
 <Image align="center" width="600px" src="https://files.readme.io/c2906b489d774f27a3d1e67ed3d6260ef613507e2dd880e6a351495483ee25a9-gtw-9-live-game-manager.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
 
 ## Add the game to your site or app
 
@@ -227,3 +245,5 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Can I use my own word list for non-dictionary words?** | Yes. Upload an allowed words CSV in [Word database](#4-word-database), or turn on **Disable dictionary words**. |
 | **Can I build my own game design?** | Yes, with your own front end. See the **BYOG** tab on the game list in the CMS. |
 | **Points aren't showing** | Make sure **Configure points per action** is on, a reward item is selected and **Show Points** is turned on. |
+
+Need something that isn't covered here? Contact your LiveLike team.
