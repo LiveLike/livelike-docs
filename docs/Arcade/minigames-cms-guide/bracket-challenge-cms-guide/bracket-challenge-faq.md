@@ -25,19 +25,16 @@ Answers to the questions brands ask most about Bracket Challenge. For step by st
 Yes. Keep **Soccer** selected in **[Tournament setup](https://docs.livelike.com/docs/bracket-challenge-setup#3-tournament-setup)**, upload your teams by CSV and enter results in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel). The bracket works the same way for any sport. Automatic results need a data feed for that sport, so ask your LiveLike team.
 
 **How many teams can a bracket have?**
-A knockout can start at the Round of 32, so it holds up to 32 teams. With a group stage in front, you can have more teams in total, as long as the teams that qualify fit the first knockout round. Bigger knockouts, such as a Round of 64, aren't available in the CMS today.
+A knockout holds up to 32 teams, starting at the Round of 32. A group stage in front can hold more, as long as the qualifiers fit the first knockout round. If your teams don't fill a round, start at the next size up and add byes, for example 12 teams in a Round of 16 with 4 byes. Knockouts bigger than 32, such as a Round of 64, aren't available in the CMS today.
 
 **Can I run a 48 team tournament with 12 groups and a Round of 32?**
-Yes. Choose **Group + Knockout (FIFA World Cup)** in [Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#48-team-world-cup-format). In this format the 8 best third placed teams also reach the Round of 32, and which match each of them plays depends on which groups they come from. That's why it has its own set of rules rather than the standard group setup. Ask your LiveLike team to set it up with you.
+Yes. Choose **Group + Knockout (FIFA World Cup)**. See [48 team World Cup format](https://docs.livelike.com/docs/bracket-challenge-setup#48-team-world-cup-format).
 
 **How does a group stage work for fans?**
 Fans first pick which teams finish 1st and 2nd (or however many qualify) in each group. Once they've done every group, the knockout opens and they pick the rest of the bracket. You set the groups in **[Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#5-tournament-format)**, place teams in **[Team assignment](https://docs.livelike.com/docs/bracket-challenge-setup#8-team-assignment)**, and set who plays who in **[Seeding configuration](https://docs.livelike.com/docs/bracket-challenge-setup#6-seeding-configuration)**. After picks lock, you lock each group's qualifiers in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel). See [Group stage results](https://docs.livelike.com/docs/bracket-challenge-control-panel#group-stage-results).
 
 **Some teams skip the first round. How do I add byes?**
 Add a placeholder team for each bye in your teams CSV, for example `Bye - pick Team A` with the code `BYE`. Put Team A against its placeholder in **[Seeding configuration](https://docs.livelike.com/docs/bracket-challenge-setup#6-seeding-configuration)**. Once picks lock, publish that match with Team A as the winner.
-
-**My number of teams doesn't fit the bracket.**
-Start at the next size up and fill the gaps with byes. For example, for 12 teams, start at the Round of 16 and add 4 byes.
 
 **Which tournament formats are supported?**
 **Single Elimination / Knockout**, **Group + Knockout (MLS Leagues Cup)** for any tournament with groups, and **Group + Knockout (FIFA World Cup)** for the 48 team World Cup format. See [Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#5-tournament-format).
@@ -74,11 +71,8 @@ Not in the CMS. The CMS gives you the stock design, where you can change colours
 **I changed the theme and another game changed too. Why?**
 Themes are shared. Every game that uses a theme shows your changes to it. To brand one game on its own, choose **New Theme** in [Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding).
 
-**Where do the brand and sponsor logos show?**
-Add them in **[Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding)**. In the bracket, your brand logo sits above the champion, and the sponsor logo shows on both sides of the header and under the brand logo. Use a square PNG or JPG, at least 60 x 60 pixels and up to 1 MB.
-
-**What size should logos be?**
-At least 60 x 60 pixels, PNG or JPG, up to 1 MB. Team logos are added by image link in the **[Media library](https://docs.livelike.com/docs/bracket-challenge-setup#4-media-library)**.
+**Where do the brand and sponsor logos show, and what size should they be?**
+Your brand logo sits above the champion. The sponsor logo shows on both sides of the header and under the brand logo. Use a square PNG or JPG, at least 60 x 60 pixels and up to 1 MB. Add them in **[Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding)**. Team logos go in the **[Media library](https://docs.livelike.com/docs/bracket-challenge-setup#4-media-library)**.
 
 ## Fans and entries
 
@@ -116,9 +110,6 @@ The leaderboard ranks fans by points. Ask your LiveLike team if you need a list 
 
 **When do fans get their points?**
 When you publish a knockout result and click **Confirm & Distribute**, or lock a group's qualifiers, in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel). If your bracket uses a data feed with **Auto-distribute** on, points can go out automatically.
-
-**Why is the control panel locked?**
-Picks are still open. It unlocks after the end date in **[Game settings](https://docs.livelike.com/docs/bracket-challenge-setup#2-game-settings)**.
 
 **Why is the next round locked?**
 Publish every match in the current round first. In a group bracket, the knockout stays locked until every group's qualifiers are locked.
