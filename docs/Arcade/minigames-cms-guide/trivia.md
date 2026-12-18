@@ -192,3 +192,5 @@ For apps, the quiz can run in a web view. See [Native Share & Download Interface
 | **Points aren't counting** | Set **Correct answer points** in [step 2](#2-questions--choices), and link a reward table and leaderboard in [Social features](#4-social-features). |
 | **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme setup](#5-theme-setup) to brand one quiz on its own. |
 | **The quiz didn't go live** | Check you clicked **Finish** on the [Schedule](#7-schedule) step, and that the scheduled time has passed. |
+
+Need something that isn't covered here? Contact your LiveLike team.
