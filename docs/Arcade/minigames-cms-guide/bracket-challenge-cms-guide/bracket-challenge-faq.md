@@ -10,7 +10,13 @@ Answers to the questions brands ask most about Bracket Challenge. For step by st
 Yes. Keep **Soccer** selected in **Tournament setup**, upload your teams by CSV and enter results in the control panel. The bracket works the same way for any sport. Automatic results need a data feed for that sport, so ask your LiveLike team.
 
 **How many teams can a bracket have?**
-A knockout can start at the Round of 32, so it holds up to 32 teams. **Group + Knockout** includes a preset for a 48 team tournament with 12 groups. For bigger brackets, ask your LiveLike team.
+A knockout can start at the Round of 32, so it holds up to 32 teams. With a group stage in front, you can have more teams in total, as long as the teams that qualify fit the first knockout round. For bigger brackets, ask your LiveLike team.
+
+**Can I run a 48 team tournament with 12 groups and a Round of 32?**
+Yes, there's a separate preset for it. In this format the 8 best third placed teams also reach the Round of 32, and which match each of them plays depends on which groups they come from. That's why it has its own set of rules rather than the standard group setup. Ask your LiveLike team to set it up with you.
+
+**How does a group stage work for fans?**
+Fans first pick which teams finish 1st and 2nd (or however many qualify) in each group. Once they've done every group, the knockout opens and they pick the rest of the bracket. You set the groups in **Tournament format**, place teams in **Team assignment**, and set who plays who in **Seeding configuration**.
 
 **Some teams skip the first round. How do I add byes?**
 Add a placeholder team for each bye in your teams CSV, for example `Bye - pick Team A` with the code `BYE`. Put Team A against its placeholder in **Seeding configuration**. Once picks lock, publish that match with Team A as the winner.
@@ -23,6 +29,9 @@ Start at the next size up and fill the gaps with byes. For example, for 12 teams
 
 **How do I change the teams after setting up?**
 Use **Manage Teams** in **Tournament setup** to add or change a team and keep your setup, then save the later steps again. Uploading a new teams CSV resets the tournament format and seeding.
+
+**How do I add the game to my website?**
+Click the **⋯** menu next to the game and choose **Documentation**. You'll get an embed code to copy, plus a link to the developer guide. Your web team adds the code to the page and passes in the signed-in fan's details.
 
 **Can I set up a bracket without the CMS?**
 Yes. The Genie Arcade agent can create and set up a bracket for you. Ask your LiveLike team to turn it on.
