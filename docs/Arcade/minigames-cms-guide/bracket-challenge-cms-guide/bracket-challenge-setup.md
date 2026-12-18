@@ -16,6 +16,40 @@ Good to know:
 * Hover over the **?** next to any field for a quick explanation.
 * Your game stays a **Draft** until you publish it in step 15, so you can take your time.
 
+> 👍 Quick start: the shortest path to a working knockout bracket
+>
+> 1. **Game settings** - set when picks open and lock.
+> 2. **Tournament setup** - choose **CSV Upload** and upload your teams (see the sample below).
+> 3. **Media library** - download the logos file, add a logo link for each team and upload it.
+> 4. **Tournament format** - choose **Single Elimination / Knockout** and turn on your rounds.
+> 5. **Seeding configuration** - pick the first round matches, or click **Auto-fill**.
+> 6. **Rewards & social** - set points per round, then pick a reward item and a leaderboard.
+> 7. **Publish** - choose **Publish Now** and click **Finish**.
+>
+> Every other step is optional or comes with defaults, so you can click **Next Step** past it and come back later.
+
+**Sample teams file.** Copy this into a text editor, save it as `teams.csv` and swap in your own teams. The first line must stay exactly as it is.
+
+```csv
+TEAM_ID,TEAM_NAME,TEAM_SHORT_NAME,TEAM_CODE,COUNTRY_ID,COUNTRY_NAME
+T01,Northside FC,Northside,NOR,,
+T02,Riverside United,Riverside,RIV,,
+T03,Harbour City,Harbour,HAR,,
+T04,Lakeview Rovers,Lakeview,LAK,,
+T05,Hillcrest Athletic,Hillcrest,HIL,,
+T06,Eastport Town,Eastport,EAS,,
+T07,Westfield Wanderers,Westfield,WES,,
+T08,Southbay FC,Southbay,SOU,,
+```
+
+**Sample logos file.** You don't need to type this one. In step 4, **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
+
+```csv
+id,name,short_name,code,url
+T_T01,Northside FC,Northside,NOR,https://example.com/logos/northside.png
+T_T02,Riverside United,Riverside,RIV,https://example.com/logos/riverside.png
+```
+
 | Step                          | What you set                                      | Required?                       |
 | :---------------------------- | :------------------------------------------------ | :------------------------------ |
 | 1. Welcome                    | Sign up form, welcome screen and how to play      | Optional                        |
@@ -111,9 +145,20 @@ Team names in this file must match the names from step 3. To change one team's l
 Choose how your tournament is played.
 
 * **Single Elimination / Knockout** - every match is a knockout, from the first round to the final.
-* **Group + Knockout** - a group stage followed by knockout rounds. Add each group with **+ Add Group**, then set its name, how many teams are in it and how many qualify. There's also a preset for a 48 team tournament with 12 groups and a Round of 32.
+* **Group + Knockout** - a group stage followed by knockout rounds. Fans first pick which teams finish 1st and 2nd (and so on) in each group, then fill in the knockout rounds.
 
 Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Quarter Final**, **Semi Final**, **Final** and **3rd Place**.
+
+**Setting up groups (Group + Knockout only):**
+
+1. Click **+ Add Group** for each group.
+2. For each group, set the **Group Name** (for example "Group A"), the **No of Teams** in it and how many **Qualifying Teams** go through to the knockout.
+3. Turn on the knockout rounds that follow the groups. The number of qualifying teams across all groups should fill your first knockout round. For example, 2 groups with 2 qualifiers each fill a Semi Final.
+4. To remove a group, click the bin icon next to it.
+
+<Image align="center" width="600px" src="https://files.readme.io/524b7ba547756e4cb7236da78aad7626280b8179be7fa28a77e8f9e3514f0e1c-bc-05g-group-format.jpg" />
+
+**48 team tournaments.** There's a separate preset for a 48 team tournament: 12 groups of 4, followed by a Round of 32 that also includes the 8 best third placed teams. Which Round of 32 match each third placed team plays in depends on which groups they come from, so this format has its own set of rules. Ask your LiveLike team if you're running a tournament like this.
 
 | Number of teams in the knockout | Start at        |
 | :------------------------------ | :-------------- |
@@ -128,7 +173,7 @@ The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If y
 
 > 📘 Good to know
 >
-> The Final and the 3rd Place match each need at least one round before them. Changing the format, the rounds or the groups resets your seeding.
+> The Final and the 3rd Place match each need at least one round before them. Turning a round on or off, adding or removing a group, or changing how many teams qualify resets your seeding. Changing the format itself resets both your seeding and your team assignment.
 
 ## 6. Seeding configuration
 
@@ -142,6 +187,13 @@ Set up the first round of matches.
 Click **Seeding preview** (the eye icon) to see the full bracket, and **Back to editor** to make changes.
 
 <Image align="center" width="600px" src="https://files.readme.io/c4f8239687782bdabf8e5b8c8363881766a88cf6b9a219b4136724376559df80-bc-06b-seeding-preview.jpg" />
+
+**For Group + Knockout**, the first knockout round is filled from the groups instead of by team:
+
+1. For each match, pick a **Group** and a **Position** for both sides. For example, SF-1 could be Group A Position 1 against Group B Position 2, and SF-2 Group B Position 1 against Group A Position 2.
+2. Pick the matches that feed the later rounds. For example, set the Final to **SF-1 Winner** against **SF-2 Winner**, and the 3rd Place match to **SF-1 Loser** against **SF-2 Loser**. Unlike a knockout bracket, these don't fill in for you.
+
+<Image align="center" width="600px" src="https://files.readme.io/a54f3cfe188de07c7968a5c515d10d837d9ff33b5be59c22018b7ecfa0d7b440-bc-06g-group-seeding.jpg" />
 
 ## 7. Tie breaker
 
@@ -158,7 +210,20 @@ Fans must answer the tie breaker before they can submit their bracket. You enter
 
 ## 8. Team assignment
 
-This step is only for **Group + Knockout**. Place each team into its group here. For **Single Elimination / Knockout**, there's nothing to do, because teams are placed in step 6. Click **Next Step** to move on.
+This step is only for **Group + Knockout**. For **Single Elimination / Knockout**, there's nothing to do, because teams are placed in step 6. Click **Next Step** to move on.
+
+To place teams into groups:
+
+1. Click **Search for teams** under a group.
+2. Tick each team that plays in that group. The counter (for example "4 / 4 teams selected") shows when the group is full. Teams already in another group are greyed out.
+3. Press **Esc** or click outside the list to close it. To take a team out, click the **×** on its tag.
+4. Repeat for every group, then click **Next Step**.
+
+<Image align="center" width="600px" src="https://files.readme.io/31f3b9a9ae2b5c27d493b2461e6ecf7fda0c9a9101fc6b00bc0c391a491b5bef-bc-08g-team-assignment.jpg" />
+
+Fans then pick the teams they think will go through from each group, in order (1st, 2nd and so on), before the knockout opens for them.
+
+<Image align="center" width="400px" src="https://files.readme.io/ae90ebb8116c612bca3b03f1b0bcbf898284680b89c1d691c464593c35bc3a00-bc-fan-group-picks.jpg" />
 
 ## 9. Schedule matches
 
@@ -243,11 +308,11 @@ Make the game match your brand. Every tab has a live phone preview.
 
 Each tab styles one part of the game: Header, Welcome, Groups, Teams, Awaiting Results, Results Published, Popups, Knockout, Tiebreaker, Candidate Picker, Leaderboard, How to play, Settings, Share, Snackbar, Error and Loading.
 
-<Image align="center" width="440px" src="https://files.readme.io/08910c667f140eb104fd4dfe0753f61413f73b4d2b4b4c90481e8f0f3d6e284d-bc-12b-theme-welcome.jpg" />
+<Image align="center" width="600px" src="https://files.readme.io/08910c667f140eb104fd4dfe0753f61413f73b4d2b4b4c90481e8f0f3d6e284d-bc-12b-theme-welcome.jpg" />
 
 On **Knockout**, you set the colours of the bracket itself: the round tabs, match cards, picked teams before and after submitting, correct and incorrect picks, teams that didn't qualify and the **Submit Bracket** button.
 
-<Image align="center" width="440px" src="https://files.readme.io/c32e36a43745f62e2e2e051bb21ae8ab03c99eafc38a90dc336a71e6c3c8e152-bc-12c-theme-knockout.jpg" />
+<Image align="center" width="600px" src="https://files.readme.io/c32e36a43745f62e2e2e051bb21ae8ab03c99eafc38a90dc336a71e6c3c8e152-bc-12c-theme-knockout.jpg" />
 
 **Use your brand colours**
 
