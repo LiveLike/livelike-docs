@@ -12,6 +12,8 @@ next:
 ---
 Guess The Word is a daily word puzzle. Every fan gets the same hidden word and up to six tries to guess it. After each guess, coloured tiles show which letters are in the word and which are in the right place. A new word goes live every day, and you can add hints to help fans who get stuck.
 
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-your-game) · [Word database](#4-word-database) · [Rewards](#7-rewards) · [Add to your site](#add-the-game-to-your-site-or-app) · [Common questions](#common-questions)
+
 ## Find the game
 
 1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
@@ -28,9 +30,32 @@ You'll see every Guess The Word game in your application, with its status (**Dra
 
 Click the **⋯** menu next to a game to **Preview**, **Edit**, **Rename**, **Delete**, **Pin** it to the top of the list, get its **Embed Code**, or **Publish** / **Unpublish** it.
 
+## Quick start
+
+The shortest path to a live game:
+
+1. **[Game settings](#1-game-settings)** - set the start date and the time the word changes each day.
+2. **[Word database](#4-word-database)** - add your words, or use **Generate using AI** or **Bulk upload words**.
+3. **[Rewards](#7-rewards)** - turn on points if you want a leaderboard.
+4. **[Live game manager](#9-live-game-manager)** - click **Publish Game**.
+
+Every other step comes with defaults, so you can click **Next Step** past it and come back later.
+
 ## Set up your game
 
-Setup takes 9 steps. Click **Next Step** to save each step and move on. You can come back and edit any step later. Hover over the **?** next to any field for a quick explanation.
+Setup takes 9 steps. **Next Step** saves each one, and you can go back to any step later. Hover over the **?** next to any field for a quick explanation.
+
+| Step (click to jump) | What you set | Required? |
+| :--- | :--- | :--- |
+| [1. Game settings](#1-game-settings) | Start date and daily reset time | Yes |
+| [2. Rules setup](#2-rules-setup) | How to play and rules screens | Optional |
+| [3. Game copies](#3-game-copies) | The text fans see | Optional (defaults provided) |
+| [4. Word database](#4-word-database) | The word for each day, and hints | Yes |
+| [5. Theme setup](#5-theme-setup) | Logos, fonts and colours | Optional (default theme) |
+| [6. Social features](#6-social-features) | Sharing, next best action and countdown | Optional |
+| [7. Rewards](#7-rewards) | Points and leaderboards | Yes, if you want points |
+| [8. Localization](#8-localization) | Other languages | Optional |
+| [9. Live game manager](#9-live-game-manager) | Publish and notifications | Yes |
 
 ### 1. Game settings
 
@@ -112,6 +137,10 @@ Make the game match your brand. Each tab has a live preview, so you can see your
 - **Fonts** - one font for the letters in the word grid, and one for all other text.
 - **Background** - a solid colour or an image. For images, we recommend 1080 x 1920 pixels.
 
+> 🚧 Themes are shared
+>
+> A theme can be used by more than one game in your application. Any change to an existing theme, including its logos, shows in every game that uses it. To brand one game on its own, choose **New Theme** first.
+
 <Image align="center" width="600px" src="https://files.readme.io/0c274f4a3eacbfdf4dff5e8a31cb071ced4231064da2475fd3b4451b415eef66-gtw-5a-theme-brand.jpg" />
 
 **Screen by screen**
@@ -125,7 +154,9 @@ Use the tabs to style each screen: Welcome, End, Game, How to play, Rules, Resul
 
 <Image align="center" width="600px" src="https://files.readme.io/781228083efc232904d05f062691cfb5e821b17580858b0c14d207aed57169e2-gtw-5c-theme-hint-screen.jpg" />
 
-The layout of the game stays the same. You can change colours, images, fonts and text, but not move or resize parts of the game.
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. For a fully custom look, your developers can build their own front end on top of the game. The **BYOG** (Build Your Own Game) tab on the game list explains the APIs for this, such as fetching today's word and saving fan stats.
 
 ### 6. Social features
 
@@ -175,10 +206,14 @@ Translate the text on each screen. Pick a language and a screen, then type the t
 
 <Image align="center" width="600px" src="https://files.readme.io/c2906b489d774f27a3d1e67ed3d6260ef613507e2dd880e6a351495483ee25a9-gtw-9-live-game-manager.jpg" />
 
-## After you publish
+## Add the game to your site or app
 
-- Use **Preview** to play the game as a fan would.
-- Use **Embed Code** to add the game to your site or app. See the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
+1. Use **Preview** in the **⋯** menu to play the game as a fan would.
+2. Choose **Embed Code** in the same menu and copy the code.
+3. Send it to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade). They add it to your page and pass in the signed-in fan's details, so each fan's progress and points are saved to their profile.
+
+For apps, the game can run in a web view. See [Native Share & Download Interface Integration](https://docs.livelike.com/docs/native-share-and-download-interface-integration-ios-android-react-native).
+
 - Track how fans play with [Guess The Word Events](https://docs.livelike.com/docs/guess-the-word-events).
 
 ## Common questions
@@ -188,4 +223,7 @@ Translate the text on each screen. Pick a language and a screen, then type the t
 | **Fans see "Word does not exist" for a valid answer** | The word isn't in the standard dictionary. Add it to an allowed words CSV, or turn on **Disable dictionary words**. |
 | **The game is empty today** | There's no word for today's date. Add one in the word database, and turn on **Allow playing same word until next word is added** so this doesn't happen again. |
 | **The new word goes live at the wrong time** | The reset time is in UTC. Check the summary under **Word Reset Time** to see it in your local time. |
+| **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme setup](#5-theme-setup) to brand one game on its own. |
+| **Can I use my own word list for non-dictionary words?** | Yes. Upload an allowed words CSV in [Word database](#4-word-database), or turn on **Disable dictionary words**. |
+| **Can I build my own game design?** | Yes, with your own front end. See the **BYOG** tab on the game list in the CMS. |
 | **Points aren't showing** | Make sure **Configure points per action** is on, a reward item is selected and **Show Points** is turned on. |
