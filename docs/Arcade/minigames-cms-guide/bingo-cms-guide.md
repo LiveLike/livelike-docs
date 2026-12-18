@@ -8,7 +8,7 @@ Bingo is a play-along game for live matches. Each fan gets a card of match event
 >
 > Bingo is in Early Access. Screens and options may change. Talk to your LiveLike team before you plan a launch around it.
 
-**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-bingo) · [Events](#6-events) · [Points and prizes](#9-rewards) · [Control Panel](#run-a-match-in-the-control-panel) · [Common questions](#common-questions)
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-bingo) · [Events](#6-events) · [Points and prizes](#9-rewards) · [Control Panel](#run-a-match-in-the-control-panel) · [Add to your site](#add-the-game-to-your-site-or-app) · [Common questions](#common-questions)
 
 ## Find the game
 
@@ -183,6 +183,11 @@ Click **Publish** when you're done. This publishes the game, so only click it wh
 <Image align="center" width="600px" src="https://files.readme.io/dd4ad647d066efc1477509f7dde53ba98b7aa7fa63ae3c92bfc21ef3915f7112-bi-cp-1.jpg" />
 
 3. In **Event Resolution**, each event shows how it's resolved. For a CSV game, set the score, then use **Start match** and **End match**. Use **Cancel Match** if the fixture doesn't go ahead.
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to try the game as a fan would.
+2. Bingo doesn't have an **Embed Code** option in the menu. Ask your LiveLike team for the details your web team needs, and share the [Technical Integration Guide](https://docs.livelike.com/docs/arcade) with them.
 
 ## Common questions
 
