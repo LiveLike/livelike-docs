@@ -28,7 +28,7 @@ Yes. Keep **Soccer** selected in **[Tournament setup](https://docs.livelike.com/
 A knockout can start at the Round of 32, so it holds up to 32 teams. With a group stage in front, you can have more teams in total, as long as the teams that qualify fit the first knockout round. Bigger knockouts, such as a Round of 64, aren't available in the CMS today.
 
 **Can I run a 48 team tournament with 12 groups and a Round of 32?**
-Yes, there's a separate preset for it. In this format the 8 best third placed teams also reach the Round of 32, and which match each of them plays depends on which groups they come from. That's why it has its own set of rules rather than the standard group setup. Ask your LiveLike team to set it up with you.
+Yes. Choose **Group + Knockout (FIFA World Cup)** in [Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#48-team-world-cup-format). In this format the 8 best third placed teams also reach the Round of 32, and which match each of them plays depends on which groups they come from. That's why it has its own set of rules rather than the standard group setup. Ask your LiveLike team to set it up with you.
 
 **How does a group stage work for fans?**
 Fans first pick which teams finish 1st and 2nd (or however many qualify) in each group. Once they've done every group, the knockout opens and they pick the rest of the bracket. You set the groups in **[Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#5-tournament-format)**, place teams in **[Team assignment](https://docs.livelike.com/docs/bracket-challenge-setup#8-team-assignment)**, and set who plays who in **[Seeding configuration](https://docs.livelike.com/docs/bracket-challenge-setup#6-seeding-configuration)**. After picks lock, you lock each group's qualifiers in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel). See [Group stage results](https://docs.livelike.com/docs/bracket-challenge-control-panel#group-stage-results).
@@ -40,7 +40,10 @@ Add a placeholder team for each bye in your teams CSV, for example `Bye - pick T
 Start at the next size up and fill the gaps with byes. For example, for 12 teams, start at the Round of 16 and add 4 byes.
 
 **Which tournament formats are supported?**
-**Single Elimination / Knockout** and **Group + Knockout**. For other formats, ask your LiveLike team.
+**Single Elimination / Knockout**, **Group + Knockout (MLS Leagues Cup)** for any tournament with groups, and **Group + Knockout (FIFA World Cup)** for the 48 team World Cup format. See [Tournament format](https://docs.livelike.com/docs/bracket-challenge-setup#5-tournament-format).
+
+**Can I add a wild card or play-in round?**
+Not as a built-in format today. If a few teams skip the first round, you can use byes. For anything else, talk to your LiveLike team.
 
 **How do I change the teams after setting up?**
 Use **[Manage Teams](https://docs.livelike.com/docs/bracket-challenge-setup#3-tournament-setup)** in **[Tournament setup](https://docs.livelike.com/docs/bracket-challenge-setup#3-tournament-setup)** to add or change a team and keep your setup, then save the later steps again. Uploading a new teams CSV resets the tournament format and seeding.
@@ -67,6 +70,9 @@ Yes. Click **Download Theme** in **[Theming & branding](https://docs.livelike.co
 
 **Can I change the layout?**
 Not in the CMS. The CMS gives you the stock design, where you can change colours, logos, images, fonts and text. For a different layout or a fully custom look, your developers can build their own design by extending the game's components. Ask your LiveLike team to help you get started.
+
+**I changed the theme and another game changed too. Why?**
+Themes are shared. Every game that uses a theme shows your changes to it. To brand one game on its own, choose **New Theme** in [Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding).
 
 **Where do the brand and sponsor logos show?**
 Add them in **[Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding)**. In the bracket, your brand logo sits above the champion, and the sponsor logo shows on both sides of the header and under the brand logo. Use a square PNG or JPG, at least 60 x 60 pixels and up to 1 MB.
@@ -138,5 +144,6 @@ Check that **Enable Rewards & Leaderboard** is on, a reward item and leaderboard
 | **"Distribute all ... points first"**          | Publish every match in the current round before the next round.                                 |
 | **Team logos don't show**                      | Use the logos file downloaded from **[Media library](https://docs.livelike.com/docs/bracket-challenge-setup#4-media-library)** and only change the `url` column. Check each link opens an image. |
 | **"End date and time cannot be in the past"**  | Pick an end date and time later than now, in UTC.                                               |
+| **"Total teams across groups (48) exceeds available teams"** | The World Cup format needs 48 teams. Upload all of them in [Tournament setup](https://docs.livelike.com/docs/bracket-challenge-setup#3-tournament-setup) first. |
 | **"Knockout Phase Locked"**                    | Lock the qualifiers for every group on the **Group Phase** tab first.                           |
 | **Seeding is empty after a change**            | Changing the format, rounds, groups or teams CSV resets seeding. Set the first round again.      |
