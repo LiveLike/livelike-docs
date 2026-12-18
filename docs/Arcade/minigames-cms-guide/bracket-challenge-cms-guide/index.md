@@ -13,7 +13,7 @@ next:
       title: Bracket Challenge FAQ
       type: basic
 ---
-Bracket Challenge lets fans predict a whole knockout tournament before it starts. They pick a winner for every match, from the first round to the final, and earn points as the real results come in. Later rounds are worth more, so fans stay in the race until the last match.
+Bracket Challenge lets fans predict a whole tournament before it starts. They pick a winner for every match, from the first round to the final, and earn points as the real results come in. It works for straight knockout tournaments and for tournaments with a group stage before the knockout. Later rounds are worth more, so fans stay in the race until the last match.
 
 This guide covers everything you do in the Arcade CMS, from setting up a bracket to entering results and giving fans their points.
 
@@ -61,6 +61,7 @@ Click the **⋯** menu next to a game to:
 * **Edit** - change any setup step.
 * **Control Panel** - enter results and give out points once picks lock.
 * **Rename** or **Delete** the game.
+* **Documentation** - get the embed code that adds this game to your website, plus a link to the developer guide. Share it with your web team.
 * **Unpublish Game** - take a live game offline.
 
 ## What fans see
@@ -71,7 +72,20 @@ Click the **⋯** menu next to a game to:
 * After submitting, a share image of their bracket, and a **View Leaderboard** button.
 * After each result, their correct picks, points earned and rank.
 
-<Image align="center" width="720px" src="https://files.readme.io/7c3e79b0f090f572f14c1ebcf6e21aff3130624f6459b39e3880722e39067f22-bc-fan-bracket.jpg" />
+<Image align="center" width="600px" src="https://files.readme.io/7c3e79b0f090f572f14c1ebcf6e21aff3130624f6459b39e3880722e39067f22-bc-fan-bracket.jpg" />
+
+## Words used in this guide
+
+| Word | What it means |
+| :--- | :------------ |
+| **Pick** | A fan's choice of winner for one match. |
+| **Seeding** | Who plays who in the first round of the bracket. |
+| **Bye** | A free pass to the next round for a team that skips the first round. You add one as a placeholder team. |
+| **Lock** | The moment picks close, at the end date you set. After this, fans can't change their bracket. |
+| **Publish a result** | Saving the real result of a match in the control panel, so fans can see it. |
+| **Distribute points** | Giving fans the points for a published result. Fans' scores and ranks update straight away. |
+| **Tie breaker** | An extra question with a number answer that helps separate fans on the same points. |
+| **Qualifying teams** | In a group stage, how many teams from each group go through to the knockout. |
 
 ## Guide pages
 
