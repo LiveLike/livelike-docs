@@ -71,7 +71,7 @@ Click the **⋯** menu next to a game to:
 * After submitting, a share image of their bracket, and a **View Leaderboard** button.
 * After each result, their correct picks, points earned and rank.
 
-<Image align="center" width="300px" src="https://files.readme.io/09f616a879e1a9cf6264d8469b3fe60d776c425823552968d72540fac7993d61-bc-fan-results.jpg" />
+<Image align="center" width="720px" src="https://files.readme.io/7c3e79b0f090f572f14c1ebcf6e21aff3130624f6459b39e3880722e39067f22-bc-fan-bracket.jpg" />
 
 ## Guide pages
 
