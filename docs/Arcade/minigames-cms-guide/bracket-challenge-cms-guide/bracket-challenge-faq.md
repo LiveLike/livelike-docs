@@ -48,7 +48,10 @@ Yes. Click the colour swatch next to any colour field and type your hex code in 
 Yes. Click **Download Theme** in **Theming & branding**, use find and replace in the file to swap the default colours for your brand hex codes, then choose **Upload Theme** and upload it. Keep the file and reuse it for every new game.
 
 **Can I change the layout?**
-No. You can change colours, images, fonts and text, but not move or resize parts of the game.
+Not in the CMS. The CMS gives you the stock design, where you can change colours, logos, images, fonts and text. For a different layout or a fully custom look, your developers can build their own design by extending the game's components. Ask your LiveLike team to help you get started.
+
+**Where do the brand and sponsor logos show?**
+Add them in **Theming & branding**. In the bracket, your brand logo sits above the champion, and the sponsor logo shows on both sides of the header and under the brand logo. Use a square PNG or JPG, at least 60 x 60 pixels and up to 1 MB.
 
 **What size should logos be?**
 At least 60 x 60 pixels, PNG or JPG, up to 1 MB. Team logos are added by image link in the **Media library**.
