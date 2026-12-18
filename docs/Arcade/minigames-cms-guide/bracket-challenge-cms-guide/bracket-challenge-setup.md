@@ -18,13 +18,7 @@ This page walks you through setting up a Bracket Challenge in the Arcade CMS, on
 
 1. In the [Arcade CMS](https://arcade-cms.livelikecdn.com/), go to **Prediction** > **Bracket Challenge**.
 2. Click **Create New**, type a name for your game and click **Create**.
-3. Work through the steps below. Click **Next Step** to save each step and move on.
-
-Good to know:
-
-* You can come back and edit any step later. Click a step in the list on the left to jump to it.
-* Hover over the **?** next to any field for a quick explanation.
-* Your game stays a **Draft** until you publish it in [step 15](#15-publish), so you can take your time.
+3. Work through the steps below. **Next Step** saves each one. Your game stays a draft until [step 15](#15-publish), and you can go back to any step from the list on the left.
 
 > 👍 Quick start: the shortest path to a working knockout bracket
 >
@@ -57,32 +51,6 @@ Good to know:
 | [15. Publish](#15-publish) | Go live or save a draft                           | Yes                             |
 
 Running a group stage? Do the same steps, plus the group parts of [step 5](#5-tournament-format), [step 6](#6-seeding-configuration) and [step 8](#8-team-assignment).
-
-### Sample teams file
-
-Copy this into a text editor, save it as `teams.csv` and swap in your own teams. The first line must stay exactly as it is.
-
-```csv
-TEAM_ID,TEAM_NAME,TEAM_SHORT_NAME,TEAM_CODE,COUNTRY_ID,COUNTRY_NAME
-T01,Northside FC,Northside,NOR,,
-T02,Riverside United,Riverside,RIV,,
-T03,Harbour City,Harbour,HAR,,
-T04,Lakeview Rovers,Lakeview,LAK,,
-T05,Hillcrest Athletic,Hillcrest,HIL,,
-T06,Eastport Town,Eastport,EAS,,
-T07,Westfield Wanderers,Westfield,WES,,
-T08,Southbay FC,Southbay,SOU,,
-```
-
-### Sample logos file
-
-You don't need to type this one. In [step 4](#4-media-library), **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
-
-```csv
-id,name,short_name,code,url
-T_T01,Northside FC,Northside,NOR,https://example.com/logos/northside.png
-T_T02,Riverside United,Riverside,RIV,https://example.com/logos/riverside.png
-```
 
 ## 1. Welcome
 
@@ -138,6 +106,22 @@ Add the teams in your tournament.
 3. Save it as a .csv file and click **Browse file** to upload it.
 4. Check your teams in the **Preview** table.
 
+### Sample teams file
+
+Copy this into a text editor, save it as `teams.csv` and swap in your own teams. The first line must stay exactly as it is.
+
+```csv
+TEAM_ID,TEAM_NAME,TEAM_SHORT_NAME,TEAM_CODE,COUNTRY_ID,COUNTRY_NAME
+T01,Northside FC,Northside,NOR,,
+T02,Riverside United,Riverside,RIV,,
+T03,Harbour City,Harbour,HAR,,
+T04,Lakeview Rovers,Lakeview,LAK,,
+T05,Hillcrest Athletic,Hillcrest,HIL,,
+T06,Eastport Town,Eastport,EAS,,
+T07,Westfield Wanderers,Westfield,WES,,
+T08,Southbay FC,Southbay,SOU,,
+```
+
 **Manage Teams.** Turn this on to add a team by hand (name, short name and code) without uploading a new file.
 
 <Image align="center" width="600px" src="https://files.readme.io/3d83666f65c35c957f2493e7454d305f666f205d18d4626381c4380f0a987322-bc-03-tournament-setup.jpg" />
@@ -157,6 +141,16 @@ Add a logo for every team.
 1. Click **Download team logos template**. It already lists your teams.
 2. Add an image link for each team in the `url` column. Use a public link that ends in an image (for example `.png` or `.jpg`).
 3. Click **Browse file**, upload the file and check the logos in the table.
+
+### Sample logos file
+
+The downloaded file already lists your teams. It looks like this:
+
+```csv
+id,name,short_name,code,url
+T_T01,Northside FC,Northside,NOR,https://example.com/logos/northside.png
+T_T02,Riverside United,Riverside,RIV,https://example.com/logos/riverside.png
+```
 
 Only fill in the `url` column. Keep the other columns exactly as they are in the downloaded file, so each logo matches its team. To change one team's logo later, use the **⋯** menu next to it and choose **Edit**.
 
@@ -189,15 +183,7 @@ Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Q
 
 <Image align="center" width="600px" src="https://files.readme.io/524b7ba547756e4cb7236da78aad7626280b8179be7fa28a77e8f9e3514f0e1c-bc-05g-group-format.jpg" />
 
-
-| Number of teams in the knockout | Start at        |
-| :------------------------------ | :-------------- |
-| 32                              | Round of 32     |
-| 16                              | Round of 16     |
-| 8                               | Quarter Final   |
-| 4                               | Semi Final      |
-
-The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If your number of teams doesn't fill the first round (for example 12 teams), start at the next size up and use byes (see [step 3](#3-tournament-setup)).
+**How many teams?** The knockout can start at the Round of 32 (32 teams), Round of 16 (16), Quarter Final (8) or Semi Final (4). If your teams don't fill a round, for example 12 teams, start at the next size up and use [byes](#3-tournament-setup).
 
 <Image align="center" width="600px" src="https://files.readme.io/1cd206279772e52fd81c28561a9f6f6b11c236736471d27ba749752c969d23a9-bc-05-tournament-format.jpg" />
 
@@ -374,7 +360,7 @@ Here's how the two logos look in the bracket. This example uses placeholder logo
 
 **Screen by screen**
 
-Each tab styles one part of the game: Header, Welcome, Groups, Teams, Awaiting Results, Results Published, Popups, Knockout, Tiebreaker, Candidate Picker, Leaderboard, How to play, Settings, Share, Snackbar, Error and Loading.
+Each tab styles one part of the game, from the header to the leaderboard.
 
 <Image align="center" width="600px" src="https://files.readme.io/08910c667f140eb104fd4dfe0753f61413f73b4d2b4b4c90481e8f0f3d6e284d-bc-12b-theme-welcome.jpg" />
 
