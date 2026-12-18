@@ -10,384 +10,237 @@ metadata:
 next:
   description: ''
 ---
-Pick Your Team is a strategic game where users select players to create their ideal sports team. The game features include Strategic team building with players making thoughtful choices about team composition, and Customizable theming to match your brand identity
-
-***
-
-Pick Your Team is available in the experiences list once you login and choose your application.
-
-![](https://files.readme.io/12ae6be9b4d151532210d7f23834fd448821439c778e728183cbc1b4600bfa3c-image.png)
-
-To begin, either select an existing game or click "Create New" to start fresh. The setup process consists of 6 key steps.
-
-<Image align="center" src="https://files.readme.io/853e66744919aee6d9f12b2f68ab2712118c55cf5678bc080a1d1d25dd1811a0-welcome_screen.gif" />
-
-1. **Welcome Screen**  
-   This is the initial configuration page where you set up the player's first interaction with the Pick Your Team game. Here you can customize the initial setup and welcome experience for your players when they first enter the game.
-   1. **Welcome Screen Configuration:**
-      1. **Button Label**
-         1. Customize the start button text
-         2. Default value: "Start"
-         3. This is the button players will click to begin team selection
-   2. **Welcome Text**
-      1. Set the main welcome message
-      2. Example: "Welcome to Pick Your Team!"
-      3. Keep it brief and engaging
-   3. **Text Information**
-      1. Add detailed instructions for players
-      2. Include step-by-step guidance
-   4. **Terms & Conditions**
-      1. Add your terms and conditions text
-      2. Example URL format: [www.samplewebsite/terms.html](http://www.samplewebsite/terms.html)
-   5. **Rules Section**
-      1. Toggle to enable/disable rules display
-      2. Set a custom rules title (e.g., "Team Selection Rules")
-      3. Add specific game rules in the Rules Information field
-      4. Common rules examples:
-         1. Each player can only be selected once
-         2. No changes allowed after team confirmation
-
-![](https://files.readme.io/6e1bd8b08870a389f6b07ff2c49e8dfdbf9264ec04386deede8ea6d13a692087-image.png)
-
-2. **Sports and Tournaments:**  
-   This section allows you to set up the core elements of your Pick Your Team game by configuring the sport, data source, and tournament settings.
-
-   1. **Sport Selection**: Choose the sport for your game (e.g., Football). This determines the available tournaments and team options.
-   2. **Data Source Configuration**: Two options for adding player and team data:
-      1. Source Integration
-      2. CSV File Upload (coming soon)
-   3. **Tournament Setup**
-      1. Select a specific tournament (e.g., UEFA Champions League)
-      2. Choose participating teams from the tournament
-      3. Select relevant fixtures/matches
-   4. **Select game type**
-      1. Same team: Users can only pick players from one team
-      2. All teams: Users can pick players from any participating team
-   5. **Key Considerations:**
-      1. Ensure data source credentials are valid
-      2. Verify that all selected teams have complete player data
-      3. Check fixture dates align with your game schedule
-
-![](https://files.readme.io/91b7c6a0bb86a0737c58a9912844b3256fe3c31828fc688db2a18fac56557b94-image.png)
-
-<br />
-
-3. **Media Library**  
-   The Media Library section allows you to manage and upload images for teams and players in your Pick Your Team game.
-   1. **Image Upload Process**
-      1. **Download Template**
-         1. Click the "Download images template" link to get the CSV format
-         2. Use this template to prepare your image information
-      2. **CSV File Upload**
-         1. Click "Browse file" to upload your images CSV file
-         2. The file must follow the template format
-         3. Contains image information for both teams and players
-   2. **Image Requirements**
-      1. Recommended minimum size: 400 x 900 pixels
-      2. Maximum file size: 1 MB per image
-      3. Supported format: JPG/JPEG
-   3. **Preview Section**
-      1. Select teams from the dropdown to preview their assets
-      2. View both team and player images
-   4. **Key Features**
-      1. Skip this step, toggle available if needed
-      2. Preview functionality to verify uploaded images
-      3. Hierarchical display with team and player images
-      4. Organized view of all media assets
-   5. **Best Practices**
-      1. Ensure all images meet the size requirements
-      2. Verify all required images are included in the CSV
-      3. Check image quality in the preview before proceeding
-      4. Maintain consistent image dimensions for a professional appearance
-
-**Note: The media library is crucial for creating an engaging visual experience. Proper image assets help players easily identify teams and players during the selection process.**
-
-![](https://files.readme.io/be2e6b69570a1d5726a2aa4b6e7633620f69eee85d221f797caec8fb020f4468-image.png)
-
-4. **Rewards and Social Features**
-
-   The Rewards and Social step allows you to configure how players share their game experience, earn points, and compete on leaderboards. This step is divided into two areas: **Social Sharing and Points & Rewards**.
-
-   <br />
-
-   ### Social Sharing
-
-   This section focuses on customizing sharing options and social engagement settings.
-
-   1. **Allow Share Image** _(toggle)_
-      1. Enable to allow players to share a generated image of their team on social media
-
-   2. **Share Message**
-      1. Customize the default text that accompanies a shared post
-      2. Example: `Just picked my dream team! Ready to compete! 🏆 #PickYourTeam`
-
-   3. **Deeplink**
-      1. Enter the URL that the share link will direct recipients to when clicked
-      2. Example: `https://www.livelike.com`
-
-   4. **Preview — Include Image URL?** _(checkbox)_
-      1. When **enabled** — a preview-enabled share link is generated and the deeplink is embedded within the preview page
-      2. When **disabled** — the deeplink is included directly in the share message
-      3. Note: Some platforms do not display link previews when multiple links are shared — this setting ensures consistent behavior across platforms
-
-   5. **Subdomain**
-      1. Enter your organization's subdomain to generate a branded share link
-      2. Example: `myorg`
-      3. The generated share link will follow the format: `https://link.livelike.games/<share_code>`
-
-   6. **Allow Download Image** _(toggle)_
-      1. Enable to allow players to download their team image directly to their device
-
-   ### Points & Rewards
-
-   1. **Enable Points Per Correct Answer** _(toggle)_
-      1. Enable to award points to players based on their team performance after resolution
-
-   2. **Points Per Correct Answer**
-      1. Enter the number of points awarded for each correct player pick
-      2. Default value: `10`
-
-   3. **Reward Points for Correct Formation** _(checkbox)_
-      1. Check this box to award additional points when a player's chosen formation matches the actual match formation
-      2. Requires **Enable Formation Option** to be turned on in Step 2
-
-   4. **Points Label**
-      1. Enter the label used to display points to players within the game
-      2. Default value: `Points`
-
-   5. **Select Reward Item**
-      1. Choose a reward item from the dropdown to grant to players upon earning points
+Pick Your Team lets fans pick a starting XI before a match. After the match, you publish the real lineup and fans earn points for every player they got right. You can run it from a live data feed, or from your own fixtures and squads with a CSV file.
 
-   ### Leaderboard
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-your-game) · [Fixtures](#2-sports--tournament) · [Squads](#3-media-library) · [Points](#5-rewards-and-social) · [Control panel](#run-your-game-control-panel) · [Common questions](#common-questions)
 
-   1. **Select Existing Leaderboard**
-      1. Attach an existing leaderboard to this game
-      2. > **Note:** Any leaderboard attached here will be treated as a **global leaderboard** and shared across all applicable fixtures
+## Find the game
 
-   2. **Select Leaderboard Type**
-      1. Choose the leaderboard aggregation type to determine how scores are grouped and ranked
-      2. Example: `Monthly, Fixture`
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
+2. Select **Pick Your Team** from the list of games.
 
-   ### Key Features
+You'll see every Pick Your Team game in your application with its status. Click **Create New**, type a name and click **Create** to start a new game. It stays a **Draft** until you publish it.
 
-   1. Social features increase engagement and virality by letting players share their team selections and invite others to participate
-   2. Points and rewards incentivize accurate team selections
-   3. Leaderboard integration creates competitive engagement across fixtures
+Click the **⋯** menu next to a game to **Preview**, **Edit**, **Rename** or **Delete** it, get its **Embed Code**, or open the **Control Panel**.
 
-![](https://files.readme.io/d82a9f0d1c3f6ea66fd64f2db4a4c65ebd3c2a93f1cf8f4e0c379ca04f6c8985-image.png)
+## Quick start
 
-5. **Theming**
-   1. The Theme & Branding section allows you to customize the visual identity of your Pick Your Team game. The interface is divided into different tabs: Brand & Theme name, Welcome screen, Team/fixtures, The playground, Players list, and Information.
-   2. **Theme Configuration:**
-      1. Choose between using an existing theme or creating a new one
-      2. Select theme from dropdown (e.g., "Default (LiveLike)")
-      3. Option to customize various game screens
-   3. **Brand Assets:**
-      1. Brand Logo
-         1. Recommended size: 60px × 60px
-         2. Formats: PNG, JPG
-         3. Maximum file size: 1 MB
-      2. **Sponsor Logo**
-         1. Recommended size: 60px × 60px
-         2. Formats: PNG, JPG
-         3. Maximum file size: 1 MB
-      3. **Game Logo**
-         1. Two options:
-            1. Text Label: Use text for game title
-            2. Game Logo: Upload custom logo
-         2. **Recommended: 16:5 aspect ratio**
-         3. Formats: PNG, JPG
-         4. Maximum file size: 1 MB
-   4. **Important Notes:**
-      1. **Structure Limitations:**
-         1. Basic game flow cannot be modified
-         2. Component positioning is fixed
-         3. Core mechanics remain consistent
-      2. **Customization Scope:**
-         1. Colors and backgrounds are customizable
-         2. Text content can be modified on welcome and results screens
-         3. Player data structure must follow predefined format
-      3. **Performance Considerations:**
-         1. Optimize image sizes for better loading
+The shortest path to a live game:
 
-**Each section includes a "Browse file" button for easy upload and information icons (?) for additional guidance.**
+1. **[Sports & Tournament](#2-sports--tournament)** - pick a live data feed and tournament, or upload your fixtures by CSV.
+2. **[Media library](#3-media-library)** - for CSV games, upload your squads. Feed games get squads from the feed.
+3. **[Rewards and Social](#5-rewards-and-social)** - set the points per correct player and pick a reward item.
+4. **[Schedule](#8-schedule)** - choose **Publish Now** and click **Finish**.
+5. After each match, publish the real lineup in the **[Control panel](#run-your-game-control-panel)**.
 
-<Image align="center" src="https://files.readme.io/dc4ec287f26d3e1040b36a1e65adca1385ed4b182294b3e127e285b03eb0baba-Screenshot_2025-01-17_at_16.44.17.png" />
+## Set up your game
 
-6. **Localization**
+Setup takes 8 steps. **Next Step** saves each one, and you can go back to any step later. Hover over the **?** next to any field for a quick explanation.
 
-   The Localization step allows producers to configure language settings, upload language-specific fonts, and manage translated game content. This step has two tabs: Configuration and Game Content.
+| Step (click to jump) | What you set | Required? |
+| :--- | :--- | :--- |
+| [1. Welcome screen](#1-welcome-screen) | Start button, welcome text, terms and rules | Optional (can be skipped) |
+| [2. Sports & Tournament](#2-sports--tournament) | Data feed or CSV fixtures, and how fans pick | Yes |
+| [3. Media library](#3-media-library) | Squads, team logos and player photos | Yes for CSV games |
+| [4. Layout](#4-layout) | How fixtures are shown and when picks open and lock | Optional (defaults provided) |
+| [5. Rewards and Social](#5-rewards-and-social) | Points, leaderboards and sharing | Yes, if you want points |
+| [6. Theme & Branding](#6-theme--branding) | Logos, fonts and colours | Optional (default theme) |
+| [7. Localization](#7-localization) | Other languages | Optional |
+| [8. Schedule](#8-schedule) | Publish now or save a draft | Yes |
 
-   ### Tab: Configuration
+### 1. Welcome screen
 
-   1. **Language**
-      1. **Add Language** — Select a language using the language code dropdown and click **Add Language** to support it in your game
-         * Example: `en` for English
-      2. **Select Default Language** — Choose the default language displayed to players when they first enter the game
-         * Example: `(en) English`
-      3. **Allow Language Switch** _(toggle)_ — Enable to allow players to switch between supported languages within the game interface
+* **Button Label** - the text on the start button.
+* **Welcome text** - turn on to add a **Welcome text title** and **Text information**. Use `<br>` to start a new line.
+* **Terms & Conditions** and **URL** - a short line about your terms and a link to them.
+* **Rules** - turn on to add a rules screen.
+* **Skip this step** - turn on to send fans straight into the game.
 
-   2. **Font**
-      1. **Select Language** — Choose the language for which you want to assign a custom font
-      2. **Language Font** — Upload a custom font file (.ttf) to apply for the selected language
-         * Click **Browse File** to upload your font
+A phone preview on the right shows your changes as you go.
 
-   ### Tab: Game Content
+<Image align="center" width="600px" src="https://files.readme.io/004c5611bfebd270b7edeaf2e0c96d0fffce6a0a34ae4c7d5f1a564f77c4bb41-pyt-01-welcome.jpg" />
 
-   1. Use this tab to manage translated text strings for each language added in the Configuration tab
-   2. Enter localized versions of all in-game labels, messages, and UI text
-   3. Each added language will have its own column of translatable strings
+[↑ Back to all steps](#set-up-your-game)
 
-   ***
+### 2. Sports & Tournament
 
-   ![](https://files.readme.io/40b4e18757330c035dc0b3d2df6303ce714675cd89cae6fcd8b9e8ba25d9eb62-image.png)
+Choose the sport, then where your fixtures come from.
 
-   <br />
-7. **Schedule**
-   1. **Control game availability:**
-      1. Publish immediately
-      2. Schedule for future date/time
+**Option A: Live Data Feed**
 
-![](https://files.readme.io/a512427165a1ea73a594254dfb7322b1883fc3f4dfdf82453de92d323f5a7f75-image.png)
+1. Pick the data provider under **Select data source**. You'll see **Verified** once your application's feed details are in place.
+2. **Select tournament**, then the teams and fixtures to include (1, 5 or all).
+3. Turn on **Auto-add new fixtures** to add new fixtures for your teams automatically. New fixtures are added every 6 hours.
 
-7. **Preview**  
-   Click on the 3 dot icon and click Preview to preview the experience you created.
+<Image align="center" width="600px" src="https://files.readme.io/3adc8cc07a7526c66bbd3157831ff65e8f4c5136c80d5f2e161026c7cc59a921-pyt-02-sports.jpg" />
 
-<Image align="center" src="https://files.readme.io/71dc46116d8965912b1fe593e503cc85b3e2b618c31ab7e796648f389d571cc8-Screenshot_2025-01-17_at_16.50.17.png" />
+**Option B: CSV File**
 
-<br />
+Use this when there's no feed for your sport or competition.
 
-## Managing Your Games
+1. Click **Download Template**. Each row is one fixture with `MATCH_ID`, `TEAM_A`, `TEAM_B`, `MATCH_TIME` (in UTC, for example `2026-12-27T15:00:00Z`), `ROUND`, `VENUE` and `TOURNAMENT`.
+2. Fill it in, then click the upload box and pick your file.
+3. Check the preview. It shows how many fixtures are new, updated or unchanged. Click **Apply**.
+4. To add one more fixture by hand, click **Add fixture**. To remove one, click the bin icon.
 
-### Game Instances
+<Image align="center" width="700px" src="https://files.readme.io/dac3a7b1fb5b9ca68a9f7b59a7af5593fc0535d0e0270975bc84b29b393cb1b7-pyt-02c-preview.jpg" />
 
-Once your Pick Your Team game is created, it will appear in the **Game Instances** list. This page provides a full overview of all games created within your application.
+<Image align="center" width="600px" src="https://files.readme.io/ede3ee896fa918d0a311a2e0b3edf4e81501b7e414822cdb1b2aa10aad53ee6b-pyt-02b-csv.jpg" />
 
-**Page Tabs**
+**For both options**
 
-| Tab                | Description                                                                  |
-| ------------------ | ---------------------------------------------------------------------------- |
-| **Game Instances** | Lists all created Pick Your Team games with their current status and details |
-| **Activity Logs**  | View a history of all actions taken on games within this application         |
-| **What's New**     | See the latest updates and new features added to Pick Your Team              |
+* **End Prediction Before** - how many hours and minutes before kickoff picks close.
+* **Show past fixtures** - **All**, **Only If Participated** or **None**.
+* **Let users pick players** - from the **Same Team** only, or from **All Teams** in the fixture.
+* **Enable formation option** - let fans arrange their players in a formation.
+* **Always show fixture selection** - show the fixture list even when there's only one fixture.
 
-**Game List Columns**
+[↑ Back to all steps](#set-up-your-game)
 
-| Column         | Description                                                                             |
-| -------------- | --------------------------------------------------------------------------------------- |
-| **Name**       | The name of the game instance                                                           |
-| **Created By** | The producer who created the game                                                       |
-| **Created On** | The date the game was created                                                           |
-| **Updated By** | The producer who last made changes                                                      |
-| **Updated On** | When the game was last updated                                                          |
-| **Type**       | Current status — **Active** (live and visible to players) or **Inactive** (unpublished) |
+### 3. Media library
 
-### Three-Dot Menu Options
+Add your squads, team logos and player photos.
 
-Click the **⋮** icon on any game instance to access the following actions:
+1. Click **Download roster template**. It already lists your teams.
+2. Fill in one row per team and one row per player:
+   * `TYPE` - `team` or `player`.
+   * `TEAM_NAME` - must match the team name from your fixtures.
+   * For players, `NAME` and `POSITION` (`Goalkeeper`, `Defender`, `Midfielder` or `Attacker`).
+   * Optional: `JERSEY_NO`, `COUNTRY`, `IMAGE_URL` (a public image link) and `FOOT` (`Left` or `Right`). On a `team` row, `IMAGE_URL` is the team logo.
+3. Click **Browse file** and upload it.
+4. Pick a team under **Preview** to check its logo and players. You can edit a player in the table, add one with **Add player**, or remove one with the bin icon.
 
-| Option             | Description                                                           |
-| ------------------ | --------------------------------------------------------------------- |
-| **Preview**        | Preview the game experience as a player without publishing            |
-| **Unpublish Game** | Take the game offline — it will no longer be visible to players       |
-| **Edit**           | Return to the 7-step setup flow to modify the game configuration      |
-| **Control Panel**  | Open the Control Panel to manage fixture resolution                   |
-| **Delete**         | Permanently delete the game instance _(this action cannot be undone)_ |
-| **Documentation**  | Open the Pick Your Team documentation directly from the CMS           |
+Each team needs at least 11 players, including every position. If any row is wrong, the whole file is rejected, so check positions and team names first. For player photos, use at least 400 x 900 pixels and up to 1 MB.
 
-***
+<Image align="center" width="600px" src="https://files.readme.io/13149f2bc6993b83b57d677b6e700b86b1ee14e310d91c15e3acf6b37158006f-pyt-03-media.jpg" />
 
-## Control Panel
+[↑ Back to all steps](#set-up-your-game)
 
-The Control Panel is where producers manage the **resolution** of each fixture — publishing the official starting XI and formation that will be used to score player submissions.
+### 4. Layout
 
-To access the Control Panel, click the **⋮** menu on any game instance and select **Control Panel**.
+* **Schedule type** - **Multiple** shows several fixtures at once. **One by One** shows one fixture at a time. If you picked more than one team, use **Multiple**, so fans don't miss matches that kick off at the same time.
+* **Fixture visibility** - when fixtures appear in the fan's list: **All Time**, **Daily**, **Weekly**, **Monthly** or **Custom**.
+* **Show results only for participated fixtures** - the Results tab only shows fixtures where the fan picked a team.
+* **Prediction timing** (in UTC):
+  * **Predictions open** - how long before kickoff picks open, or turn on **Always ON**.
+  * **Predictions lock** - how long before kickoff picks close. This replaces **End Prediction Before** from step 2.
+  * **Results visible** (One by One only) - how long after kickoff the result stays on screen, or **Until next match**.
 
-![](https://files.readme.io/a730949b9e5f0bb6046a757f17b66744d3b8a40f376168a4c1c201370ea53411-image.png)
+<Image align="center" width="600px" src="https://files.readme.io/73179e3c1c19de124f78659f57885789181271a5f39c2a023bf0e70bde3fbf70-pyt-04-layout.jpg" />
 
-![](https://files.readme.io/39c607c9806e5b16514de49117ad0148cbc12a6fd3831d9013972018d40c35c7-image.png)
+[↑ Back to all steps](#set-up-your-game)
 
-![](https://files.readme.io/7197821eac10e203e0a8b24bf1894d85a9e5ff565fc01316c296e5da09d700d0-image.png)
+### 5. Rewards and Social
 
-<br />
+**Rewards**
 
-### AI Resolution vs. Manual Resolution
+1. Turn on **Enable points per correct answer** and set the **Points per correct answer**. Fans earn this for each player they picked who's in the real lineup.
+2. Tick **Reward Points for correct formation** to also give points for the right formation. This needs **Enable formation option** on in step 2.
+3. Set a **Points Label**, for example "Points".
+4. Under **Select reward item**, pick up to 2 reward items to collect points in.
+5. Under **Select leaderboard types**, pick **Monthly** or **Fixture**. These leaderboards are created for you when points go out.
 
-> **If Enable AI Resolution is turned on**, the system will **automatically resolve the lineup 30 minutes after the match start time** using AI and live data feed. In this case, you do **not** need to manually select the team or players — resolution happens automatically.
+<Image align="center" width="600px" src="https://files.readme.io/604cac3000d4d207587a3beaabc408865ebf823eae28e13e440ce76e361e7fae-pyt-05-rewards.jpg" />
+
+**Social**
+
+* **Allow share image** - let fans share an image of their team. Set the **Share message** and the **Deeplink**, which is where the shared link takes people.
+* **Include Image URL?** - creates a link with a preview image. Leave it on so the link shows a preview on every platform.
+* **Subdomain** - your own name for share links.
+* **Allow download image** - let fans save the image of their team.
+* **Next Best Action** - an optional button in the "Predictions Submitted" popup that sends fans somewhere next. Set a label (up to 25 characters) and a link. Leave the link blank to hide it.
+
+> 📘 Good to know
 >
-> **If AI resolution fails** for a fixture, go to the fixture in the Control Panel and click **Publish with AI**. This will publish the lineup without requiring manual player selection.
+> Reward items are set up for your application in the LiveLike CMS. If you don't see the one you need, ask your LiveLike team.
+
+[↑ Back to all steps](#set-up-your-game)
+
+### 6. Theme & Branding
+
+* **Theme** - use an existing theme, create a new one, or upload a theme file. Use **Download theme** to save your theme and reuse it.
+* **Brand Logo** and **Sponsor Logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB.
+* **PYT logo type** - a **Title** and **Subtext** as text, or a **Game Logo** image.
+* **Font family**, **Hashtag message** and a **Background color (For desktop)**.
+
+The other tabs style each screen: Welcome screen, Team / fixtures, The playground, Match results, Players list, Information, Settings, Leaderboard, Share and Submitted popup.
+
+> 🚧 Themes are shared
 >
-> **Manual resolution** (steps below) is only required when AI resolution is disabled or unavailable.
+> A theme can be used by more than one game in your application. Any change to an existing theme, including its logos, shows in every game that uses it. To brand one game on its own, choose **New Theme** first.
 
-### Section 1: Select Fixture
+<Image align="center" width="600px" src="https://files.readme.io/5380fc1a4360aa6661a989a1f2ae77e9b41c5766cac95ae25a723283ffc0ac6c-pyt-06-theme.jpg" />
 
-1. **Enable AI Resolution** _(toggle)_
-   1. Enable to allow the system to automatically resolve lineups using AI and live data feed
-   2. Automatic resolution will occur **30 minutes after the match start time**
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. If you want a different layout, talk to your LiveLike team about building your own front end.
 
-2. **Search**
-   1. Search for a specific fixture by fixture ID, team ID, or team name
+[↑ Back to all steps](#set-up-your-game)
 
-3. **Fixture Filter Tabs**
-   1. **Past** — Fixtures that have already taken place
-   2. **Future** — Upcoming fixtures that have not yet been played
-   3. **Published** — Fixtures that are live and visible to players
-   4. **Not Published** — Fixtures not yet visible to players
+### 7. Localization
 
-4. Each fixture card displays the tournament name, match teams, and kickoff date and time (UTC)
+Add languages by code (for example `en` for English), pick the default, choose whether fans can switch language, and set a font for each language. Use the **Game Content** tab to translate the text fans see.
 
-5. Fixtures with a green checkmark have already been resolved
+[↑ Back to all steps](#set-up-your-game)
 
-6. Select a fixture to proceed to **Select Team**
+### 8. Schedule
 
-### Section 2: Select Team
+* **Publish Now** - the game goes live when you click **Finish**.
+* **Save Draft** - keep it as a draft and finish later.
 
-1. After selecting a fixture, choose which team's starting XI you want to manage
+## Run your game: control panel
 
-2. The **Fixture ID** is displayed for reference and can be copied using the copy icon
+After each match, publish the real lineup so fans get their points. Click the **⋯** menu next to your game and choose **Control Panel**.
 
-3. Teams are shown with their availability status:
-   * **Available** — This team can be selected for resolution
-   * **Not Available** — This team cannot be managed for this fixture
+### Automatic lineups (data feed games)
 
-4. Select the available team to proceed to **Select Players**
+Games that use a live data feed show two switches at the top:
 
-5. **Publish with AI** _(button)_
-   1. Click to publish the resolved lineup using AI and data feed, without manually selecting players
-   2. Use this as a **fallback if automatic AI resolution has failed** for a fixture
-   3. Available once a fixture and team have been selected
+* **Enable AI resolution** - the lineup is filled in from the data feed 30 minutes after kickoff.
+* **Enable auto-distribute** - points then go out automatically. This needs AI resolution on.
 
-### Section 3: Select Players
+With both on, you don't need to do anything after each match. CSV games don't have these switches, so you publish each lineup by hand.
 
-This section is only required for **manual resolution**.
+### Publish a lineup by hand
 
-1. **Fixture & Team Info**
-   1. Displays the selected fixture and the team being managed
-   2. Example: `Arsenal vs Chelsea — Mar 1, 2026 4:30 PM UTC | Team: Chelsea`
+**1. Select a fixture.** Use the filters to find it: **Past**, **Future**, **Not saved**, **Saved** or **Distributed**. You can also search by fixture ID, team ID or team name.
 
-2. **Select Formation**
-   1. Choose the formation used by the team in this match from the dropdown
-   2. Used for formation-based scoring if the formation reward option is enabled
+<Image align="center" width="700px" src="https://files.readme.io/8598532a9b2857ec00f2ffd88524a609b270537f76229100a3cc5d577b5a3562-pyt-cp-1-fixture.jpg" />
 
-3. **Search Players**
-   1. Search for a specific player by name within the squad
+**2. Select a team.** Pick the team whose lineup you're entering. Click the copy icon to copy the fixture ID.
 
-4. **Position Filters**
-   1. Filter the player list by position to find players quickly:
-      * **All** — Show all positions
-      * **Goalkeeper** — Show goalkeepers only
-      * **Defender** — Show defenders only
-      * **Midfielder** — Show midfielders only
-      * **Attacker** — Show attackers only
+<Image align="center" width="700px" src="https://files.readme.io/aca2f744ae152d6b094cbf163679ffec9a4f475c930d17849488aa5eb98f0dcf-pyt-cp-2-team.jpg" />
 
-5. **Player List**
-   1. Browse the full squad and click the **+** button next to each player to add them to the starting XI
-   2. The counter at the top right tracks progress (e.g., `0/11 selected`)
-   3. Select all 11 players and confirm the lineup to complete resolution
+**3. Select the starting XI.**
 
-### Key Considerations
+1. Pick the **Formation** the team played, or **Custom**.
+2. Use **Start from** to load the **Saved lineup**, the **Feed lineup** or the team's **Last lineup**, then adjust. Or add players one by one with **+**. Filter by position or search by name to find them.
+3. When all 11 are in the **Starting XI**, click **Save lineup**.
+4. Click **Distribute** to give fans their points.
 
-1. Always verify fixture selection before proceeding — resolution cannot easily be undone
-2. If AI resolution is enabled, monitor the first few fixtures to confirm it is resolving correctly
-3. Use **Publish with AI** as your first fallback option before resorting to manual selection
-4. Ensure the correct formation is selected if formation-based scoring is enabled in your game
+<Image align="center" width="700px" src="https://files.readme.io/210970856576aab479f1379119edbd5c7778eef18c12481d5d63a7ea5feaff8a-pyt-cp-3-players.jpg" />
+
+> 🚧 Check before you distribute
+>
+> Points go to fans as soon as you click **Distribute**, so check the lineup and formation first.
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to play the game as a fan would.
+2. Choose **Embed Code** in the same menu and copy the code.
+3. Send it to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade). They add it to your page and pass in the signed-in fan's details, so each fan's team and points are saved to their profile.
+
+For apps, the game can run in a web view. See [Native Share & Download Interface Integration](https://docs.livelike.com/docs/native-share-and-download-interface-integration-ios-android-react-native).
+
+## Common questions
+
+| Question | Answer |
+| :--- | :--- |
+| **There's no data feed for my sport or league** | Choose **CSV File** in [step 2](#2-sports--tournament) and upload your fixtures, then your squads in [step 3](#3-media-library). |
+| **My roster file was rejected** | One bad row rejects the whole file. Check every player has a `POSITION` of `Goalkeeper`, `Defender`, `Midfielder` or `Attacker`, team names match your fixtures, and each team has at least 11 players with every position. |
+| **How do I add fixtures later?** | For feed games, turn on **Auto-add new fixtures**. For CSV games, upload a new file or click **Add fixture**. The preview shows what's new or updated before you apply it. |
+| **Fans see two matches at the same time but can only pick one** | Set **Schedule type** to **Multiple** in [Layout](#4-layout). |
+| **Picks closed too early or too late** | Check **Predictions lock** in [Layout](#4-layout). It replaces the setting in step 2. All times are in UTC. |
+| **Fans aren't getting points** | Check points are on and a reward item is picked in [step 5](#5-rewards-and-social), then make sure the lineup is saved and distributed in the [control panel](#run-your-game-control-panel). |
+| **Can points go out automatically?** | Yes, for data feed games. Turn on **Enable AI resolution** and **Enable auto-distribute** in the control panel. |
+| **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme & Branding](#6-theme--branding) to brand one game on its own. |
