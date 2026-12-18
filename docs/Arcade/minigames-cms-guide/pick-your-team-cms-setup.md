@@ -244,3 +244,5 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Fans aren't getting points** | Check points are on and a reward item is picked in [step 5](#5-rewards-and-social), then make sure the lineup is saved and distributed in the [control panel](#run-your-game-control-panel). |
 | **Can points go out automatically?** | Yes, for data feed games. Turn on **Enable AI resolution** and **Enable auto-distribute** in the control panel. |
 | **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme & Branding](#6-theme--branding) to brand one game on its own. |
+
+Need something that isn't covered here? Contact your LiveLike team.
