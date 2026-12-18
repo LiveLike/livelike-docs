@@ -200,3 +200,5 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Points aren't showing** | Make sure **Configure points per action** is on, a reward item is selected and **Show Points** is turned on. |
 | **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme setup](#5-theme-setup) to brand one game on its own. |
 | **Can I make it harder?** | Turn on **Enable pixelation mode**, or lower the number of **Attempts**. |
+
+Need something that isn't covered here? Contact your LiveLike team.
