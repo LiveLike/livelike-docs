@@ -21,7 +21,7 @@ Use the control panel to enter match results and give fans their points. This pa
 1. In the [Arcade CMS](https://arcade-cms.livelikecdn.com/), go to **Prediction** > **Bracket Challenge**.
 2. Click the **⋯** menu next to your game and select **Control Panel**.
 
-The control panel unlocks once the end date from setup step 2 has passed and picks are locked. Before that, you'll see "Control panel is locked".
+The control panel unlocks once the end date from [setup step 2](https://docs.livelike.com/docs/bracket-challenge-setup#2-game-settings) has passed and picks are locked. Before that, you'll see "Control panel is locked".
 
 <Image align="center" width="600px" src="https://files.readme.io/ed51e1f9e225b72cefebba69962a41f3c5f18743170e05e37286465036236e6d-bc-cp-0-locked.jpg" />
 
@@ -94,13 +94,13 @@ If you published the wrong score:
 2. Type the correct answer to each tie breaker question once it's known (for example, after the final).
 3. Click **Save**.
 
-Fans who got it right earn the tie breaker points you set in setup step 11.
+Fans who got it right earn the tie breaker points you set in [setup step 11](https://docs.livelike.com/docs/bracket-challenge-setup#11-rewards--social).
 
 <Image align="center" width="600px" src="https://files.readme.io/3af6d94942309dfd8c6ca8ffa34274d6a1b7ab475f7ca477cd63bc7fcc033043-bc-cp-5-tie-breaker.jpg" />
 
 ## Byes
 
-If you added bye placeholders in setup step 3, publish each bye match like any other result, with the real team as the winner. Fans who picked the real team get the points for that match.
+If you added bye placeholders in [setup step 3](https://docs.livelike.com/docs/bracket-challenge-setup#3-tournament-setup), publish each bye match like any other result, with the real team as the winner. Fans who picked the real team get the points for that match.
 
 ## Automatic results
 
