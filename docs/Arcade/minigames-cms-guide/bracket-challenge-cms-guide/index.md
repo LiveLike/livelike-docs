@@ -72,7 +72,13 @@ Click the **⋯** menu next to a game to:
 * After submitting, a share image of their bracket, and a **View Leaderboard** button.
 * After each result, their correct picks, points earned and rank.
 
-<Image align="center" width="600px" src="https://files.readme.io/7c3e79b0f090f572f14c1ebcf6e21aff3130624f6459b39e3880722e39067f22-bc-fan-bracket.jpg" />
+<Image align="center" width="720px" src="https://files.readme.io/3b99bd5ad446ed7dd4fc568708ead94912e3dcc06fa2b79976d0b8523ae8ce39-bc-fan-bracket-branded.jpg" />
+
+The example above uses placeholder brand and sponsor logos. You add yours in [Theming & branding](https://docs.livelike.com/docs/bracket-challenge-setup#12-theming--branding).
+
+> 📘 This is the stock design
+>
+> What you see here is the ready-made Bracket Challenge design, styled with your own logos, colours and fonts from the CMS. You can also build a more custom design by extending the game's components. Ask your LiveLike team to help you get started.
 
 ## Words used in this guide
 
