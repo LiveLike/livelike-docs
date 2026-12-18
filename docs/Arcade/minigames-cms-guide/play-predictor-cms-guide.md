@@ -210,3 +210,5 @@ For apps, the game can run in a web view. See [Native Share & Download Interface
 | **Can fans get points for a wrong answer?** | Yes. Turn on **Participation score**. |
 | **Fans aren't getting points** | Check the answers are published in the match's control panel, and a reward item is picked in [step 5](#5-rewards--leaderboards). |
 | **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme & Branding](#8-theme--branding) to brand one game on its own. |
+
+Need something that isn't covered here? Contact your LiveLike team.
