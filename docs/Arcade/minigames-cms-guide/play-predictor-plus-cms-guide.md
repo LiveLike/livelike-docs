@@ -8,7 +8,7 @@ Play Predictor + is a match prediction game. Fans predict what will happen in ea
 >
 > Play Predictor + is in Early Access. Screens and options may change. Talk to your LiveLike team before you plan a launch around it.
 
-**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-the-game) · [Fixtures](#2-tournament) · [Questions](#6-questions) · [Control Panel](#mark-answers-and-give-out-points) · [Common questions](#common-questions)
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-the-game) · [Fixtures](#2-tournament) · [Questions](#6-questions) · [Control Panel](#mark-answers-and-give-out-points) · [Add to your site](#add-the-game-to-your-site-or-app) · [Common questions](#common-questions)
 
 ## Find the game
 
@@ -199,6 +199,11 @@ Click **Finish** when you're done. **Finish puts the game live straight away.** 
 4. Click **Save**. When every question is answered, click **Distribute** to give out the points.
 
 <Image align="center" width="600px" src="https://files.readme.io/4c86ed79465f5154ec8ce2244bab32171254ca5680c1d2d15f4dbac71e015370-pp-cp-2.jpg" />
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to try the game as a fan would.
+2. Play Predictor + doesn't have an **Embed Code** option in the menu. Ask your LiveLike team for the details your web team needs, and share the [Technical Integration Guide](https://docs.livelike.com/docs/arcade) with them.
 
 ## Common questions
 
