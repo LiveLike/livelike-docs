@@ -10,122 +10,203 @@ metadata:
 next:
   description: ''
 ---
-The Play Predictor MiniGame is a customisable prediction game that can enhance fan engagement by allowing your users to predict outcomes in live or scheduled events, accumulate points, and compete on leaderboards.
+Play Predictor lets fans answer prediction questions before a match, such as who will win, the final score or the player of the match. After the match, you publish the right answers and fans earn points for every correct prediction. You can run it from a live data feed, or from your own fixtures with a CSV file.
 
-You can have complete control to create and run multiple Play Predictors independently, through a dedicated CMS that lets you -
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-your-game) · [Fixtures](#3-sports--tournament) · [Questions](#6-create-questions) · [Points](#5-rewards--leaderboards) · [Publish results](#publish-results-view-matches) · [Common questions](#common-questions)
 
-* Choose between showing all match fixtures in advance or just one at a time
-* Add and preview all match details and necessary assets with ease using a CSV
-* Use social features like leaderboards and points to make the game competitive
-* Introduce variations using a multitude of question types to drive more engagement
-* Showcase a sponsor for the game, if you have one
-* Customize every aspect of the UI to suit your brand guidelines
-* Resolve predictions all at once or individually, both in real-time or post-match
+## Find the game
 
-**Let’s get started with the Predictor setup in the CMS!**
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
+2. Select **Play Predictor** from the list of games.
 
-***
+Games are split into **Current & Upcoming** and **History**. Click **Create New**, type a name and click **Create** to start a new game.
 
-Predictor is available in the “All Games” section. 
+Click the **⋯** menu next to a game to **Preview**, **Edit**, **Rename** or **Delete** it, get its **Embed Code**, or **View Matches** to publish results.
 
-<Image align="center" src="https://files.readme.io/bc71a461294a71f109ee90a1c2725dd1e69b43ed57063d8f16a1ea40d58440b2-Screenshot_2025-03-28_at_17.07.49.png" />
+## Quick start
 
-To begin, either select an existing game or click "Create New" to start fresh. 
+The shortest path to a live game:
 
-<Image align="center" src="https://files.readme.io/a92a4e1091924ed50b9f1f2837abed828cd728d5d55ea083d8ac4c0a1986141f-unnamed.gif" />
+1. **[Sports & Tournament](#3-sports--tournament)** - pick a live data feed and tournament, or upload your fixtures by CSV.
+2. **[Media Library](#4-media-library)** - upload your team logos.
+3. **[Rewards & Leaderboards](#5-rewards--leaderboards)** - pick a reward item.
+4. **[Create Questions](#6-create-questions)** - keep the sample questions or add your own, and set the points.
+5. Click **Finish** on the last step.
+6. After each match, publish the right answers in **[View Matches](#publish-results-view-matches)**.
 
-The setup process consists of 7 simple steps:
+## Set up your game
 
-1. **Welcome & Information Screen**
+Setup takes 9 steps. **Next Step** saves each one, and you can go back to any step later. Hover over the **?** next to any field for a quick explanation.
 
-   1. This is the initial configuration step for the Predictor where you can set up players’ first interaction with the game.
-   2. If “Welcome & Nickname Selection” screen is enabled, users will get access to “Welcome” and “User Profile” pages where they can -
-   3. Pick a nickname/alias of their choice, updating the one randomly assigned to them by LiveLike on first their launch.
-   4. Change their nickname at any later point.
-   5. If “Information & Rules Screen” is enabled, users will get access to an “Info” page where they are able to see game rules or any other key information.
-   6. This step is optional, so can be skipped based on your use case.
+| Step (click to jump) | What you set | Required? |
+| :--- | :--- | :--- |
+| [1. Welcome & Information Screen](#1-welcome--information-screen) | Nickname screen and how to play | Optional |
+| [2. Fixtures](#2-fixtures) | How fixtures are shown and when predictions open | Optional (defaults provided) |
+| [3. Sports & Tournament](#3-sports--tournament) | Data feed or CSV fixtures | Yes |
+| [4. Media Library](#4-media-library) | Team logos and player photos | Yes |
+| [5. Rewards & Leaderboards](#5-rewards--leaderboards) | Reward item and leaderboards | Yes |
+| [6. Create Questions](#6-create-questions) | Questions and points | Yes |
+| [7. Sponsors](#7-sponsors) | Sponsor logos | Optional |
+| [8. Theme & Branding](#8-theme--branding) | Logos, fonts and colours | Optional (default theme) |
+| [9. Localization](#9-localization) | Other languages | Optional |
 
-   <Image align="center" src="https://files.readme.io/35449c064c812ddba35cc53279f57db6c6b4e4e76c0b0366aae193bb51f38adb-Screenshot_2025-03-28_at_17.11.42.png" />
-2. **Fixtures**
+### 1. Welcome & Information Screen
 
-   1. At this step, you can choose to show all fixtures from a tournament or only one match at a time.
-   2. If “All” is selected, users can view all fixture cards, but you can - 
-      1. Configure showing grouped fixtures such as Week 1, Week 2, Quarter Finals, Semi-Finals, Finals, etc.
-      2. Restrict user-interaction to select fixtures by adjusting “Fixture Interactivity” to Daily, Weekly, Monthly, etc.
-   3. If “One At A Time” is selected, users will only see one game, either most recently completed or next upcoming, at a time, but you can configure 
-      1. How long before the match start time does the corresponding predictor go live?
-      2. How long after the match start time does the corresponding predictor results are visible to users?
-   4. In case of an overlap between “Prediction Starts At” and “Show Results Until” time, the former will take precedence, so users can make predictions for the upcoming match.
-   5. Please note that all time calculations are based on match start time.
-   6. This is also an optional step, so can be skipped based on your use case.
+* **Welcome & Nickname Selection Screen** - turn on to ask fans for a nickname, which shows on the public leaderboard. Add a **Title**, **Sub text**, **Terms & Conditions** and a **Button Label**.
+* **Information & Rules Screen** - a how to play screen. When it's on, you must add a **Title** and a **Description**, or you can't move to the next step.
 
-   <Image align="center" src="https://files.readme.io/3fd3f46d6312d65af42ec3cd461b8c39f4457d75859eb482f2a9ffbfe5c281ca-Screenshot_2025-03-28_at_18.24.15.png" />
-3. **Sports & Tournament**
+<Image align="center" width="600px" src="https://files.readme.io/1cfc607d9990c43434b97bdb4f801f02e6a9b3bb880d7a18587d0bfaeb8579e6-ppr-01-welcome.jpg" />
 
-   1. This is a key step where you can add match information and image assets for the Predictor.\
-      It is the source of any and all data points needed to set up the game. For now, only CSV upload is supported.
-   2. You can download the attached sample CSV files for fixtures and image assets, add all relevant information and links, and upload it.\
-      Please adhere to the format of both CSVs to ensure the data is captured correctly.\
-      We strongly recommend validating the information on this page itself, under the “Preview” section.\
-      This step is mandatory.
+[↑ Back to all steps](#set-up-your-game)
 
-   <Image align="center" src="https://files.readme.io/096d46c16e341f04d5a669621f122ee0329717445a11c1455c9fbd55268c0606-Screenshot_2025-03-28_at_18.24.45.png" />
-4. **Rewards & Leaderboards**
+### 2. Fixtures
 
-   1. This step lets you include social / community features to the Predictor.
-   2. You can choose to show or hide feedback to users on individual questions once prediction is resolved.
+* **Show fixtures** - **All** shows every match in a list. **One At A Time** shows one match at a time.
+* **Enable round-based fixture** - group fixtures by round.
+* **Fixture interactivity** - how long before a match fans can make predictions. **All time (No limit)** or **Enter custom duration** in days.
+* **Prediction starts at** - when predictions open, for example 24 hours before the match.
+* **Show results until** - how long results stay on screen: **Until next match** or a **Custom duration**.
 
-      <Image align="center" src="https://files.readme.io/ce0f2afe7c2016067d45ff41ad31126f8a9f29e5dba3144330d503222fa266fb-Screenshot_2025-03-28_at_18.25.06.png" />
-   3. Selecting a reward item is mandatory - you can either pick it from the dropdown list of available reward items or create a new one.
+<Image align="center" width="600px" src="https://files.readme.io/688687d938cfbc6f34af6242fbaf2e2150d664b6d2087b0223950d57417700f4-ppr-02-fixtures.jpg" />
 
-      <Image align="center" src="https://files.readme.io/1e38e0e70f94c87b8f938549d071ee58ef9219eddbb18596d44ae479a1831557-Screen_Recording_2025-03-05_at_9.03.44_PM.gif" />
-   4. You can also enable leaderboards and select one or more types between a season/tournament-level, round-level, match-level - it will auto-create those leaderboards.
-   5. You can also link the current Play Predictor’s leaderboards to an existing leaderboard from any other of your experiences that LiveLike may be powering.
-   6. Having a leaderboard is optional.
-5. **Create Questions**
+[↑ Back to all steps](#set-up-your-game)
 
-   1. At this step, you can set up questions for the predictor game as well as set up the scoring system.
-   2. You can either have the same points for all prediction questions (Global) or each question to have a different score based on complexity (Individual).
+### 3. Sports & Tournament
 
-      <Image align="center" src="https://files.readme.io/c745960770f542a5564cf008cd906043cd2161a59a6eb6da55eee63f53191ed3-Screenshot_2025-03-28_at_18.21.59.png" />
-   3. For setting up prediction questions, can either update the pre-added sample questions for each question type or add new ones altogether.
-   4. Please note that the questions will be visible to users in the exact order as shown in the CMS, but you can reorder questions from the 3-dot menu next to each question.
-   5. Questions can be configured to show option choices either between teams or between individual players.
+**Option A: Live Data Feed.** Pick the sport and data provider (you'll see **Verified** once your feed details are in place), then the tournament, teams and fixtures (1, 5 or all).
 
-      <Image align="center" src="https://files.readme.io/082606f512c365a038f6d8d2d2920b5900e1f30c93d77af07fd17a6085a57841-Screen_Recording_2025-03-05_at_9.05.51_PM.gif" />
-   6. You can also enable “Participation Score” to reward points to users who attempted but ended up making incorrect predictions - this is optional, so can be skipped based on your use case. Please note that this score is assigned globally to all questions, if enabled.
-6. **Sponsor**
+**Option B: CSV File.** Use this when there's no feed for your sport or competition.
 
-   1. At this step, you can add any sponsor for the game.
-   2. You can also include a URL while adding a sponsor to redirect users to a sponsored link, if required.
-   3. The sponsor you have added will be visible on this page.
-   4. Please note that you can only have one sponsor per Predictor, which will be visible throughout all matches that are part of that predictor.
-   5. You can however, switch sponsors at any point that will be effective from upcoming matches.
+1. Click **Download fixtures template**.
+2. Add one row per match: `GAME_ID`, `TEAM_NAME_A`, `TEAM_NAME_B`, the kickoff time in UTC as `mm/dd/yyyy hh:mm:ss` (for example `12/27/2026 15:00:00`), `ROUND_INFO` and `VENUE`.
+3. Click **Browse file** and upload it, then check the **Preview**.
 
-      <Image align="center" src="https://files.readme.io/3d2da0d46bbb497f59268883ce4895c076d57247db2dc858c14e0cb46a29a83b-Screenshot_2025-03-28_at_18.21.29.png" />
-7. **Theme & Branding**
+<Image align="center" width="600px" src="https://files.readme.io/d60003f1a828a10424d84a5cf83429ae8dd74f901b371b5fcc53ba4533af68d6-ppr-03-sports.jpg" />
 
-   1. At this step, you can customize the visual branding and theme elements of your game.
-   2. This is part of the game's customization process, allowing you to maintain brand consistency and create a unique visual identity for your Play Predictor implementation.
-   3. The theme setup ensures your game matches your brand's visual guidelines and style requirements.
-   4. You will be able to create new themes or use any existing themes from the dropdown list.
-   5. You can also download themes created during testing and upload those files in production to quickly set up the production environment.
-   6. Please Note:
+[↑ Back to all steps](#set-up-your-game)
 
-      1. The structure of Play Predictor will remain the same.
-      2. Font family, color, background images, or logos can be customized.
-      3. Copies can be changed for CTA buttons and headers, wherever specified.
-      4. Positioning, adding and resizing of components cannot be done.
-      5. Image size and dimensions, wherever applicable, have been specified in the CMS. In general, please upload images of 1MB or less file size.
+### 4. Media Library
 
-         <Image align="center" src="https://files.readme.io/9c8caa09541aed82b54935a881ccc57122f40b15df695a3c0d68a155055a3ba4-Screen_Recording_2025-03-05_at_9.30.23_PM.gif" />
+1. Click **Download images template**.
+2. Add one row per image: `IMAGE_TYPE` (`team` or `player`), an `IMAGE_ID`, the `IMAGE_NAME` and a public `IMAGE_URL`.
+3. Click **Browse file** and upload it. Check the **Team logos** and **Players headshots** tabs.
 
-Once you set up a Predictor game, you will be able to see it in the “Play Predictor” page. You can see details like when was it created or updated and by who, along with the number of matches it has and its status. All “Completed” predictors can be found under the “History” tab. Please note that a “Completed” predictor signifies that all of its matches have been played.
+Team names in this file must match your fixtures exactly, or the logos won't line up.
 
-<Image align="center" src="https://files.readme.io/6f503523d3dbe518a02f46ee273243d7b8049616f04929cdd1b6dabc6356cfcb-Screenshot_2025-03-28_at_18.17.13.png" />
+<Image align="center" width="600px" src="https://files.readme.io/feb0f2f1a4e1dae95af21aca6b6751704a0bf0c34df1d4529537f75bedc87d4f-ppr-04-media.jpg" />
 
-From here, you can click on the predictor to view all matches within it. You can also make desired modifications by clicking on “Edit”. Please note that editing a predictor game will only impact its upcoming matches. While editable, we recommend keeping the scoring system unchanged throughout the course of the predictor to ensure level-playing field for users who started playing before or after the modifications made to the game.
+[↑ Back to all steps](#set-up-your-game)
 
-Once you are in the match-view of a predictor, you can access the Control Panel of an ongoing or completed match to start resolving the predictions. The Control Panel is intuitively designed to let you easily publish the results of predictions as and when you want. It provides you the flexibility to publish the results both in bulk or individually, in real time or post-match.
+### 5. Rewards & Leaderboards
 
-<Image align="center" src="https://files.readme.io/82a338d2a5a13ce25b7813ddbcae6ee9187669720395846418e58cb4ca4b67df-Screen_Recording_2025-03-05_at_9.54.23_PM.gif" />
+* **Show Points Earned Per Question** - show fans the points for each question once it's resolved.
+* **Select reward item** - required. This is where fans collect their points. Use **Create reward** if you need a new one.
+* **Enable leaderboards** - pick the **Leaderboard Type** (**Match**, **Round** or **Overall**) and any **Existing leaderboards** you want points added to.
+
+<Image align="center" width="600px" src="https://files.readme.io/01399fe5c3d86f9609ff8eb76e9a5da1c79a08cbd05714d2824cab7ee1a1af27-ppr-05-rewards.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
+
+### 6. Create Questions
+
+A new game comes with 7 sample questions, one for each question type. Edit or delete them with the **⋯** menu, or click **Add question**.
+
+**Question types**
+
+| Type | What fans do |
+| :--- | :--- |
+| **Head to Head** | Pick the winner |
+| **Head to Head (Draw)** | Pick the winner or a draw |
+| **Slider (Circular)** and **Slider (Horizontal)** | Pick a number, for example minutes played or the highest score |
+| **Match Score** | Predict the final score |
+| **Drop Down (Single-select)** | Pick one option, for example the player of the match |
+| **Drop Down (Multi-select)** | Pick several options, for example the top 3 players |
+
+When you add a question, pick the type, write the question, choose a **Category** (**Player**, **Team** or **Other**) and set the score.
+
+**Scoring and flow**
+
+* **Scoring system** - **Global** gives every question the same **Global score**. **Individual** lets you set points per question.
+* **Participation score** - turn on to give some points for a wrong prediction too.
+* **Question flow** - **Global** uses one set of questions for every fixture. **Fixture Wise** lets you write different questions for each fixture.
+* **Button states label** - the text on the submit button before and after submitting.
+
+<Image align="center" width="600px" src="https://files.readme.io/b9165ab6b3a4bebe69d0e54a67d6c66f8cac5d7766280b071a269131645a9462-ppr-06-questions.jpg" />
+
+[↑ Back to all steps](#set-up-your-game)
+
+### 7. Sponsors
+
+Sponsors you add show here with their image, name, brand colour and link. You can then pick a sponsor's logo in [Theme & Branding](#8-theme--branding). If you don't need sponsors, click **Next Step**.
+
+[↑ Back to all steps](#set-up-your-game)
+
+### 8. Theme & Branding
+
+* **Theme** - use an existing theme, create a new one, or upload a theme file. Use **Download theme** to save your theme and reuse it.
+* **Brand Logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB. Pick a **Sponsor Logo** from the sponsors you added.
+* **Predictor Logo Type** - a **Text Label**, or a **Game Logo** image of at least 180 x 180 pixels.
+* **Font Family**, and a **Background (Desktop)** that can be a colour, image or video.
+
+The other tabs style each screen: Welcome Screen, Information, Fixtures, Widgets, Leaderboard, Prediction Submitted and Setting.
+
+> 🚧 Themes are shared
+>
+> A theme can be used by more than one game in your application. Any change to an existing theme, including its logos, shows in every game that uses it. To brand one game on its own, choose **New Theme** first.
+
+<Image align="center" width="600px" src="https://files.readme.io/749b896adecabe13ac9716e76d10c9356c12bd6e675bba1665fa4f0532446dfd-ppr-08-theme.jpg" />
+
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. If you want a different layout, talk to your LiveLike team about building your own front end.
+
+[↑ Back to all steps](#set-up-your-game)
+
+### 9. Localization
+
+* **Configuration** - add languages by code (for example `en` for English), pick the default, choose whether fans can switch language, and set a font for each language.
+* **Game Content** - translate the text on each screen.
+* **Dynamic Content** - translate your questions and options.
+
+Click **Finish** to save your game.
+
+## Publish results: View Matches
+
+After each match, publish the right answers so fans get their points.
+
+1. Click the **⋯** menu next to your game and choose **View Matches**. You'll see every match with its number of questions, how many are published, and its status.
+2. Click the **⋯** menu next to a match and choose **Control Panel**.
+3. For each question, pick the correct option or enter the correct number or score.
+4. Click **Publish** on each question, or tick several and click **Publish selected**.
+
+The top of the page shows how many predictions are resolved, for example 3/7.
+
+<Image align="center" width="700px" src="https://files.readme.io/bcf1936093a2780be982406425ef6d493eb3db1fe63db5cdf3aa7cbca5b5134d-ppr-cp-1-matches.jpg" />
+
+**AI suggestions.** For data feed games, the control panel can suggest the right answer, marked **AI suggested**. Check it before you publish, because suggestions can be wrong. Turn on **Enable AI resolution** on the View Matches page to have answers resolved automatically.
+
+> 🚧 Check before you publish
+>
+> Fans' points are worked out from the answers you publish, so check each one first.
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to play the game as a fan would.
+2. Choose **Embed Code** in the same menu and copy the code.
+3. Send it to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade). They add it to your page and pass in the signed-in fan's details, so each fan's predictions and points are saved to their profile.
+
+For apps, the game can run in a web view. See [Native Share & Download Interface Integration](https://docs.livelike.com/docs/native-share-and-download-interface-integration-ios-android-react-native).
+
+## Common questions
+
+| Question | Answer |
+| :--- | :--- |
+| **"How to play title is required"** | The **Information & Rules Screen** is on. Add a title and description in [step 1](#1-welcome--information-screen), or turn the screen off. |
+| **"reward item is required"** | Pick a reward item in [Rewards & Leaderboards](#5-rewards--leaderboards). |
+| **"Failed to save widgets" on Create Questions** | Your questions weren't saved. Go back to [Create Questions](#6-create-questions) and save the step again. In **View Matches**, the **Questions** column shows how many each match has. If it keeps happening, contact your LiveLike team. |
+| **There's no data feed for my sport or league** | Choose **CSV File** in [step 3](#3-sports--tournament) and upload your fixtures. |
+| **Team logos don't show** | Team names in the images file must match the fixtures file exactly. |
+| **Can I ask different questions for each match?** | Yes. Set **Question flow** to **Fixture Wise** in [Create Questions](#6-create-questions). |
+| **Can fans get points for a wrong answer?** | Yes. Turn on **Participation score**. |
+| **Fans aren't getting points** | Check the answers are published in the match's control panel, and a reward item is picked in [step 5](#5-rewards--leaderboards). |
+| **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme & Branding](#8-theme--branding) to brand one game on its own. |
