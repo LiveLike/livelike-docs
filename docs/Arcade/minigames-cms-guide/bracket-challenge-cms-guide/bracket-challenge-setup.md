@@ -1,7 +1,17 @@
 ---
 title: Set Up a Bracket
 hidden: false
+next:
+  pages:
+    - slug: bracket-challenge-control-panel
+      title: 'Run Your Bracket: Control Panel'
+      type: basic
+    - slug: bracket-challenge-faq
+      title: Bracket Challenge FAQ
+      type: basic
 ---
+**Bracket Challenge guide:** [Overview](https://docs.livelike.com/docs/bracket-challenge-cms-guide) · **Set up** · [Run results](https://docs.livelike.com/docs/bracket-challenge-control-panel) · [FAQ](https://docs.livelike.com/docs/bracket-challenge-faq)
+
 This page walks you through setting up a Bracket Challenge in the Arcade CMS, one step at a time. For an overview of how a bracket runs, see the [Bracket Challenge CMS Guide](https://docs.livelike.com/docs/bracket-challenge-cms-guide).
 
 ## Start a new bracket
@@ -18,17 +28,39 @@ Good to know:
 
 > 👍 Quick start: the shortest path to a working knockout bracket
 >
-> 1. **Game settings** - set when picks open and lock.
-> 2. **Tournament setup** - choose **CSV Upload** and upload your teams (see the sample below).
-> 3. **Media library** - download the logos file, add a logo link for each team and upload it.
-> 4. **Tournament format** - choose **Single Elimination / Knockout** and turn on your rounds.
-> 5. **Seeding configuration** - pick the first round matches, or click **Auto-fill**.
-> 6. **Rewards & social** - set points per round, then pick a reward item and a leaderboard.
-> 7. **Publish** - choose **Publish Now** and click **Finish**.
+> 1. **[Game settings](#2-game-settings)** - set when picks open and lock.
+> 2. **[Tournament setup](#3-tournament-setup)** - choose **CSV Upload** and upload your teams (see the [sample file](#sample-teams-file) below).
+> 3. **[Media library](#4-media-library)** - download the logos file, add a logo link for each team and upload it.
+> 4. **[Tournament format](#5-tournament-format)** - choose **Single Elimination / Knockout** and turn on your rounds.
+> 5. **[Seeding configuration](#6-seeding-configuration)** - pick the first round matches, or click **Auto-fill**.
+> 6. **[Rewards & social](#11-rewards--social)** - set points per round, then pick a reward item and a leaderboard.
+> 7. **[Publish](#15-publish)** - choose **Publish Now** and click **Finish**.
 >
 > Every other step is optional or comes with defaults, so you can click **Next Step** past it and come back later.
 
-**Sample teams file.** Copy this into a text editor, save it as `teams.csv` and swap in your own teams. The first line must stay exactly as it is.
+| Step (click to jump)          | What you set                                      | Required?                       |
+| :---------------------------- | :------------------------------------------------ | :------------------------------ |
+| [1. Welcome](#1-welcome) | Sign up form, welcome screen and how to play      | Optional                        |
+| [2. Game settings](#2-game-settings) | When picks open and lock                          | Yes                             |
+| [3. Tournament setup](#3-tournament-setup) | Your teams                                        | Yes                             |
+| [4. Media library](#4-media-library) | Team logos                                        | Yes                             |
+| [5. Tournament format](#5-tournament-format) | Knockout or groups, and which rounds              | Yes                             |
+| [6. Seeding configuration](#6-seeding-configuration) | Who plays who in the first round                  | Yes                             |
+| [7. Tie breaker](#7-tie-breaker) | A question to separate fans on the same points    | Optional                        |
+| [8. Team assignment](#8-team-assignment) | Teams in each group                               | Only for Group + Knockout       |
+| [9. Schedule matches](#9-schedule-matches) | Round names and dates                             | Optional                        |
+| [10. Game copies](#10-game-copies) | All the text fans see                             | Optional (defaults provided)    |
+| [11. Rewards & social](#11-rewards--social) | Points, leaderboard and sharing                   | Yes, if you want points         |
+| [12. Theming & branding](#12-theming--branding) | Logos, fonts and colours                          | Optional (default theme)        |
+| [13. Bracket settings](#13-bracket-settings) | How the bracket looks and behaves                 | Optional (defaults provided)    |
+| [14. Localization](#14-localization) | Other languages                                   | Optional                        |
+| [15. Publish](#15-publish) | Go live or save a draft                           | Yes                             |
+
+Running a group stage? Do the same steps, plus the group parts of [step 5](#5-tournament-format), [step 6](#6-seeding-configuration) and [step 8](#8-team-assignment).
+
+### Sample teams file
+
+Copy this into a text editor, save it as `teams.csv` and swap in your own teams. The first line must stay exactly as it is.
 
 ```csv
 TEAM_ID,TEAM_NAME,TEAM_SHORT_NAME,TEAM_CODE,COUNTRY_ID,COUNTRY_NAME
@@ -42,31 +74,15 @@ T07,Westfield Wanderers,Westfield,WES,,
 T08,Southbay FC,Southbay,SOU,,
 ```
 
-**Sample logos file.** You don't need to type this one. In step 4, **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
+### Sample logos file
+
+You don't need to type this one. In step 4, **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
 
 ```csv
 id,name,short_name,code,url
 T_T01,Northside FC,Northside,NOR,https://example.com/logos/northside.png
 T_T02,Riverside United,Riverside,RIV,https://example.com/logos/riverside.png
 ```
-
-| Step                          | What you set                                      | Required?                       |
-| :---------------------------- | :------------------------------------------------ | :------------------------------ |
-| 1. Welcome                    | Sign up form, welcome screen and how to play      | Optional                        |
-| 2. Game settings              | When picks open and lock                          | Yes                             |
-| 3. Tournament setup           | Your teams                                        | Yes                             |
-| 4. Media library              | Team logos                                        | Yes                             |
-| 5. Tournament format          | Knockout or groups, and which rounds              | Yes                             |
-| 6. Seeding configuration      | Who plays who in the first round                  | Yes                             |
-| 7. Tie breaker                | A question to separate fans on the same points    | Optional                        |
-| 8. Team assignment            | Teams in each group                               | Only for Group + Knockout       |
-| 9. Schedule matches           | Round names and dates                             | Optional                        |
-| 10. Game copies               | All the text fans see                             | Optional (defaults provided)    |
-| 11. Rewards & social          | Points, leaderboard and sharing                   | Yes, if you want points         |
-| 12. Theming & branding        | Logos, fonts and colours                          | Optional (default theme)        |
-| 13. Bracket settings          | How the bracket looks and behaves                 | Optional (defaults provided)    |
-| 14. Localization              | Other languages                                   | Optional                        |
-| 15. Publish                   | Go live or save a draft                           | Yes                             |
 
 ## 1. Welcome
 
@@ -89,6 +105,8 @@ Choose what fans see before they start their bracket. Turn on **Skip this step**
 
 <Image align="center" width="600px" src="https://files.readme.io/717b55da289ee276321886d43ec03bef979c3f31d133dc49eaf7a689369cec13-bc-01-welcome.jpg" />
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 2. Game settings
 
 Set when fans can play. Both times are in UTC, and the summary next to each field shows the same time in your local timezone.
@@ -96,15 +114,17 @@ Set when fans can play. Both times are in UTC, and the summary next to each fiel
 * **Start date time (UTC)** - when picks open. Before this, fans see a countdown.
 * **End date time (UTC)** - when picks lock. After this, fans can't make or change picks, and your control panel opens so you can enter results.
 
-Tip: set the end date to just before the first match kicks off.
+Tip: set the end date to just before the first match kicks off. The end date can't be in the past.
 
 <Image align="center" width="600px" src="https://files.readme.io/599be38db61093c2a5be72555fa079e5afc86ef95e884b102889e050345dd3ad-bc-02-game-settings.jpg" />
+
+[↑ Back to all steps](#start-a-new-bracket)
 
 ## 3. Tournament setup
 
 Add the teams in your tournament.
 
-**Sport.** **Soccer** is the only sport in the list today. For any other sport, such as college football or basketball, keep **Soccer** selected and upload your teams by CSV. The bracket works the same way.
+**Sport.** **Soccer** is the only sport in the list today. For any other sport, such as college football or basketball, keep **Soccer** selected and upload your teams by CSV. The bracket works the same way. Then check the text in [Game copies](#10-game-copies) reads right for your sport.
 
 **Data source.** Choose where your teams come from:
 
@@ -128,6 +148,8 @@ Add the teams in your tournament.
 >
 > Changing the data source or the tournament, or adding and removing teams in the CSV, means you'll need to set up the tournament format, seeding and team assignment again. Changes made in **Manage Teams** keep your setup, but you'll need to save the later steps again.
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 4. Media library
 
 Add a logo for every team.
@@ -136,9 +158,11 @@ Add a logo for every team.
 2. Add an image link for each team in the `url` column. Use a public link that ends in an image (for example `.png` or `.jpg`).
 3. Click **Browse file**, upload the file and check the logos in the table.
 
-Team names in this file must match the names from step 3. To change one team's logo later, use the **⋯** menu next to it and choose **Edit**.
+Only fill in the `url` column. Keep the other columns exactly as they are in the downloaded file, so each logo matches its team. To change one team's logo later, use the **⋯** menu next to it and choose **Edit**.
 
 <Image align="center" width="600px" src="https://files.readme.io/3fc562aefad8a5d5b0fc09b7c35886e0b4e831bf9326489529b9008353c894e0-bc-04-media-library.jpg" />
+
+[↑ Back to all steps](#start-a-new-bracket)
 
 ## 5. Tournament format
 
@@ -175,6 +199,8 @@ The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If y
 >
 > The Final and the 3rd Place match each need at least one round before them. Turning a round on or off, adding or removing a group, or changing how many teams qualify resets your seeding. Changing the format itself resets both your seeding and your team assignment.
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 6. Seeding configuration
 
 Set up the first round of matches.
@@ -195,6 +221,8 @@ Click **Seeding preview** (the eye icon) to see the full bracket, and **Back to 
 
 <Image align="center" width="600px" src="https://files.readme.io/a54f3cfe188de07c7968a5c515d10d837d9ff33b5be59c22018b7ecfa0d7b440-bc-06g-group-seeding.jpg" />
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 7. Tie breaker
 
 A tie breaker gives fans one more way to earn points, which helps separate fans who finish on the same score.
@@ -207,6 +235,8 @@ A tie breaker gives fans one more way to earn points, which helps separate fans 
 Fans must answer the tie breaker before they can submit their bracket. You enter the correct answer in the control panel once it's known, and fans who got it right earn the tie breaker points you set in step 11.
 
 <Image align="center" width="600px" src="https://files.readme.io/9ef5b078b2af3a58d5839ff826c1dd6bc22c32f0f2875a2720dcafb26497b4aa-bc-07-tie-breaker.jpg" />
+
+[↑ Back to all steps](#start-a-new-bracket)
 
 ## 8. Team assignment
 
@@ -225,6 +255,8 @@ Fans then pick the teams they think will go through from each group, in order (1
 
 <Image align="center" width="400px" src="https://files.readme.io/ae90ebb8116c612bca3b03f1b0bcbf898284680b89c1d691c464593c35bc3a00-bc-fan-group-picks.jpg" />
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 9. Schedule matches
 
 Set how each round is named in the game.
@@ -233,6 +265,8 @@ Set how each round is named in the game.
 * **Set Subtext** - a short line under the round name, such as its dates (for example "Jan 10 - 11").
 
 <Image align="center" width="600px" src="https://files.readme.io/3ea56f30b9c55aed21bb3d5eb08b01f2d4405a38525a6e68185a772de2fc3ea6-bc-09-schedule-matches.jpg" />
+
+[↑ Back to all steps](#start-a-new-bracket)
 
 ## 10. Game copies
 
@@ -256,6 +290,8 @@ Words in curly braces, such as `{points}` or `{n}`, are filled in for each fan. 
 
 Tip: turn on **How do points work** and list your points per round. It's the question fans ask most.
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 11. Rewards & social
 
 **Points and leaderboard**
@@ -266,6 +302,11 @@ Tip: turn on **How do points work** and list your points per round. It's the que
 4. Set a **Points Label**, which is how points are named in the game (for example "pts").
 5. Under **Select Reward Items**, pick up to 2 reward items to collect points in.
 6. Under **Link Existing Leaderboards**, pick the leaderboard for each reward item. Points are added to it when you give out points for a result.
+
+**Group stage points (Group + Knockout only).** You'll also see:
+
+* **Points per Correct Team Selection** - points for each team a fan picked that goes through from its group.
+* **Points per Correct Rank Prediction** - points for each team a fan placed in the right position in its group.
 
 > 🚧 Link a leaderboard
 >
@@ -290,9 +331,11 @@ Fans are added to the leaderboard with 0 points as soon as they submit their bra
 >
 > Reward items and leaderboards are set up for your application in the LiveLike CMS. If you don't see the one you need, ask your LiveLike team.
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 12. Theming & branding
 
-Make the game match your brand. Every tab has a live phone preview.
+Make the game match your brand. A preview shows your changes as you make them.
 
 **Brand & Theme Name**
 
@@ -333,6 +376,8 @@ Tip: once a theme looks right, keep the file. You can upload it to every new gam
 >
 > In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. That's the ready-made Bracket Challenge design. If you want a different layout or a fully custom look, your developers can build their own design by extending the game's components. Ask your LiveLike team to help you get started.
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 13. Bracket settings
 
 | Setting                           | What it does                                                                                           | Default |
@@ -349,6 +394,8 @@ Tip: once a theme looks right, keep the file. You can upload it to every new gam
 
 <Image align="center" width="600px" src="https://files.readme.io/0ebac1fdbd12fb805cd48888d423753da148f41fdd5347010eab4ea1e2a2db03-bc-13-bracket-settings.jpg" />
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 14. Localization
 
 Offer the game in more than one language.
@@ -359,14 +406,18 @@ Offer the game in more than one language.
 
 <Image align="center" width="600px" src="https://files.readme.io/1bce61dc3aca756c06041c04198df792ac60bb4cf4822f85fb8e0d6339a468c0-bc-14-localization.jpg" />
 
+[↑ Back to all steps](#start-a-new-bracket)
+
 ## 15. Publish
 
 * **Publish Now** - makes the game live. Fans see the countdown until your start date.
-* **Save Draft** - keeps the game hidden so you can finish later.
+* **Save Draft** - keeps the game as a draft, not live, so you can finish later.
 
 Then click **Finish**.
 
 <Image align="center" width="600px" src="https://files.readme.io/a423600ddfe4929532d7147a07e22c74fee7958dfeb2eb8fcf14127fdf88c471-bc-15-publish.jpg" />
+
+[↑ Back to all steps](#start-a-new-bracket)
 
 ## Before you go live
 
@@ -378,5 +429,6 @@ Run through this checklist:
 * Check the first round matchups in the seeding preview.
 * Make sure a reward item and a leaderboard are linked, and **How do points work** explains your scoring.
 * Test the share link on your phone.
+* Send the embed code to your web team. See [Add the game to your site or app](https://docs.livelike.com/docs/bracket-challenge-cms-guide#add-the-game-to-your-site-or-app).
 
-Next: [Run Your Bracket](https://docs.livelike.com/docs/bracket-challenge-control-panel) once picks lock.
+Next: [Run Your Bracket](https://docs.livelike.com/docs/bracket-challenge-control-panel) once picks lock. Stuck? See the [FAQ](https://docs.livelike.com/docs/bracket-challenge-faq).
