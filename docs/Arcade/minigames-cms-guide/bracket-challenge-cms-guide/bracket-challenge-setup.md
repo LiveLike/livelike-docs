@@ -166,14 +166,21 @@ Only fill in the `url` column. Keep the other columns exactly as they are in the
 
 ## 5. Tournament format
 
-Choose how your tournament is played.
+Choose how your tournament is played. Under **Select Format** you'll see these options:
 
-* **Single Elimination / Knockout** - every match is a knockout, from the first round to the final.
-* **Group + Knockout** - a group stage followed by knockout rounds. Fans first pick which teams finish 1st and 2nd (and so on) in each group, then fill in the knockout rounds.
+| Option in the CMS | Use it for |
+| :---------------- | :--------- |
+| **Single Elimination / Knockout** | A straight knockout, from the first round to the final. |
+| **Group + Knockout (MLS Leagues Cup)** | A group stage with groups you set up yourself, followed by knockout rounds. Use this for any tournament with groups, whatever the competition. |
+| **Group + Knockout (FIFA World Cup)** | The 48 team World Cup format only. See [48 team World Cup format](#48-team-world-cup-format) below. |
+
+The names in brackets show which tournament each group format was first built for. They work for other competitions with the same structure.
+
+In both group formats, fans first pick which teams finish 1st and 2nd (and so on) in each group, then fill in the knockout rounds.
 
 Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Quarter Final**, **Semi Final**, **Final** and **3rd Place**.
 
-**Setting up groups (Group + Knockout only):**
+**Setting up your groups (Group + Knockout (MLS Leagues Cup) only):**
 
 1. Click **+ Add Group** for each group.
 2. For each group, set the **Group Name** (for example "Group A"), the **No of Teams** in it and how many **Qualifying Teams** go through to the knockout.
@@ -182,7 +189,6 @@ Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Q
 
 <Image align="center" width="600px" src="https://files.readme.io/524b7ba547756e4cb7236da78aad7626280b8179be7fa28a77e8f9e3514f0e1c-bc-05g-group-format.jpg" />
 
-**48 team tournaments.** There's a separate preset for a 48 team tournament: 12 groups of 4, followed by a Round of 32 that also includes the 8 best third placed teams. Which Round of 32 match each third placed team plays in depends on which groups they come from, so this format has its own set of rules. Ask your LiveLike team if you're running a tournament like this.
 
 | Number of teams in the knockout | Start at        |
 | :------------------------------ | :-------------- |
@@ -198,6 +204,16 @@ The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If y
 > 📘 Good to know
 >
 > The Final and the 3rd Place match each need at least one round before them. Turning a round on or off, adding or removing a group, or changing how many teams qualify resets your seeding. Changing the format itself resets both your seeding and your team assignment.
+
+### 48 team World Cup format
+
+Choose **Group + Knockout (FIFA World Cup)** for a 48 team tournament with 12 groups of 4. The top 2 in each group and the 8 best third placed teams go through to a Round of 32. Which Round of 32 match each third placed team plays in depends on which groups they come from, and this format follows those rules for you.
+
+* Upload all 48 teams in [step 3](#3-tournament-setup) first. With fewer teams you'll see "Total teams across groups (48) exceeds available teams".
+* The 12 groups (Group A to Group L, 4 teams each) and every round from the Round of 32 to the Final and 3rd Place are set for you and can't be changed.
+* Place the teams into their groups in [step 8](#8-team-assignment).
+
+Talk to your LiveLike team before you go live with this format, so they can check your setup.
 
 [↑ Back to all steps](#start-a-new-bracket)
 
@@ -340,6 +356,11 @@ Make the game match your brand. A preview shows your changes as you make them.
 **Brand & Theme Name**
 
 * **Theme** - use an existing theme, create a new one or upload a theme file.
+
+> 🚧 Themes are shared
+>
+> A theme can be used by more than one game in your application. Any change you make to an existing theme, including its logos, shows in every game that uses it. To brand one game on its own, choose **New Theme** first.
+
 * **Brand logo** and **Sponsor logo** - at least 60 x 60 pixels, PNG or JPG, up to 1 MB. A square logo works best. In the bracket, your brand logo sits above the champion, and the sponsor logo shows on both sides of the header and under the brand logo.
 * **Game logo** - show the game name as text or upload a logo image.
 * **Fonts** - a primary and secondary font (woff, ttf or otf).
