@@ -24,7 +24,7 @@ Good to know:
 
 * You can come back and edit any step later. Click a step in the list on the left to jump to it.
 * Hover over the **?** next to any field for a quick explanation.
-* Your game stays a **Draft** until you publish it in step 15, so you can take your time.
+* Your game stays a **Draft** until you publish it in [step 15](#15-publish), so you can take your time.
 
 > 👍 Quick start: the shortest path to a working knockout bracket
 >
@@ -76,7 +76,7 @@ T08,Southbay FC,Southbay,SOU,,
 
 ### Sample logos file
 
-You don't need to type this one. In step 4, **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
+You don't need to type this one. In [step 4](#4-media-library), **Download team logos template** gives you a file that already lists your teams, and you only fill in the `url` column. It looks like this:
 
 ```csv
 id,name,short_name,code,url
@@ -112,7 +112,7 @@ Choose what fans see before they start their bracket. Turn on **Skip this step**
 Set when fans can play. Both times are in UTC, and the summary next to each field shows the same time in your local timezone.
 
 * **Start date time (UTC)** - when picks open. Before this, fans see a countdown.
-* **End date time (UTC)** - when picks lock. After this, fans can't make or change picks, and your control panel opens so you can enter results.
+* **End date time (UTC)** - when picks lock. After this, fans can't make or change picks, and your [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel) opens so you can enter results.
 
 Tip: set the end date to just before the first match kicks off. The end date can't be in the past.
 
@@ -142,7 +142,7 @@ Add the teams in your tournament.
 
 <Image align="center" width="600px" src="https://files.readme.io/3d83666f65c35c957f2493e7454d305f666f205d18d4626381c4380f0a987322-bc-03-tournament-setup.jpg" />
 
-**Add byes.** If some teams skip the first round, add a placeholder team for each bye in your CSV, for example `Bye - pick Team A` with the code `BYE`. In step 6, put Team A against its placeholder. Fans pick the real team, and once picks lock you publish a result where the real team wins, so it moves into the next round.
+**Add byes.** If some teams skip the first round, add a placeholder team for each bye in your CSV, for example `Bye - pick Team A` with the code `BYE`. In [step 6](#6-seeding-configuration), put Team A against its placeholder. Fans pick the real team, and once picks lock you publish a result where the real team wins, so it moves into the next round.
 
 > 📘 Changing teams later
 >
@@ -191,7 +191,7 @@ Then turn on the knockout rounds you need: **Round of 32**, **Round of 16**, **Q
 | 8                               | Quarter Final   |
 | 4                               | Semi Final      |
 
-The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If your number of teams doesn't fill the first round (for example 12 teams), start at the next size up and use byes (see step 3).
+The biggest knockout starts at the Round of 32, so it holds up to 32 teams. If your number of teams doesn't fill the first round (for example 12 teams), start at the next size up and use byes (see [step 3](#3-tournament-setup)).
 
 <Image align="center" width="600px" src="https://files.readme.io/1cd206279772e52fd81c28561a9f6f6b11c236736471d27ba749752c969d23a9-bc-05-tournament-format.jpg" />
 
@@ -232,7 +232,7 @@ A tie breaker gives fans one more way to earn points, which helps separate fans 
 3. Keep **Tie Breaker Answer Type** as **Input Field**. Fans type a number.
 4. Click **Add New Question** if you want more than one.
 
-Fans must answer the tie breaker before they can submit their bracket. You enter the correct answer in the control panel once it's known, and fans who got it right earn the tie breaker points you set in step 11.
+Fans must answer the tie breaker before they can submit their bracket. You enter the correct answer in the [control panel](https://docs.livelike.com/docs/bracket-challenge-control-panel) once it's known, and fans who got it right earn the tie breaker points you set in [step 11](#11-rewards--social).
 
 <Image align="center" width="600px" src="https://files.readme.io/9ef5b078b2af3a58d5839ff826c1dd6bc22c32f0f2875a2720dcafb26497b4aa-bc-07-tie-breaker.jpg" />
 
@@ -240,7 +240,7 @@ Fans must answer the tie breaker before they can submit their bracket. You enter
 
 ## 8. Team assignment
 
-This step is only for **Group + Knockout**. For **Single Elimination / Knockout**, there's nothing to do, because teams are placed in step 6. Click **Next Step** to move on.
+This step is only for **Group + Knockout**. For **Single Elimination / Knockout**, there's nothing to do, because teams are placed in [step 6](#6-seeding-configuration). Click **Next Step** to move on.
 
 To place teams into groups:
 
@@ -427,7 +427,7 @@ Run through this checklist:
 * Check the start and end dates in your local time.
 * Check every team name and logo.
 * Check the first round matchups in the seeding preview.
-* Make sure a reward item and a leaderboard are linked, and **How do points work** explains your scoring.
+* Make sure a reward item and a leaderboard are linked, and **[How do points work](#10-game-copies)** explains your scoring.
 * Test the share link on your phone.
 * Send the embed code to your web team. See [Add the game to your site or app](https://docs.livelike.com/docs/bracket-challenge-cms-guide#add-the-game-to-your-site-or-app).
 
