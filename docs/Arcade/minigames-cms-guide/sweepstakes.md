@@ -7,153 +7,199 @@ link:
 metadata:
   robots: index
 ---
-<br />
+A sweepstakes is a prize draw. Fans enter for a chance to win, and winners are picked at random when the draw closes, so anyone can win. You set the prize, how many times a fan can enter, what fans fill in to enter, and your terms. Then you pick the winners from the control panel.
 
-A sweepstakes is a promotional giveaway where users enter for a chance to win prizes through random selection. Unlike skill-based contests, winners are chosen purely by luck, making it accessible to everyone. The first entry is always free, and multiple entries are allowed to reward higher engagement.
+> 📘 Beta
+>
+> Sweepstakes is in Beta. It shows as **Sweepstakes (Beta)** in the CMS.
 
-The sweepstakes experience is available in the experiences list once you log in and choose your application.
+**Jump to:** [Quick start](#quick-start) · [All steps](#set-up-your-sweepstakes) · [Entries](#2-contest-details) · [Prize](#5-prize) · [Pick winners](#pick-the-winners) · [Add to your site](#add-the-game-to-your-site-or-app) · [Common questions](#common-questions)
 
-<Image border={false} src="https://files.readme.io/3eb628f10408c9fc1af74924daa4f9e08290cc737ff355b988225453e9d9acf2-arcade_sweepstakes.png" />
+## Find the game
 
-To begin, either select an existing game or click "Create New" to start fresh. The setup process consists of 9 key steps as outlined below.
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/) and select your organisation and application.
+2. Select **Sweepstakes** from the list of games.
 
-<Image border={false} src="https://files.readme.io/3b70c6aac2834088bfb1be281f4de100b89e1c2b9e59a74be9c92908438e1d70-Screenshot_2025-11-06_at_1.25.42PM.png" />
+You'll see every sweepstakes in your application, with who created and last updated it and its status (**DRAFT** or **ACTIVE**). Click **Create New**, type a name and click **Create** to start a new one.
 
-**Sweepstakes Setup Steps**
+Click the **⋯** menu next to a sweepstakes to **Preview**, **Edit**, **Rename** or **Delete** it, get its **Embed Code**, or open its **Control Panel** to see entries and pick winners.
 
-The sweepstakes setup consists of 9 key steps:
+## Quick start
 
-1. **Game Settings**
+The shortest path to a live draw:
 
-Configure the start date and time and the end date and time for the sweepstakes contest.
+1. **[Game settings](#1-game-settings)** - set when the draw opens and closes.
+2. **[Contest details](#2-contest-details)** - add a title and choose single or multiple entries.
+3. **[Prize](#5-prize)** - add the prize, its image and the number of winners.
+4. **[Theme](#7-theme)** - add your brand logo.
+5. **[Schedule](#9-schedule)** - choose **Publish Now** and click **Finish**.
+6. After the draw closes, [pick the winners](#pick-the-winners) in the Control Panel.
 
-<Image border={false} src="https://files.readme.io/3cf7348a8feedaa3ed004f65931a08072703ac15afe63b2bb4ef6e49fd916624-Screenshot_2025-11-06_at_2.01.15PM.png" />
+## Set up your sweepstakes
 
-2. **Contest Details**
+Setup takes 9 steps. **Next Step** saves each one, and you can click any step in the left menu to go back to it. **Next Step** stays greyed out until the required fields on a step are filled in. Hover over the **?** next to a field for a quick explanation.
 
-Fill in the sweepstakes contest details:
+In the examples below we run a draw to "Win a Northside FC signed shirt", with three winners.
 
-* **Title**: Set the contest title
-* **Description**: Add a detailed contest description
-* **CTA Text**: Set the call-to-action text (e.g., "Join Sweepstakes")
-* **Entry Configuration**: Choose between Single or Multiple entries
+| Step (click to jump) | What you set | Required? |
+| :--- | :--- | :--- |
+| [1. Game settings](#1-game-settings) | Open and close dates | Yes |
+| [2. Contest details](#2-contest-details) | Title, description and entry rules | Yes |
+| [3. Legal information](#3-legal-information) | Terms and contest rules | Optional |
+| [4. Form fields](#4-form-fields) | What fans fill in to enter | Optional |
+| [5. Prize](#5-prize) | Prize, image and number of winners | Yes |
+| [6. Results](#6-results) | Messages after entering and after the draw | Optional (defaults provided) |
+| [7. Theme](#7-theme) | Logo, font and colours | Yes (brand logo) |
+| [8. Sharing](#8-sharing) | Share message and link | Optional |
+| [9. Schedule](#9-schedule) | Publish now or save as a draft | Yes |
 
-The sweepstakes supports two entry configurations:
+### 1. Game settings
 
-* **Single Entry**: Participants can enter only once, and the entry is free
-* **Multiple Entries**: Participants can submit multiple entries. The first entry is free, while subsequent entries require redemption of reward points, which will be deducted from the participant's balance
-* **Maximum Entries**: Define how many entries a participant can have (for multiple entry configuration)
-* **Reward Configuration**: Define the reward item and the number of reward points to be deducted for each subsequent entry beyond the first free entry
+* **Start date time (UTC)** - when fans can start entering.
+* **End date time (UTC)** - when the draw closes.
 
-**Single Entry Configuration**
+The summary next to each field shows the time in your own time zone. The end date starts out a week after you create the draw, so set it to your real closing date.
 
-<Image border={false} src="https://files.readme.io/38e22a83ee21a95cc161fdee18e943ca293d1dcaa73605e35f6c45e4a62f1700-Screenshot_2025-11-06_at_3.04.34PM.png" />
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-**Multiple Entry Configuration**
+### 2. Contest details
 
-<Image border={false} src="https://files.readme.io/11cdece56be778f2a4d73506a2767f2c9a0c2206873b3f9702310a038d875e6d-Screenshot_2025-11-06_at_3.06.06PM.png" />
+* **Title** - up to 100 characters, for example "Win a Northside FC signed shirt".
+* **Description** - what fans can win and how (bold, italics, lists and links).
+* **Entry Button Label** - up to 40 characters, for example "Enter now".
+* **Entry Configuration** - how many times a fan can enter:
 
-3. **Legal Information**
+| Option | How it works |
+| :--- | :--- |
+| **Single** | Each fan can enter once, for free. |
+| **Multiple**, **Free** entry type | Fans can enter more than once for free, up to **Maximum Entries**. |
+| **Multiple**, **Paid** entry type | The first entry is free. Each extra entry costs the **Reward Points** you set, taken from the fan's balance in the **Reward Item** you pick. Fans can enter up to **Maximum Entries** times. |
 
-This section allows you to add legal requirements:
+Quest, Minigames and Custom Action entry types are marked **Coming Soon**.
 
-* **Terms and Conditions**: Add terms with a corresponding acceptance link. You can enable a toggle to display a checkbox for Terms and Conditions acceptance
-* **Rules**: Add contest rules along with acceptance text and enable a toggle to show the Rules acceptance checkbox
+<Image align="center" width="600px" src="https://files.readme.io/d467be88cc712d21f1f0effebc0f2b1e0187363a5061912565a19a39b5627f5b-sw-02-contest.jpg" />
 
-Providing this legal information is optional and can be skipped if not required.
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-<Image border={false} src="https://files.readme.io/fe98dbf0333a3db0a61752713e0d10ce4d21c855702226bb03414f1dc762cb88-Screenshot_2025-11-06_at_3.12.02PM.png" />
+### 3. Legal information
 
-4. **Form Fields**
+* **Show Terms and Conditions Link** - add your **Terms and Conditions Content**. Turn on **Require Terms and Conditions Acceptance** to make fans tick a box before they enter, and set the **Acceptance Text** (up to 40 characters).
+* **Show Contest Rules Link** - add your **Contest Rules Content**. **Require Rules Acceptance** and its **Acceptance Text** work the same way.
 
-The entry form allows participants to submit their information to enter the contest. You can configure the required fields based on the information needed for participation.
+Check your terms and rules with your own legal team before you go live.
 
-This form section is optional and can be skipped if no user information is required.
+<Image align="center" width="600px" src="https://files.readme.io/e6c9063a3dfa6dc2fa8d5ab325dbe5266635e935ec58baeaedacea89eca54cb1-sw-03-legal.jpg" />
 
-<Image border={false} src="https://files.readme.io/604e3660d17864b2dd189010766af725395e1d8487806627b2c91d1107650ef1-Screenshot_2025-11-06_at_3.26.22PM.png" />
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-5. **Prize Configuration**
+### 4. Form fields
 
-Define the prize details for the sweepstakes winners:
+Choose what fans fill in when they enter. Skip this step if you don't need any details.
 
-* **Prize Title**: Set the prize name
-* **Prize Description**: Add detailed prize information
-* **Prize Image**: Upload an image of the prize
-* **Number of Winners**: Specify how many participants are eligible for this prize
-* **Maximum Prize Redemption Per User**: Control how many times a single participant can be awarded the prize
+1. Type a **Field Name** (up to 40 characters), for example "Email address".
+2. Pick a **Field Type**: **Name**, **Email**, **Zipcode** or **Phone Number**.
+3. Click **Add Field** for the next one.
 
-<Image border={false} src="https://files.readme.io/0b9efd62b4ad4ec4695a3e16d1fa03c2786246897a5f0d7fe8cf1aeeb8ba35fe-Screenshot_2025-11-06_at_3.36.44PM.png" />
+Tick the box next to a field to make it required, or turn on **All Fields Required**. Only ask for the details you need, and say how you use them in your terms.
 
-6. **Results Configuration**
+<Image align="center" width="600px" src="https://files.readme.io/3a52d4303b61fd7951b56f3f0f3a1bc9df3ef8ef9800b7d45295984cd8c346f3-sw-04-form.jpg" />
 
-The Results section defines what participants see after they've entered the contest or when the contest has ended. It allows you to customize the display content for both participating and non-participating users.
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-This section includes:
+### 5. Prize
 
-* **Participation Title**: Displayed after a user successfully participates
-* **Participation Description**: A short message or summary shown after participation
-* **Result Titles**: Separate titles for users who participated and those who didn't (e.g., if they visit after the contest has ended)
-* **Result Descriptions**: Corresponding descriptions for both participating and non-participating users
-* **Extra Chance Title & Description**: Displayed when multiple entries are allowed, giving users another opportunity to participate
+* **Prize Title** - up to 100 characters, for example "Signed Northside FC home shirt".
+* **Prize Description** - what the prize is.
+* **Prize Image** - required. At least 393 x 393 pixels, up to 1 MB.
+* **Number of Winners** - how many winners are picked, for example 3.
+* **Max prize redemption per user** - the most times one fan can win.
 
-<Image border={false} src="https://files.readme.io/8b3f900997d5e95709b2cb753bc0d7276df866df61737f9e2505b6aefa1a70ff-Screenshot_2025-11-06_at_3.45.15PM.png" />
+<Image align="center" width="600px" src="https://files.readme.io/55157e61f38059c090e8f9adfc4738f48266e90c463a389a0488841eaf036b52-sw-05-prize.jpg" />
 
-7. **Theme & Branding**
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-Customize the visual identity of the sweepstakes to match your brand's theme and styling.
+### 6. Results
 
-**Theme Selection Options**:
+The messages fans see. Each comes with default text you can change.
 
-* Use Existing Theme
-* Upload Custom Theme
-* Create New Theme
+* **Participation Title** and **Description** - shown right after a fan enters.
+* **Result Title** and **Description – Participated** - shown to fans who entered, once the draw is over.
+* **Result Title** and **Description – Not Participated** - shown to fans who arrive after the draw has closed without entering.
+* **Extra Chances Title** and **Description** - shown when fans can enter more than once. Change the default text to match how your extra entries work.
 
-The theming system provides support to:
+<Image align="center" width="600px" src="https://files.readme.io/ba6a2296d56af0a608983ecba9add269fe06a366b9caa446a53ee541bb27d8b8-sw-06-results.jpg" />
 
-* Upload brand logo
-* Change background image
-* Apply custom colors
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-#### Important Notes:
+### 7. Theme
 
-* The structure of the sweepstakes will remain the same
-* Colors, background images, and text on Form Screen, Ongoing Contest Screen, and End Screen can be changed
-* Prize images can be configured for the Ongoing Contest Screen and End Screen
-* Font is configurable in the theme setup
-* **Background image requirements**: Recommended size 1080x1920, maximum size 1MB
+Make the draw match your brand.
 
-<Image border={false} src="https://files.readme.io/fcda068348db87b92fe676df69832a96cb97454f609b702087b0f8c57064b75a-Screenshot_2025-11-06_at_3.57.11PM.png" />
+* **Theme** - use an existing theme, create a new one, or upload a theme file. Use **Download theme** to save your theme and reuse it.
+* **Brand Logo** - required. At least 60 x 60 pixels, PNG or JPG, up to 1 MB.
+* **Font Family** and **Background (Desktop)** - a colour or an image.
 
-8. **Schedule**
+The other tabs style each screen: Form screen, Ongoing contest screen and End screen.
 
-Choose launch timing: Either Publish Now or Save as Draft
+> 🚧 Themes are shared
+>
+> A theme can be used by more than one game in your application. Any change to an existing theme, including its logo, shows in every game that uses it. To brand one draw on its own, choose **New Theme** first and give it a name.
 
-<Image border={false} src="https://files.readme.io/7f34a9900d083211ac48785fe52fdeac4c84c4ab87b28bf549a15f7177402555-Screenshot_2025-11-06_at_4.10.31PM.png" />
+<Image align="center" width="600px" src="https://files.readme.io/9101f2c77821c8f8491bf558c8ea2baa6b3f8eefdd5e34614afd83211fe1630f-sw-07-theme.jpg" />
 
-9. **Sharing**
+> 📘 This is the stock design
+>
+> In the CMS you can change colours, logos, images, fonts and text, but the layout stays the same. If you want a different layout, talk to your LiveLike team about building your own front end.
 
-Configure sharing and statistics options:
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-i. The section includes toggles for showing user stats and enabling stat sharing capabilities.
+### 8. Sharing
 
-ii. You can customize a share message to invite others. The Deeplink feature allows configuration of deep linking functionality.
+Turn on **Enable Sharing Stats** to let fans share that they've entered. Set the **Share message** (up to 100 characters) and a **Deeplink** that brings friends to the draw.
 
-<Image border={false} src="https://files.readme.io/dbf130cdaf80429875cb81b13b0ca406a5d2625c8b5e31a85553b84295d12876-Screenshot_2025-11-06_at_4.09.55PM.png" />
+<Image align="center" width="600px" src="https://files.readme.io/184e0999360191f72b65c3f5c00070b83ffb3a707beb58fb2718fb7ff3cd9bed-sw-08-sharing.jpg" />
 
- **Control Panel**
+[↑ Back to all steps](#set-up-your-sweepstakes)
 
-To manage your sweepstakes after setup:
+### 9. Schedule
 
-i. To check the entries of the sweepstakes contest, click on the three dots and click Control Panel
+* **Publish Now** - the draw goes live when you click **Finish**.
+* **Save Draft** - saves your work without going live.
 
-ii. You can check all the entries for the sweepstakes along with the winners.
+Fans can enter between the start and end dates you set in [Game settings](#1-game-settings).
 
-iii. To randomly select a winner for the sweepstakes, click on the **Randomly Select Winner** button
+<Image align="center" width="600px" src="https://files.readme.io/1bea283253ab877327f59d04f7054d585a78fda93a7280e782a23bf875f606d9-sw-09-schedule.jpg" />
 
-iv. You will only be able to select a winner when the sweepstakes contest is over, and the **Randomly select winner** button is enabled
+## Pick the winners
 
-v. **Export CSV** will enable you to export all the entries as well as winners list
+1. Choose **Control Panel** in the **⋯** menu next to the draw.
+2. The **Entries** tab lists every entry. The **Winners** tab lists the winners once they're picked.
+3. After the draw closes, click **Randomly Select Winner**. The number on the button is the **Number of Winners** you set.
+4. Click **Export CSV** to download the entries and winners, so you can contact the winners and send their prizes.
 
-<Image border={false} src="https://files.readme.io/054f91d8f7f1c066bf37fdf50009cce0994674f8285577696a67243498a5ad4e-Screenshot_2025-11-06_at_4.16.51PM.png" />
+Both buttons are greyed out until there are entries to work with.
 
-<Image border={false} src="https://files.readme.io/8759207030d10538a67471d0bf0cdfad1ef1108d5b1a1694cf1290c10af51658-Screenshot_2025-11-06_at_4.17.29PM.png" />
+<Image align="center" width="600px" src="https://files.readme.io/38570af1a46ebe4761b669e9a5730860448eb2eed1c0d62bd34d019eaf265e7a-sw-10-control-panel.jpg" />
+
+## Add the game to your site or app
+
+1. Use **Preview** in the **⋯** menu to try the draw as a fan would.
+2. Choose **Embed Code** in the same menu and copy the code.
+3. Send it to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade). They add it to your page and pass in the signed-in fan's details, so each fan's entries are saved to their profile.
+
+For apps, the draw can run in a web view. See [Native Share & Download Interface Integration](https://docs.livelike.com/docs/native-share-and-download-interface-integration-ios-android-react-native).
+
+## Common questions
+
+| Question | Answer |
+| :--- | :--- |
+| **Next Step is greyed out** | A required field is empty. Check the title, the reward fields for paid entries, the prize image and the brand logo. |
+| **Can fans enter more than once?** | Yes. Choose **Multiple** in [Contest details](#2-contest-details) and set **Maximum Entries**. |
+| **Can extra entries cost points?** | Yes. Choose **Multiple**, then **Paid**, and set the **Reward Item** and **Reward Points** for each extra entry. The first entry is free. |
+| **When can I pick winners?** | After the draw closes. Use **Randomly Select Winner** in the [Control Panel](#pick-the-winners). |
+| **How do I contact winners?** | Click **Export CSV** in the Control Panel. Add an email or phone field in [Form fields](#4-form-fields) so you have a way to reach them. |
+| **The draw closed early** | Check the **End date time** in [Game settings](#1-game-settings). It starts out a week after the draw was created. |
+| **Can fans be made to accept my terms?** | Yes. Turn on **Require Terms and Conditions Acceptance** in [Legal information](#3-legal-information). |
+| **I changed the theme and another game changed too** | Themes are shared. Choose **New Theme** in [Theme](#7-theme) to brand one draw on its own. |
+
+Need something that isn't covered here? Contact your LiveLike team.
