@@ -53,7 +53,9 @@ If you don't have access to the Arcade CMS, please [contact us](https://livelike
 3. Pick a game, then open its guide below.
 4. When the game is ready, send its **Embed Code** to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
 
-<Image align="center" src="https://files.readme.io/b9e3a10de4bb1155ba91a266124427a78b68c2244d1455d9f41388043eb779a8-Screenshot_2025-08-13_at_10.02.17.png" />
+<Image align="center" width="600px" src="https://files.readme.io/80933e3992edd258f0f85fc61215b6b01c005f2a103a1c4191514924394a32ae-hub-arcade.jpg" />
+
+Use the tabs at the top, such as **Knowledge**, **Prediction** or **Skill**, to narrow the list, and **Clear** to see every game again.
 
 ## Pick your game
 
