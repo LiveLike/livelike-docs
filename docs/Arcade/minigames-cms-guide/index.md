@@ -12,14 +12,11 @@ next:
     - slug: arcade
       title: Technical Integration Guide
       type: basic
-    - slug: pick-your-team-cms-setup
-      title: Pick Your Team CMS Setup
+    - slug: bracket-challenge-cms-guide
+      title: Bracket Challenge CMS Guide
       type: basic
-    - slug: guess-what-cms-guide
-      title: Guess What CMS Guide
-      type: basic
-    - slug: spin-the-wheel-cms-guide
-      title: Spin The Wheel CMS Guide
+    - slug: play-predictor-cms-guide
+      title: Play Predictor CMS Guide
       type: basic
     - slug: guess-the-word
       title: Guess The Word CMS Guide
@@ -27,21 +24,94 @@ next:
     - slug: trivia
       title: Trivia CMS Guide
       type: basic
-    - slug: play-predictor-cms-guide
-      title: Play Predictor CMS Guide
+    - slug: match-up-cms-guide
+      title: Match Up CMS Guide
       type: basic
-    - slug: bracket-challenge-cms-guide
-      title: Bracket Challenge CMS Guide
+    - slug: spin-the-wheel-cms-guide
+      title: Spin The Wheel CMS Guide
+      type: basic
+    - slug: scratch-card-cms-guide
+      title: Scratch Card CMS Guide
+      type: basic
+    - slug: rewards-hub-cms-guide
+      title: Rewards Hub (Beta) CMS Guide
+      type: basic
+    - slug: skill-games-cms-guide
+      title: Skill Games CMS Guide
       type: basic
 ---
-LiveLike provides an easy way to configure MiniGames. You can access the MiniGames CMS from [https://arcade-cms.livelikecdn.com/](https://arcade-cms.livelikecdn.com/). The CMS allows creation of MiniGames on the fly tailored towards the brand.
+The Arcade CMS lets you create and run LiveLike games for your fans, branded for you, without writing code. Open it at [arcade-cms.livelikecdn.com](https://arcade-cms.livelikecdn.com/).
 
-Each experience follows a similar step by step approach with certain nuances based on the experience. For technical integration guide please refer to the guide [here](https://docs.livelike.com/docs/arcade)
+Every game is set up the same way: pick the game, click **Create New**, then work through its steps. **Next Step** saves each step, and the last step puts the game live. Each guide below walks through one game, with an example, screenshots and common questions.
 
-Once you login and select the organisation, application you would see the available experiences. Choose the experience you want to create the minigame and start the process.
+If you don't have access to the Arcade CMS, please [contact us](https://livelike.com/get-in-touch/).
 
-If you dont have access to the MiniGames CMS, please [contact us](https://livelike.com/get-in-touch/)
+## Get started
 
-<br />
+1. Log in to the [Arcade CMS](https://arcade-cms.livelikecdn.com/).
+2. Select your organisation and application. You'll see every game available to you.
+3. Pick a game, then open its guide below.
+4. When the game is ready, send its **Embed Code** to your web team with the [Technical Integration Guide](https://docs.livelike.com/docs/arcade).
 
 <Image align="center" src="https://files.readme.io/b9e3a10de4bb1155ba91a266124427a78b68c2244d1455d9f41388043eb779a8-Screenshot_2025-08-13_at_10.02.17.png" />
+
+## Pick your game
+
+**Quizzes and puzzles**
+
+| Game | What fans do |
+| :--- | :--- |
+| [Guess The Word](https://docs.livelike.com/docs/guess-the-word) | Guess the same mystery word each day, letter by letter |
+| [Guess The Image](https://docs.livelike.com/docs/guess-the-image-cms-guide) | Work out the same mystery picture each day |
+| [Guess What](https://docs.livelike.com/docs/guess-what-cms-guide) | Race the clock to name every answer on a list |
+| [Trivia](https://docs.livelike.com/docs/trivia) | Answer quiz questions against the clock |
+| [Match Up](https://docs.livelike.com/docs/match-up-cms-guide) | Find the groups of words that belong together |
+| [Daily Jigsaw Puzzle](https://docs.livelike.com/docs/daily-jigsaw-cms-guide) (Early Access) | Put a new picture back together each day |
+| [Guess Matrix](https://docs.livelike.com/docs/guess-matrix-cms-guide) (Early Access) | Fill a daily grid with answers that fit each row and column |
+
+**Predictions and team picks**
+
+| Game | What fans do |
+| :--- | :--- |
+| [Play Predictor](https://docs.livelike.com/docs/play-predictor-cms-guide) | Predict what will happen in a match |
+| [Play Predictor +](https://docs.livelike.com/docs/play-predictor-plus-cms-guide) (Early Access) | Predict the winner, score or goals in each fixture |
+| [Bracket Challenge](https://docs.livelike.com/docs/bracket-challenge-cms-guide) | Fill in a tournament bracket and climb the leaderboard |
+| [Pick Your Team](https://docs.livelike.com/docs/pick-your-team-cms-setup) | Pick a line-up of players |
+| [Bingo](https://docs.livelike.com/docs/bingo-cms-guide) (Early Access) | Mark off match events on a bingo card during a live match |
+
+**Chance and prizes**
+
+| Game | What fans do |
+| :--- | :--- |
+| [Spin The Wheel](https://docs.livelike.com/docs/spin-the-wheel-cms-guide) | Spin a wheel to win a reward |
+| [Scratch Card](https://docs.livelike.com/docs/scratch-card-cms-guide) | Scratch a card to reveal a reward |
+| [Lucky Doors](https://docs.livelike.com/docs/lucky-doors-cms-guide) | Pick a door to reveal a reward |
+| [Kicks](https://docs.livelike.com/docs/kicks-cms-guide) (Early Access) | Take a penalty to win an instant prize |
+| [Sweepstakes](https://docs.livelike.com/docs/sweepstakes) (Beta) | Enter a prize draw |
+
+**Hubs and experiences**
+
+| Game | What fans do |
+| :--- | :--- |
+| [Rewards Hub](https://docs.livelike.com/docs/rewards-hub-cms-guide) (Beta) | See their points and badges and find ways to earn more |
+| [Persona](https://docs.livelike.com/docs/persona-cms-guide) | Answer questions to find out which type of fan they are |
+| [Community Hub](https://docs.livelike.com/docs/community-hub-cms-guide) | Post comments and reply to other fans |
+
+**Skill games**
+
+| Game | What fans do |
+| :--- | :--- |
+| [Skill games](https://docs.livelike.com/docs/skill-games-cms-guide) | Play quick arcade games, such as penalty kicks, darts or golf, for a high score. One guide covers them all. |
+
+> 📘 Early Access and Beta
+>
+> Games marked Early Access or Beta are still changing. Screens and options may differ from the guide. Talk to your LiveLike team before you plan a launch around one.
+
+## Things that work the same in every game
+
+* **Preview and Embed Code** - the **⋯** menu next to each game lets you play it as a fan would and copy the code for your site or app.
+* **Themes are shared** - a theme can be used by more than one game in your application, so a change to an existing theme shows in every game that uses it. Create a new theme to brand one game on its own.
+* **Stock design** - you can change colours, logos, images, fonts and text in the CMS. For a different layout, talk to your LiveLike team about building your own front end.
+* **Dates are in UTC** - the CMS shows a summary in your own time zone next to most dates.
+
+Need something that isn't covered here? Contact your LiveLike team.
