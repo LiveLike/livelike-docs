@@ -1,0 +1,647 @@
+openapi: 3.1.0
+info:
+  title: Bulk Credits and Debits
+  version: 1.0.0 (v1)
+  description: >
+    Credit or debit a reward item for up to 1,000 profiles in one request. Each
+    row has its
+
+    own profile, amount and idempotency key.
+
+
+    **How it works**
+
+
+    1. Send the rows to `reward-item-bulk-credits` or `reward-item-bulk-debits`.
+    The request
+       is checked straight away and replies `202 Accepted` with a `job_id`.
+    2. The job runs in the background, in batches of 500 rows.
+
+    3. Poll `reward-item-bulk-jobs/{job_id}` until `status` is `completed`,
+    `partial` or
+       `failed`, then read `reward-item-bulk-jobs/{job_id}/records` for each row's result.
+
+    **Retries are safe.** A row whose `idempotency_key` was already used for
+    that profile and
+
+    reward item is not applied again; it ends as `duplicate`. Keys are shared
+    with the single
+
+    credit and debit APIs, so a key already used there also counts. To retry a
+    job, send the
+
+    same rows with the same keys.
+
+
+    **Leaderboards.** Leave `leaderboard_ids` out to update every leaderboard of
+    the reward
+
+    item, send `[]` to update none, or list the leaderboards to update. Credits
+    add to the
+
+    profile's entry (creating it when missing). Debits subtract from an existing
+    entry and
+
+    never take it below 0. Locked leaderboards are skipped.
+
+
+    **Row results**
+
+
+    | status | Meaning |
+
+    |---|---|
+
+    | `pending` | Not processed yet. |
+
+    | `success` | Applied. `transaction_id` is the reward transaction. |
+
+    | `duplicate` | The idempotency key was already used. Nothing applied. |
+
+    | `failed` | Not applied. See `error_code`. |
+
+
+    | error_code | Meaning |
+
+    |---|---|
+
+    | `insufficient_balance` | Debit only. The profile's spendable balance
+    doesn't cover the amount. |
+
+    | `reward_cap_reached` | Credit only. The profile has nothing left of the
+    reward cap this period. |
+
+    | `processing_error` | The row couldn't be written, for example the reward
+    item's earning period ended while the job ran. |
+
+
+    All endpoints need a producer token of the application.
+servers:
+  - url: https://cf-blast.livelikecdn.com/api/v1
+security:
+  - ProducerToken: []
+tags:
+  - name: Rewards
+paths:
+  /reward-item-bulk-credits/:
+    post:
+      summary: Bulk Credit Reward Item
+      operationId: bulk-credit-reward-item
+      tags:
+        - Rewards
+      description: >
+        Credits a reward item to up to 1,000 profiles. Replies `202` with the
+        job; the credits
+
+        are applied in the background.
+
+
+        - Every profile can appear only once per request.
+
+        - Profiles that don't belong to the application are left out of the job
+        and listed in
+          `rejected`. If none belong, the request fails with a 400.
+        - Reward multipliers are not applied: each profile gets exactly the
+        amount sent.
+
+        - Credits go to the General allocation.
+
+
+        **Reward cap.** If the reward item has a reward cap that counts direct
+        credits, each
+
+        row is credited up to what the profile has left of the cap for the
+        current period. A
+
+        profile with nothing left fails with `reward_cap_reached`. Send
+
+        `ignore_reward_cap: true` to credit the full amounts anyway.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/BulkRequest'
+                - type: object
+                  properties:
+                    ignore_reward_cap:
+                      type: boolean
+                      default: false
+                      description: >-
+                        Credit the full amounts even if the reward item has a
+                        reward cap, and don't count them toward the profiles'
+                        cap usage.
+            examples:
+              Credit:
+                value:
+                  reward_item_id: df91dde4-b8da-438c-a57f-c70f2b2a9429
+                  reason: Top 10 round 4
+                  description: Week 4 prize points
+                  transactions:
+                    - profile_id: 2b7f6a90-1c3d-4e5f-8a9b-0c1d2e3f4a5b
+                      reward_item_amount: 150
+                      idempotency_key: top10-r4-2b7f6a90
+                    - profile_id: 7e8d9c0b-2a3f-4b5c-9d6e-1f2a3b4c5d6e
+                      reward_item_amount: 80
+                      idempotency_key: top10-r4-7e8d9c0b
+      responses:
+        '202':
+          $ref: '#/components/responses/JobAccepted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      x-readme:
+        code-samples:
+          - language: curl
+            code: |
+              curl --request POST \
+                --url https://cf-blast.livelikecdn.com/api/v1/reward-item-bulk-credits/ \
+                --header 'Authorization: Bearer {producer token}' \
+                --header 'Content-Type: application/json' \
+                --data '{
+                "reward_item_id": "{reward_item_id}",
+                "reason": "{reason}",
+                "transactions": [
+                  {"profile_id": "{profile_id}", "reward_item_amount": 150, "idempotency_key": "{idempotency_key}"}
+                ]
+              }'
+        samples-languages:
+          - curl
+  /reward-item-bulk-debits/:
+    post:
+      summary: Bulk Debit Reward Item
+      operationId: bulk-debit-reward-item
+      tags:
+        - Rewards
+      description: >
+        Debits a reward item from up to 1,000 profiles. Replies `202` with the
+        job; the
+
+        debits are applied in the background.
+
+
+        - Every profile can appear only once per request.
+
+        - Profiles that don't belong to the application are left out of the job
+        and listed in
+          `rejected`. If none belong, the request fails with a 400.
+        - A row is debited only if the profile's spendable balance covers the
+        whole amount,
+          under the same rules as a single debit. Otherwise it fails with
+          `insufficient_balance` and nothing is taken.
+        - Debits don't count toward the reward cap. `ignore_reward_cap` is
+        accepted but has no
+          effect.
+        - Leaderboard entries are lowered by the amount, never below 0. A
+        profile with no
+          entry on a leaderboard gets none.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkRequest'
+            examples:
+              Debit:
+                value:
+                  reward_item_id: df91dde4-b8da-438c-a57f-c70f2b2a9429
+                  reason: Top 10 entry fee
+                  leaderboard_ids: []
+                  transactions:
+                    - profile_id: 2b7f6a90-1c3d-4e5f-8a9b-0c1d2e3f4a5b
+                      reward_item_amount: 50
+                      idempotency_key: top10-r5-fee-2b7f6a90
+      responses:
+        '202':
+          $ref: '#/components/responses/JobAccepted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      x-readme:
+        code-samples:
+          - language: curl
+            code: |
+              curl --request POST \
+                --url https://cf-blast.livelikecdn.com/api/v1/reward-item-bulk-debits/ \
+                --header 'Authorization: Bearer {producer token}' \
+                --header 'Content-Type: application/json' \
+                --data '{
+                "reward_item_id": "{reward_item_id}",
+                "reason": "{reason}",
+                "leaderboard_ids": [],
+                "transactions": [
+                  {"profile_id": "{profile_id}", "reward_item_amount": 50, "idempotency_key": "{idempotency_key}"}
+                ]
+              }'
+        samples-languages:
+          - curl
+  /reward-item-bulk-jobs/{job_id}/:
+    get:
+      summary: Get Bulk Job
+      operationId: get-bulk-job
+      tags:
+        - Rewards
+      description: >
+        Returns a bulk credit or debit job and its progress. Poll it until
+        `status` is
+
+        `completed`, `partial` or `failed`.
+
+
+        | status | Meaning |
+
+        |---|---|
+
+        | `pending` | Queued, not started. |
+
+        | `running` | Being processed. |
+
+        | `completed` | Every row is `success` or `duplicate`. |
+
+        | `partial` | Some rows `failed`; the others are `success` or
+        `duplicate`. |
+
+        | `failed` | Every row `failed`. |
+      parameters:
+        - $ref: '#/components/parameters/JobId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkJob'
+              examples:
+                Partial:
+                  value:
+                    job_id: 4c1e9a2b-7d3f-4e6a-8b5c-9d0e1f2a3b4c
+                    type: debit
+                    status: partial
+                    reward_item_id: df91dde4-b8da-438c-a57f-c70f2b2a9429
+                    leaderboard_ids: []
+                    total: 1000
+                    succeeded: 990
+                    duplicate: 4
+                    failed: 6
+                    pending: 0
+                    created_at: '2026-12-23T09:00:00Z'
+                    started_at: '2026-12-23T09:00:01Z'
+                    finished_at: '2026-12-23T09:00:04Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-readme:
+        code-samples:
+          - language: curl
+            code: |
+              curl --request GET \
+                --url https://cf-blast.livelikecdn.com/api/v1/reward-item-bulk-jobs/{job_id}/ \
+                --header 'Authorization: Bearer {producer token}'
+        samples-languages:
+          - curl
+  /reward-item-bulk-jobs/{job_id}/records/:
+    get:
+      summary: List Bulk Job Records
+      operationId: list-bulk-job-records
+      tags:
+        - Rewards
+      description: >-
+        The result of each row of a bulk job, in the order sent. Filter by
+        `status`, for example `?status=failed` to see only the rows to look at.
+      parameters:
+        - $ref: '#/components/parameters/JobId'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - pending
+              - success
+              - duplicate
+              - failed
+          description: Only rows with this status.
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  next:
+                    type:
+                      - string
+                      - 'null'
+                  previous:
+                    type:
+                      - string
+                      - 'null'
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BulkRecord'
+              examples:
+                Failed rows:
+                  value:
+                    count: 1
+                    next: null
+                    previous: null
+                    results:
+                      - profile_id: 7e8d9c0b-2a3f-4b5c-9d6e-1f2a3b4c5d6e
+                        reward_item_amount: 50
+                        idempotency_key: top10-r5-fee-7e8d9c0b
+                        status: failed
+                        error_code: insufficient_balance
+                        transaction_id: null
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-readme:
+        code-samples:
+          - language: curl
+            code: |
+              curl --request GET \
+                --url 'https://cf-blast.livelikecdn.com/api/v1/reward-item-bulk-jobs/{job_id}/records/?status=failed' \
+                --header 'Authorization: Bearer {producer token}'
+        samples-languages:
+          - curl
+components:
+  securitySchemes:
+    ProducerToken:
+      type: http
+      scheme: bearer
+      description: A producer token of the application.
+  parameters:
+    JobId:
+      name: job_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: The `job_id` returned when the job was created.
+  schemas:
+    BulkRow:
+      type: object
+      required:
+        - profile_id
+        - reward_item_amount
+        - idempotency_key
+      properties:
+        profile_id:
+          type: string
+          format: uuid
+          description: Profile to credit or debit. Must belong to the application.
+        reward_item_amount:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          description: Amount to credit or debit. A positive whole number.
+        idempotency_key:
+          type: string
+          maxLength: 255
+          description: >-
+            Your unique key for this row. A key already used for this profile
+            and reward item makes the row a `duplicate` instead of applying it
+            again.
+    BulkRequest:
+      type: object
+      required:
+        - reward_item_id
+        - transactions
+      properties:
+        reward_item_id:
+          type: string
+          format: uuid
+          description: >-
+            Reward item to credit or debit. Must belong to the application and
+            not be expired.
+        reason:
+          type: string
+          maxLength: 255
+          description: Shown as the reason on every transaction of the job.
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 1000
+          description: Shown as the description on every transaction of the job.
+        leaderboard_ids:
+          type:
+            - array
+            - 'null'
+          items:
+            type: string
+            format: uuid
+          description: >-
+            Leaderboards to update. Omit or send null for every leaderboard of
+            the reward item, `[]` for none. Every ID must be a leaderboard of
+            this reward item, or the request fails with a 400.
+        transactions:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          description: One row per profile. A profile can appear only once.
+          items:
+            $ref: '#/components/schemas/BulkRow'
+    BulkJob:
+      type: object
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+            - credit
+            - debit
+        status:
+          type: string
+          enum:
+            - pending
+            - running
+            - completed
+            - partial
+            - failed
+        reward_item_id:
+          type: string
+          format: uuid
+        leaderboard_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: >-
+            The leaderboards the job updates, after resolving an omitted list to
+            all of the reward item's leaderboards.
+        total:
+          type: integer
+          description: Rows in the job (rejected profiles not included).
+        succeeded:
+          type: integer
+        duplicate:
+          type: integer
+        failed:
+          type: integer
+        pending:
+          type: integer
+          description: Rows not processed yet.
+        created_at:
+          type: string
+          format: date-time
+        started_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        finished_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+    BulkRecord:
+      type: object
+      properties:
+        profile_id:
+          type: string
+          format: uuid
+        reward_item_amount:
+          type: integer
+          description: The amount sent for this row.
+        idempotency_key:
+          type: string
+        status:
+          type: string
+          enum:
+            - pending
+            - success
+            - duplicate
+            - failed
+        error_code:
+          type:
+            - string
+            - 'null'
+          enum:
+            - insufficient_balance
+            - reward_cap_reached
+            - processing_error
+            - null
+        transaction_id:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          description: The reward transaction written for this row, when `success`.
+  responses:
+    JobAccepted:
+      description: Accepted. The job is queued.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/BulkJob'
+              - type: object
+                properties:
+                  rejected:
+                    type: array
+                    description: >-
+                      Profiles left out of the job because they don't belong to
+                      the application.
+                    items:
+                      type: object
+                      properties:
+                        profile_id:
+                          type: string
+                          format: uuid
+                        error_code:
+                          type: string
+                          enum:
+                            - profile_not_found
+          examples:
+            Accepted:
+              value:
+                job_id: 4c1e9a2b-7d3f-4e6a-8b5c-9d0e1f2a3b4c
+                type: credit
+                status: pending
+                reward_item_id: df91dde4-b8da-438c-a57f-c70f2b2a9429
+                leaderboard_ids:
+                  - 9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d
+                total: 2
+                succeeded: 0
+                duplicate: 0
+                failed: 0
+                pending: 2
+                created_at: '2026-12-23T09:00:00Z'
+                started_at: null
+                finished_at: null
+                rejected: []
+    BadRequest:
+      description: The request was rejected. Nothing was queued.
+      content:
+        application/json:
+          examples:
+            Reward item not found:
+              value:
+                reward_item_id:
+                  - Reward item not found.
+            Reward item expired:
+              value:
+                reward_item_id:
+                  - Reward item has expired.
+            Repeated profile:
+              value:
+                transactions:
+                  - >-
+                    Profiles appear more than once:
+                    2b7f6a90-1c3d-4e5f-8a9b-0c1d2e3f4a5b
+            Too many rows:
+              value:
+                transactions:
+                  - Ensure this field has no more than 1000 elements.
+            Unknown leaderboard:
+              value:
+                leaderboard_ids:
+                  - >-
+                    Not leaderboards of this reward item:
+                    9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d
+            No valid profiles:
+              value:
+                transactions:
+                  - None of the profiles belong to this application.
+    Unauthorized:
+      description: No token, or the token is not valid.
+    Forbidden:
+      description: The token is not a producer token of the application.
+    NotFound:
+      description: No job with this ID in the application.
+      content:
+        application/json:
+          examples:
+            Not found:
+              value:
+                detail: No BulkTransactionJob matches the given query.
