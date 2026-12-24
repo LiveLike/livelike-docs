@@ -5,9 +5,10 @@ hidden: false
 published_at: '2026-12-24T16:13:11.406Z'
 type: fixed
 ---
-* Fixed an issue that caused non accessible or removed image urls to cause a crash when loading image widgets.
-* Fixed an issue that caused `Comments` and `Messages` to not be parsed when new `ChatFilters`  and `CommentFilters` were added. Added multiple filters:
-  * ai
-  * masked
-  * moderator
-  * unknown - defaults on an unknown filter.
+* Fixed a crash that could occur when an image widget's image URL was unavailable or did not return a valid image.
+* Fixed an issue where chat messages and comments with an unrecognized filter type failed to parse.
+* Added new `ChatFilter` and `CommentFilter` cases:
+  * `ai` - filtered by AI moderation
+  * `moderator` - filtered by a moderator
+  * `masked` - content has been masked
+  * `unknown` - fallback for filter types this SDK version does not recognize
