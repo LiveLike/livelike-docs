@@ -13,10 +13,13 @@ info:
 
 
     1. Send the rows to `reward-item-bulk-credits` or `reward-item-bulk-debits`.
-    The request
-       is checked straight away and replies `202 Accepted` with a `job_id`.
-    2. The job runs in the background, in batches of 500 rows.
-
+    The reply is
+       `202 Accepted` with a `job_id`. The reward item, the leaderboards, the number of rows
+       and repeated profiles are checked straight away.
+    2. The job runs in the background. It checks each row first, then applies
+    the valid ones
+       in batches of 500. An invalid row, or one whose profile isn't in the application, ends
+       as `failed` and doesn't stop the others.
     3. Poll `reward-item-bulk-jobs/{job_id}` until `status` is `completed`,
     `partial` or
        `failed`, then read `reward-item-bulk-jobs/{job_id}/records` for each row's result.
@@ -30,7 +33,10 @@ info:
     credit and debit APIs, so a key already used there also counts. To retry a
     job, send the
 
-    same rows with the same keys.
+    same rows with the same keys. Rows that failed with `invalid_row` or
+    `profile_not_found`
+
+    fail again until you correct them.
 
 
     **Leaderboards.** Leave `leaderboard_ids` out to update every leaderboard of
@@ -58,12 +64,17 @@ info:
 
     | `duplicate` | The idempotency key was already used. Nothing applied. |
 
-    | `failed` | Not applied. See `error_code`. |
+    | `failed` | Not applied. See `error_code` and `detail`. |
 
 
     | error_code | Meaning |
 
     |---|---|
+
+    | `invalid_row` | The row is missing a value or has a wrong one, or repeats
+    a profile already in the request. `detail` says what to correct. |
+
+    | `profile_not_found` | No profile with this ID in the application. |
 
     | `insufficient_balance` | Debit only. The profile's spendable balance
     doesn't cover the amount. |
@@ -98,9 +109,10 @@ paths:
 
         - Every profile can appear only once per request.
 
-        - Profiles that don't belong to the application are left out of the job
-        and listed in
-          `rejected`. If none belong, the request fails with a 400.
+        - Rows are checked in the background, not in this reply. An invalid row
+        fails with
+          `invalid_row`, and a profile that isn't in the application fails with
+          `profile_not_found`. The other rows are still applied.
         - Reward multipliers are not applied: each profile gets exactly the
         amount sent.
 
@@ -186,9 +198,10 @@ paths:
 
         - Every profile can appear only once per request.
 
-        - Profiles that don't belong to the application are left out of the job
-        and listed in
-          `rejected`. If none belong, the request fails with a 400.
+        - Rows are checked in the background, not in this reply. An invalid row
+        fails with
+          `invalid_row`, and a profile that isn't in the application fails with
+          `profile_not_found`. The other rows are still applied.
         - A row is debited only if the profile's spendable balance covers the
         whole amount,
           under the same rules as a single debit. Otherwise it fails with
@@ -268,7 +281,9 @@ paths:
         | `partial` | Some rows `failed`; the others are `success` or
         `duplicate`. |
 
-        | `failed` | Every row `failed`. |
+        | `failed` | Every row `failed`, or the job stopped on an unexpected
+        error. In that case `pending` is above 0: send the same rows again with
+        the same keys. |
       parameters:
         - $ref: '#/components/parameters/JobId'
       responses:
@@ -315,9 +330,18 @@ paths:
       operationId: list-bulk-job-records
       tags:
         - Rewards
-      description: >-
-        The result of each row of a bulk job, in the order sent. Filter by
-        `status`, for example `?status=failed` to see only the rows to look at.
+      description: >
+        The result of each row of a bulk job, in the order sent. `row` is the
+        row's position in
+
+        your request, starting at 1.
+
+
+        Filter by `status` or `error_code`, for example `?status=failed` to see
+        only the rows to
+
+        look at. The list is empty until the job has started and checked the
+        rows.
       parameters:
         - $ref: '#/components/parameters/JobId'
         - name: status
@@ -330,6 +354,17 @@ paths:
               - duplicate
               - failed
           description: Only rows with this status.
+        - name: error_code
+          in: query
+          schema:
+            type: string
+            enum:
+              - invalid_row
+              - profile_not_found
+              - insufficient_balance
+              - reward_cap_reached
+              - processing_error
+          description: Only rows that failed with this error code.
         - name: page
           in: query
           schema:
@@ -339,7 +374,8 @@ paths:
           in: query
           schema:
             type: integer
-            default: 20
+            default: 1000
+            maximum: 1000
       responses:
         '200':
           description: OK
@@ -365,15 +401,33 @@ paths:
               examples:
                 Failed rows:
                   value:
-                    count: 1
+                    count: 3
                     next: null
                     previous: null
                     results:
-                      - profile_id: 7e8d9c0b-2a3f-4b5c-9d6e-1f2a3b4c5d6e
+                      - row: 2
+                        profile_id: 7e8d9c0b-2a3f-4b5c-9d6e-1f2a3b4c5d6e
                         reward_item_amount: 50
                         idempotency_key: top10-r5-fee-7e8d9c0b
                         status: failed
                         error_code: insufficient_balance
+                        detail: Insufficient balance
+                        transaction_id: null
+                      - row: 5
+                        profile_id: 0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d
+                        reward_item_amount: 50
+                        idempotency_key: top10-r5-fee-0a1b2c3d
+                        status: failed
+                        error_code: profile_not_found
+                        detail: Profile not found
+                        transaction_id: null
+                      - row: 9
+                        profile_id: not-a-uuid
+                        reward_item_amount: null
+                        idempotency_key: null
+                        status: failed
+                        error_code: invalid_row
+                        detail: profile_id must be a UUID
                         transaction_id: null
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -501,7 +555,7 @@ components:
             all of the reward item's leaderboards.
         total:
           type: integer
-          description: Rows in the job (rejected profiles not included).
+          description: Rows sent in the request.
         succeeded:
           type: integer
         duplicate:
@@ -527,14 +581,28 @@ components:
     BulkRecord:
       type: object
       properties:
-        profile_id:
-          type: string
-          format: uuid
-        reward_item_amount:
+        row:
           type: integer
-          description: The amount sent for this row.
+          description: The row's position in the request, starting at 1.
+        profile_id:
+          type:
+            - string
+            - 'null'
+          description: >-
+            The profile ID. For a row that failed with `invalid_row` or
+            `profile_not_found`, the value you sent.
+        reward_item_amount:
+          type:
+            - integer
+            - 'null'
+          description: >-
+            The amount sent for this row. Null when a value in the row is
+            invalid.
         idempotency_key:
-          type: string
+          type:
+            - string
+            - 'null'
+          description: The key sent for this row. Null when a value in the row is invalid.
         status:
           type: string
           enum:
@@ -547,10 +615,17 @@ components:
             - string
             - 'null'
           enum:
+            - invalid_row
+            - profile_not_found
             - insufficient_balance
             - reward_cap_reached
             - processing_error
             - null
+        detail:
+          type:
+            - string
+            - 'null'
+          description: A short explanation for a `failed` or `duplicate` row.
         transaction_id:
           type:
             - string
@@ -563,25 +638,7 @@ components:
       content:
         application/json:
           schema:
-            allOf:
-              - $ref: '#/components/schemas/BulkJob'
-              - type: object
-                properties:
-                  rejected:
-                    type: array
-                    description: >-
-                      Profiles left out of the job because they don't belong to
-                      the application.
-                    items:
-                      type: object
-                      properties:
-                        profile_id:
-                          type: string
-                          format: uuid
-                        error_code:
-                          type: string
-                          enum:
-                            - profile_not_found
+            $ref: '#/components/schemas/BulkJob'
           examples:
             Accepted:
               value:
@@ -599,7 +656,6 @@ components:
                 created_at: '2026-12-23T09:00:00Z'
                 started_at: null
                 finished_at: null
-                rejected: []
     BadRequest:
       description: The request was rejected. Nothing was queued.
       content:
@@ -629,10 +685,10 @@ components:
                   - >-
                     Not leaderboards of this reward item:
                     9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d
-            No valid profiles:
+            Value that can't be stored:
               value:
                 transactions:
-                  - None of the profiles belong to this application.
+                  - A row contains a character or number that can't be stored.
     Unauthorized:
       description: No token, or the token is not valid.
     Forbidden:
